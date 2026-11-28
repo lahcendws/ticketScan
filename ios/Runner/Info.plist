@@ -27,6 +27,7 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>whatsapp</string>
+		<string>reauthenticatetotheproviderios</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

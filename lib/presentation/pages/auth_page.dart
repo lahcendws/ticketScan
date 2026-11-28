@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/services/supabase_service.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/services/app_localizations.dart';
 import '../widgets/custom_text_field.dart';
 import '../widgets/primary_button.dart';
@@ -447,6 +450,11 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                         ),
                       ],
                       const SizedBox(height: 30),
+                      // Boutons d'authentification sociale
+                      ..._isLogin
+                          ? [_buildSocialAuthButtons()]
+                          : [_buildSocialAuthButtons(isSignup: true)],
+                      const SizedBox(height: 30),
                       // LIEN LÉGAL OBLIGATOIRE
                       Center(
                         child: TextButton(
@@ -505,5 +513,131 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
         );
       }
     }
+  }
+
+  Future<void> _signInWithGoogle() async {
+    final loc = AppLocalizations.of(context);
+    setState(() => _isLoading = true);
+    try {
+      final GoogleSignIn googleSignIn = GoogleSignIn();
+      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+      if (googleUser == null) {
+        if (mounted) setState(() => _isLoading = false);
+        return;
+      }
+      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+      final String? idToken = googleAuth.idToken;
+      final String? accessToken = googleAuth.accessToken;
+
+      if (idToken == null) {
+        throw Exception('Google Sign-In failed: no ID token');
+      }
+
+      final response = await SupabaseService.signInWithOAuth(
+        provider: OAuthProvider.google,
+        idToken: idToken,
+        accessToken: accessToken,
+      );
+
+      if (response.session != null && mounted) {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (context) => const HomePage()),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        _showErrorDialog(
+          title: loc?.get('error_title') ?? 'Erreur de connexion',
+          message: _mapAuthError(e.toString(), loc),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  Future<void> _signInWithApple() async {
+    final loc = AppLocalizations.of(context);
+    setState(() => _isLoading = true);
+    try {
+      final AuthorizationCredentialAppleID appleCredential =
+          await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+        nonce: SupabaseService.generateNonce(),
+      );
+
+      final String? idToken = appleCredential.identityToken;
+      final String? authorizationCode = appleCredential.authorizationCode;
+
+      if (idToken == null) {
+        throw Exception('Apple Sign-In failed: no ID token');
+      }
+
+      final response = await SupabaseService.signInWithOAuth(
+        provider: OAuthProvider.apple,
+        idToken: idToken,
+        accessToken: authorizationCode,
+      );
+
+      if (response.session != null && mounted) {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (context) => const HomePage()),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        _showErrorDialog(
+          title: loc?.get('error_title') ?? 'Erreur de connexion',
+          message: _mapAuthError(e.toString(), loc),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  Widget _buildSocialAuthButtons({bool isSignup = false}) {
+    final loc = AppLocalizations.of(context);
+    return Column(
+      children: [
+        // Bouton Google (toujours affiché)
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton.icon(
+            onPressed: () => _signInWithGoogle(),
+            icon: const Icon(Icons.g_mobiledata),
+            label: Text(loc?.get('sign_in_with_google') ?? 'Continuer avec Google'),
+            style: ElevatedButton.styleFrom(
+              minimumSize: const Size(double.infinity, 50),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        // Bouton Apple (obligatoire sur iOS si login social tiers)
+        if (Theme.of(context).platform == TargetPlatform.iOS || !isSignup)
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: () => _signInWithApple(),
+              icon: const Icon(Icons.apple),
+              label: Text(loc?.get('sign_in_with_apple') ?? 'Continuer avec Apple'),
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size(double.infinity, 50),
+                backgroundColor: Colors.black,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
   }
 }

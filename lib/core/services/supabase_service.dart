@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:io';
+import 'dart:math';
 import 'package:gotrue/gotrue.dart';
 
 class SupabaseService {
@@ -31,6 +32,24 @@ class SupabaseService {
       // Si Confirm Email est désactivé dans le dashboard, l'utilisateur sera loggé auto
     );
     return response;
+  }
+
+  static String generateNonce() {
+    const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    final random = Random.secure();
+    return List.generate(32, (index) => chars[random.nextInt(chars.length)]).join();
+  }
+
+  static Future<AuthResponse> signInWithOAuth({
+    required OAuthProvider provider,
+    required String idToken,
+    String? accessToken,
+  }) async {
+    return await _auth.signInWithIdToken(
+      provider: provider,
+      idToken: idToken,
+      accessToken: accessToken,
+    );
   }
 
   static Future<void> signOut() async {
