@@ -24,6 +24,11 @@ class AppLocalizations {
     'sign_up': 'S\'inscrire',
     'no_account_prompt': 'Pas encore de compte ? S\'inscrire',
     'already_account_prompt': 'Déjà un compte ? Se connecter',
+    'welcome': 'Bienvenue',
+    'or_continue_with': 'Ou continuer avec',
+    'remember_me': 'Se souvenir de moi',
+    'no_account_question': 'Pas encore de compte ?',
+    'already_account_question': 'Déjà un compte ?',
     'sign_out': 'Se déconnecter',
     'email': 'Email',
     'password': 'Mot de passe',
@@ -148,6 +153,7 @@ class AppLocalizations {
         'Un email de confirmation vous a été envoyé.',
     'no_warranty_title': 'Aucun produit sous garantie',
     'edit_ticket': 'Modifier le ticket',
+    'sign_in_prompt': 'Connectez-vous à votre compte',
     // Social auth buttons
     'sign_in_with_google': 'Continuer avec Google',
     'sign_in_with_apple': 'Continuer avec Apple',
@@ -166,6 +172,11 @@ class AppLocalizations {
     'sign_up': 'Sign up',
     'no_account_prompt': 'No account yet? Sign up',
     'already_account_prompt': 'Already have an account? Sign in',
+    'welcome': 'Welcome',
+    'or_continue_with': 'Or continue with',
+    'remember_me': 'Remember me',
+    'no_account_question': 'No account yet?',
+    'already_account_question': 'Already have an account?',
     'sign_out': 'Sign out',
     'email': 'Email',
     'password': 'Password',
@@ -227,8 +238,7 @@ class AppLocalizations {
         'The App Store is not available at the moment. Please try again.',
     'payment_platform_unsupported':
         'Subscription payment is not supported on this platform.',
-    'payment_error_generic':
-        'Payment failed. Please try again.',
+    'payment_error_generic': 'Payment failed. Please try again.',
     'premium_activated': 'Congratulations! You are now Premium 🚀',
     'live_env': 'Live environment',
     'premium_banner_msg': 'Upgrade to Premium',
@@ -257,10 +267,8 @@ class AppLocalizations {
     'new_password': 'New password',
     'confirm_password': 'Confirm password',
     'passwords_dont_match': 'Passwords do not match',
-    'password_reset_success':
-        'Your password has been successfully reset!',
-    'reset_link_sent':
-        'A reset link has been sent to your email address.',
+    'password_reset_success': 'Your password has been successfully reset!',
+    'reset_link_sent': 'A reset link has been sent to your email address.',
     'forgot_email_title': 'Forgot email?',
     'forgot_email_content':
         'To recover your account, we invite you to:\n\n1. Search for "TicketScan" in your email boxes to find the sign-up email.\n\n2. If you have an active Premium subscription, contact support with your proof to recover your account.',
@@ -272,8 +280,7 @@ class AppLocalizations {
     'error_email_not_confirmed':
         'Your email has not yet been confirmed. Please check your inbox.',
     'error_user_not_found': 'No account found with this email address.',
-    'error_weak_password':
-        'Password must be at least 6 characters.',
+    'error_weak_password': 'Password must be at least 6 characters.',
     'error_email_taken': 'An account already exists with this email address.',
     'error_too_many_requests':
         'Too many attempts. Wait a few minutes before trying again.',
@@ -286,13 +293,13 @@ class AppLocalizations {
     'success_email_not_confirmed_msg':
         'Please check your email and click the confirmation link.',
     'success_account_created_title': 'Account created !',
-    'success_account_created_msg':
-        'A confirmation email has been sent to you.',
+    'success_account_created_msg': 'A confirmation email has been sent to you.',
     'no_warranty_title': 'No warranted product',
     'edit_ticket': 'Edit ticket',
     // Social auth buttons
     'sign_in_with_google': 'Continue with Google',
     'sign_in_with_apple': 'Continue with Apple',
+    'sign_in_prompt': 'Sign in to your account to continue',
   };
 
   String get(String key) {
