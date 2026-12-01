@@ -798,26 +798,26 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
   }
 
   Widget _buildSocialAuthButtons(AppLocalizations? loc) {
-    // Sign in with Apple : uniquement sur iOS (flux natif)
-    final bool showApple = Theme.of(context).platform == TargetPlatform.iOS;
-    return Column(
-      children: [
+  final bool isIOS = Theme.of(context).platform == TargetPlatform.iOS;
+  return Column(
+    children: [
+      // Google : masqué sur iOS
+      if (!isIOS)
         _socialButton(
           icon: SvgPicture.string(_googleSvg, width: 20, height: 20),
           label: loc?.get('sign_in_with_google') ?? 'Continuer avec Google',
           onPressed: _isLoading ? null : _signInWithGoogle,
         ),
-        if (showApple) ...[
-          const SizedBox(height: 12),
-          _socialButton(
-            icon: const Icon(Icons.apple, size: 24, color: _ink),
-            label: loc?.get('sign_in_with_apple') ?? 'Continuer avec Apple',
-            onPressed: _isLoading ? null : _signInWithApple,
-          ),
-        ],
-      ],
-    );
-  }
+      // Apple : uniquement sur iOS
+      if (isIOS)
+        _socialButton(
+          icon: const Icon(Icons.apple, size: 24, color: _ink),
+          label: loc?.get('sign_in_with_apple') ?? 'Continuer avec Apple',
+          onPressed: _isLoading ? null : _signInWithApple,
+        ),
+    ],
+  );
+}
 
   Widget _socialButton({
     required Widget icon,
