@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../data/models/ticket_model.dart';
 import '../../data/models/ticket_provider.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import '../../core/services/camera_service.dart';
 import '../../core/services/subscription_service.dart';
 import 'scan_page.dart';
@@ -35,7 +35,6 @@ class _TicketsPageState extends State<TicketsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
     final sub = Provider.of<SubscriptionService>(context);
     final provider = Provider.of<TicketProvider>(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -55,7 +54,7 @@ class _TicketsPageState extends State<TicketsPage> {
               Padding(
                 padding: EdgeInsets.fromLTRB(24, 8, 24, 24),
                 child: Text(
-                  loc?.get('app_name') ?? 'TicketScan',
+                  AppL10n.of(context, 'app_name'),
                   style: TextStyle(
                     color: primaryText,
                     fontSize: 24,
@@ -65,7 +64,7 @@ class _TicketsPageState extends State<TicketsPage> {
               ),
               ListTile(
                 leading: const Icon(Icons.home_outlined, color: _primary),
-                title: Text(loc?.get('home') ?? 'Accueil'),
+                title: Text(AppL10n.of(context, 'home')),
                 onTap: () => Navigator.pop(context),
               ),
               ListTile(
@@ -73,17 +72,17 @@ class _TicketsPageState extends State<TicketsPage> {
                   Icons.confirmation_number_outlined,
                   color: _primary,
                 ),
-                title: Text(loc?.get('my_tickets') ?? 'Mes tickets'),
+                title: Text(AppL10n.of(context, 'my_tickets')),
                 onTap: () => _openDrawerPage(const TicketListPage()),
               ),
               ListTile(
                 leading: const Icon(Icons.notifications_none, color: _primary),
-                title: Text(loc?.get('alerts') ?? 'Alertes'),
+                title: Text(AppL10n.of(context, 'alerts')),
                 onTap: () => _openDrawerPage(const AlertsPage()),
               ),
               ListTile(
                 leading: const Icon(Icons.person_outline, color: _primary),
-                title: Text(loc?.get('account') ?? 'Compte'),
+                title: Text(AppL10n.of(context, 'account')),
                 onTap: () => _openDrawerPage(
                   ProfilePage(onNavigateTab: widget.onNavigateTab),
                 ),
@@ -98,7 +97,7 @@ class _TicketsPageState extends State<TicketsPage> {
         leading: Builder(
           builder: (context) => IconButton(
             icon: Icon(Icons.menu, color: primaryText),
-            tooltip: loc?.get('menu') ?? 'Menu',
+            tooltip: AppL10n.of(context, 'menu'),
             onPressed: () => Scaffold.of(context).openDrawer(),
           ),
         ),
@@ -164,8 +163,7 @@ class _TicketsPageState extends State<TicketsPage> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      loc?.get('limit_reached_msg') ??
-                          'Limite de 3 tickets atteinte.',
+                      AppL10n.of(context, 'limit_reached_msg'),
                       style: const TextStyle(
                         color: Colors.orange,
                         fontWeight: FontWeight.bold,
@@ -186,7 +184,7 @@ class _TicketsPageState extends State<TicketsPage> {
               color: Theme.of(context).primaryColor,
               backgroundColor: Colors.grey.shade800,
               onRefresh: () => provider.loadTickets(),
-              child: _buildContent(provider, loc),
+              child: _buildContent(provider),
             ),
           ),
         ],
@@ -199,25 +197,25 @@ class _TicketsPageState extends State<TicketsPage> {
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
   }
 
-  Widget _buildContent(TicketProvider provider, AppLocalizations? loc) {
+  Widget _buildContent(TicketProvider provider) {
     if (provider.isLoading && provider.tickets.isEmpty)
       return const Center(child: CircularProgressIndicator(color: _primary));
 
     return ListView(
       padding: const EdgeInsets.only(bottom: 24),
       children: [
-        _buildWelcomeHeader(loc),
+        _buildWelcomeHeader(),
         _buildScanActions(),
         _buildSecurityCard(),
-        _buildStatsSection(provider.tickets, loc),
+        _buildStatsSection(provider.tickets),
         if (!context.read<SubscriptionService>().isPremium)
-          _buildPremiumCard(loc),
-        if (provider.tickets.isEmpty) _buildEmptyState(loc),
+          _buildPremiumCard(),
+        if (provider.tickets.isEmpty) _buildEmptyState(),
       ],
     );
   }
 
-  Widget _buildWelcomeHeader(AppLocalizations? loc) {
+  Widget _buildWelcomeHeader() {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final headingColor = isDark ? const Color(0xFFECF0F1) : _navy;
     final bodyColor = isDark ? const Color(0xFFBDC3C7) : _muted;
@@ -227,7 +225,7 @@ class _TicketsPageState extends State<TicketsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            loc?.get('welcome_title') ?? 'Bienvenue !',
+            AppL10n.of(context, 'welcome_title'),
             style: TextStyle(
               color: headingColor,
               fontSize: 30,
@@ -236,8 +234,7 @@ class _TicketsPageState extends State<TicketsPage> {
           ),
           SizedBox(height: 6),
           Text(
-            loc?.get('welcome_subtitle') ??
-                'Gardez vos tickets et garanties\nau même endroit.',
+            AppL10n.of(context, 'welcome_subtitle'),
             style: TextStyle(
               color: bodyColor,
               fontSize: 17,
@@ -251,8 +248,6 @@ class _TicketsPageState extends State<TicketsPage> {
   }
 
   Widget _buildScanActions() {
-    final loc = AppLocalizations.of(context);
-
     Future<void> pickImage() async {
       final imagePath = await CameraService.pickImageFromGallery();
       if (!mounted || imagePath == null) return;
@@ -276,7 +271,7 @@ class _TicketsPageState extends State<TicketsPage> {
               ).push(MaterialPageRoute(builder: (_) => const ScanPage())),
               icon: const Icon(Icons.camera_alt_outlined),
               label: Text(
-                loc?.get('scan_ticket_action') ?? 'Scanner un ticket',
+                AppL10n.of(context, 'scan_ticket_action'),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _primary,
@@ -300,7 +295,7 @@ class _TicketsPageState extends State<TicketsPage> {
               onPressed: pickImage,
               icon: const Icon(Icons.image_outlined),
               label: Text(
-                loc?.get('choose_image_action') ?? 'Choisir une image',
+                AppL10n.of(context, 'choose_image_action'),
               ),
               style: OutlinedButton.styleFrom(
                 backgroundColor: Theme.of(context).brightness == Brightness.dark
@@ -324,7 +319,6 @@ class _TicketsPageState extends State<TicketsPage> {
   }
 
   Widget _buildSecurityCard() {
-    final loc = AppLocalizations.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final headingColor = isDark ? const Color(0xFFECF0F1) : _navy;
     final bodyColor = isDark ? const Color(0xFFBDC3C7) : _muted;
@@ -356,7 +350,7 @@ class _TicketsPageState extends State<TicketsPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  loc?.get('security_title') ?? 'Vos tickets en toute sécurité',
+                  AppL10n.of(context, 'security_title'),
                   style: TextStyle(
                     color: headingColor,
                     fontSize: 16,
@@ -365,8 +359,7 @@ class _TicketsPageState extends State<TicketsPage> {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  loc?.get('security_description') ??
-                      'Prenez en photo vos reçus, notre IA extrait les informations et vous aide à gérer vos garanties.',
+                  AppL10n.of(context, 'security_description'),
                   style: TextStyle(color: bodyColor, height: 1.35),
                 ),
               ],
@@ -377,7 +370,7 @@ class _TicketsPageState extends State<TicketsPage> {
     );
   }
 
-  Widget _buildPremiumCard(AppLocalizations? loc) {
+  Widget _buildPremiumCard() {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final headingColor = isDark ? const Color(0xFFECF0F1) : _navy;
     final bodyColor = isDark ? const Color(0xFFBDC3C7) : _muted;
@@ -413,7 +406,7 @@ class _TicketsPageState extends State<TicketsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    loc?.get('upgrade_premium') ?? 'Passer à Premium',
+                    AppL10n.of(context, 'upgrade_premium'),
                     style: TextStyle(
                       color: headingColor,
                       fontSize: 16,
@@ -422,8 +415,7 @@ class _TicketsPageState extends State<TicketsPage> {
                   ),
                   SizedBox(height: 4),
                   Text(
-                    loc?.get('premium_description') ??
-                        'Tickets illimités, export PDF/CSV, extension de garantie et alertes.',
+                    AppL10n.of(context, 'premium_description'),
                     style: TextStyle(color: bodyColor, height: 1.3),
                   ),
                 ],
@@ -436,7 +428,7 @@ class _TicketsPageState extends State<TicketsPage> {
     );
   }
 
-  Widget _buildEmptyState(AppLocalizations? loc) {
+  Widget _buildEmptyState() {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Center(
       heightFactor: 1.4,
@@ -450,7 +442,7 @@ class _TicketsPageState extends State<TicketsPage> {
           ),
           const SizedBox(height: 16),
           Text(
-            loc?.get('no_tickets') ?? 'No tickets',
+            AppL10n.of(context, 'no_tickets'),
             style: TextStyle(
               color: isDark ? const Color(0xFFBDC3C7) : _muted,
               fontSize: 16,
@@ -461,7 +453,7 @@ class _TicketsPageState extends State<TicketsPage> {
     );
   }
 
-  Widget _buildStatsSection(List<TicketModel> tickets, AppLocalizations? loc) {
+  Widget _buildStatsSection(List<TicketModel> tickets) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final headingColor = isDark ? const Color(0xFFECF0F1) : _navy;
     final subscription = context.read<SubscriptionService>();
@@ -470,11 +462,11 @@ class _TicketsPageState extends State<TicketsPage> {
       subscription.freeLimit,
     );
     final ticketsValue = subscription.isPremium
-        ? loc?.get('unlimited') ?? 'Illimité'
+        ? AppL10n.of(context, 'unlimited')
         : '$remainingTickets';
     final ticketsSubtitle = subscription.isPremium
-        ? loc?.get('premium_access') ?? 'Accès Premium'
-        : loc?.get('tickets_remaining') ?? 'tickets restants';
+        ? AppL10n.of(context, 'premium_access')
+        : AppL10n.of(context, 'tickets_remaining');
     final expiringCount = tickets
         .where((ticket) => ticket.isWarrantyExpiringSoon())
         .length;
@@ -487,7 +479,7 @@ class _TicketsPageState extends State<TicketsPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                loc?.get('my_tickets') ?? 'Mes tickets',
+                AppL10n.of(context, 'my_tickets'),
                 style: TextStyle(
                   color: headingColor,
                   fontSize: 21,
@@ -499,7 +491,7 @@ class _TicketsPageState extends State<TicketsPage> {
                   MaterialPageRoute(builder: (_) => const TicketListPage()),
                 ),
                 icon: const Icon(Icons.chevron_right, size: 18),
-                label: Text(loc?.get('see_all') ?? 'Voir tout'),
+                label: Text(AppL10n.of(context, 'see_all')),
                 style: TextButton.styleFrom(
                   foregroundColor: _primary,
                   padding: EdgeInsets.zero,
@@ -512,7 +504,7 @@ class _TicketsPageState extends State<TicketsPage> {
             children: [
               Expanded(
                 child: _buildStatItem(
-                  loc?.get('tickets_label') ?? 'Tickets',
+                  AppL10n.of(context, 'tickets_label'),
                   ticketsValue,
                   ticketsSubtitle,
                   Icons.confirmation_number_outlined,
@@ -526,10 +518,9 @@ class _TicketsPageState extends State<TicketsPage> {
               const SizedBox(width: 10),
               Expanded(
                 child: _buildStatItem(
-                  loc?.get('products_under_warranty') ??
-                      'Produits\nsous garantie',
+                  AppL10n.of(context, 'products_under_warranty'),
                   '${tickets.where((ticket) => ticket.products.any((product) => product['hasWarranty'] == true)).length}',
-                  loc?.get('under_warranty') ?? 'sous garantie',
+                  AppL10n.of(context, 'under_warranty'),
                   Icons.shield_outlined,
                   const Color(0xFF00B87A),
                   Theme.of(context).brightness == Brightness.dark
@@ -541,9 +532,9 @@ class _TicketsPageState extends State<TicketsPage> {
               const SizedBox(width: 10),
               Expanded(
                 child: _buildStatItem(
-                  loc?.get('alerts_upcoming') ?? 'Alerte(s)\nà venir',
+                  AppL10n.of(context, 'alerts_upcoming'),
                   '$expiringCount',
-                  loc?.get('upcoming') ?? 'à venir',
+                  AppL10n.of(context, 'upcoming'),
                   Icons.notifications_none,
                   const Color(0xFFFFA400),
                   Theme.of(context).brightness == Brightness.dark
@@ -555,14 +546,13 @@ class _TicketsPageState extends State<TicketsPage> {
               const SizedBox(width: 10),
               Expanded(
                 child: _buildStatItem(
-                  loc?.get('premium_plan') ?? 'Premium',
+                  AppL10n.of(context, 'premium_plan'),
                   subscription.isPremium
-                      ? loc?.get('premium_active') ?? 'Actif'
-                      : loc?.get('upgrade_short') ?? 'Passez à',
+                      ? AppL10n.of(context, 'premium_active')
+                      : AppL10n.of(context, 'upgrade_short'),
                   subscription.isPremium
-                      ? loc?.get('full_access') ?? 'Accès complet'
-                      : loc?.get('premium_features') ??
-                            'Plus de\nfonctionnalités',
+                      ? AppL10n.of(context, 'full_access')
+                      : AppL10n.of(context, 'premium_features'),
                   Icons.workspace_premium_outlined,
                   const Color(0xFF6A35F2),
                   Theme.of(context).brightness == Brightness.dark

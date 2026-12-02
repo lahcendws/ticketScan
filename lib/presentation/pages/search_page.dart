@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../data/models/ticket_model.dart';
 import '../../core/services/supabase_service.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import '../widgets/ticket_card.dart';
 import 'ticket_detail_page.dart';
 
@@ -49,7 +49,7 @@ class _SearchPageState extends State<SearchPage> {
       });
     } catch (e) {
       _showErrorSnackBar(
-        AppLocalizations.of(context)?.get('generic_error') ?? 'Erreur',
+        AppL10n.of(context, 'generic_error'),
       );
     } finally {
       setState(() => _isLoading = false);
@@ -69,11 +69,9 @@ class _SearchPageState extends State<SearchPage> {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
-
     return Scaffold(
       appBar: AppBar(
-        title: Text(loc?.get('search_tickets') ?? 'Rechercher'),
+        title: Text(AppL10n.of(context, 'search_tickets')),
         elevation: 0,
       ),
       body: Column(
@@ -84,7 +82,7 @@ class _SearchPageState extends State<SearchPage> {
               controller: _searchController,
               onChanged: _performSearch,
               decoration: InputDecoration(
-                hintText: loc?.get('search_hint') ?? 'Rechercher un ticket...',
+                hintText: AppL10n.of(context, 'search_hint'),
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
@@ -108,28 +106,28 @@ class _SearchPageState extends State<SearchPage> {
               ),
             ),
           ),
-          if (!_hasSearched) _buildSearchSuggestions(loc),
+          if (!_hasSearched) _buildSearchSuggestions(),
           Expanded(child: _buildSearchResults()),
         ],
       ),
     );
   }
 
-  Widget _buildSearchSuggestions(AppLocalizations? loc) {
+  Widget _buildSearchSuggestions() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            loc?.get('quick_search') ?? 'Recherche rapide',
+            AppL10n.of(context, 'quick_search'),
             style: Theme.of(
               context,
             ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 24),
           Text(
-            loc?.get('recent_searches') ?? 'Recherches récentes',
+            AppL10n.of(context, 'recent_searches'),
             style: Theme.of(
               context,
             ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
@@ -149,7 +147,7 @@ class _SearchPageState extends State<SearchPage> {
                 ),
                 const SizedBox(width: 12),
                 Text(
-                  loc?.get('no_recent_searches') ?? 'Aucune recherche récente',
+                  AppL10n.of(context, 'no_recent_searches'),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ],
@@ -161,7 +159,6 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   Widget _buildSearchResults() {
-    final loc = AppLocalizations.of(context);
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -182,7 +179,7 @@ class _SearchPageState extends State<SearchPage> {
             ),
             const SizedBox(height: 16),
             Text(
-              loc?.get('no_results') ?? 'Aucun résultat trouvé',
+              AppL10n.of(context, 'no_results'),
               style: Theme.of(
                 context,
               ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),

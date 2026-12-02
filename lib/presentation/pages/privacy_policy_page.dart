@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 
 class PrivacyPolicyPage extends StatelessWidget {
   const PrivacyPolicyPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
-    final isFr = localizations?.locale.languageCode == 'fr';
+    final locale = Localizations.localeOf(context);
+    final isFr = locale.languageCode == 'fr';
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(localizations?.get('privacy_policy') ?? 'Confidentialité'),
+        title: Text(AppL10n.of(context, 'privacy_policy')),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24.0),

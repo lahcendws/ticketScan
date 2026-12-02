@@ -3,7 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../data/models/ticket_provider.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 
 class AlertsPage extends StatelessWidget {
   const AlertsPage({super.key});
@@ -19,8 +19,6 @@ class AlertsPage extends StatelessWidget {
         .tickets
         .where((ticket) => ticket.isWarrantyExpiringSoon())
         .toList();
-    final loc = AppLocalizations.of(context);
-    final locale = loc?.locale.toString() ?? 'fr_FR';
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final background = isDark
         ? const Color(0xFF1A1A2E)
@@ -36,7 +34,7 @@ class AlertsPage extends StatelessWidget {
         foregroundColor: heading,
         elevation: 0,
         title: Text(
-          loc?.get('alerts_title') ?? 'Alertes',
+          AppL10n.of(context, 'alerts_title'),
           style: TextStyle(fontWeight: FontWeight.w800, color: heading),
         ),
       ),
@@ -48,7 +46,7 @@ class AlertsPage extends StatelessWidget {
                   Icon(Icons.notifications_none, color: _primary, size: 52),
                   SizedBox(height: 14),
                   Text(
-                    loc?.get('no_alerts_title') ?? 'Aucune alerte à venir',
+                    AppL10n.of(context, 'no_alerts_title'),
                     style: TextStyle(
                       color: heading,
                       fontSize: 18,
@@ -57,8 +55,7 @@ class AlertsPage extends StatelessWidget {
                   ),
                   SizedBox(height: 6),
                   Text(
-                    loc?.get('no_alerts_description') ??
-                        'Vos prochaines échéances apparaîtront ici.',
+                    AppL10n.of(context, 'no_alerts_description'),
                     style: TextStyle(color: muted),
                   ),
                 ],
@@ -100,7 +97,7 @@ class AlertsPage extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              '${loc?.get('warranty_until') ?? 'Garantie jusqu\'au'} ${DateFormat('dd/MM/yyyy', locale).format(ticket.warrantyEndDate)}',
+                              '${AppL10n.of(context, 'warranty_until')} ${DateFormat('dd/MM/yyyy', Localizations.localeOf(context).languageCode).format(ticket.warrantyEndDate)}',
                               style: TextStyle(color: muted),
                             ),
                           ],

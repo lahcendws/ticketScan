@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/services/subscription_service.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 
 class PaymentPage extends StatefulWidget {
   final String plan;
@@ -37,8 +37,7 @@ class _PaymentPageState extends State<PaymentPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            AppLocalizations.of(context)?.get('premium_activated') ??
-                'Félicitations ! Vous êtes maintenant Premium 🚀',
+            AppL10n.of(context, 'premium_activated'),
           ),
           backgroundColor: Colors.green,
         ),
@@ -68,10 +67,7 @@ class _PaymentPageState extends State<PaymentPage> {
       Navigator.of(context).popUntil((route) => route.isFirst);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            AppLocalizations.of(context)?.get('premium_activated') ??
-                'Félicitations ! Vous êtes maintenant Premium 🚀',
-          ),
+          content: Text(AppL10n.of(context, 'premium_activated')),
           backgroundColor: Colors.green,
         ),
       );
@@ -80,7 +76,6 @@ class _PaymentPageState extends State<PaymentPage> {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
     final isYearly = _isYearly;
 
     return Scaffold(
@@ -89,7 +84,7 @@ class _PaymentPageState extends State<PaymentPage> {
         backgroundColor: Colors.white,
         elevation: 0,
         title: Text(
-          loc?.get('upgrade_premium') ?? 'Passer au Premium',
+          AppL10n.of(context, 'upgrade_premium'),
           style: const TextStyle(
             color: _darkTextColor,
             fontWeight: FontWeight.w800,
@@ -106,9 +101,8 @@ class _PaymentPageState extends State<PaymentPage> {
               const SizedBox(height: 20),
               Text(
                 isYearly
-                    ? (loc?.get('premium_yearly_detail') ?? 'Abonnement annuel')
-                    : (loc?.get('premium_monthly_detail') ??
-                          'Abonnement mensuel'),
+                    ? AppL10n.of(context, 'premium_yearly_detail')
+                    : AppL10n.of(context, 'premium_monthly_detail'),
                 style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
@@ -118,8 +112,7 @@ class _PaymentPageState extends State<PaymentPage> {
               ),
               const SizedBox(height: 12),
               Text(
-                loc?.get('premium_unlock_msg') ??
-                    'Accès illimité à toutes les fonctions',
+                AppL10n.of(context, 'premium_unlock_msg'),
                 style: TextStyle(
                   fontSize: 15,
                   color: Colors.grey.shade600,
@@ -158,8 +151,8 @@ class _PaymentPageState extends State<PaymentPage> {
                             children: [
                               Text(
                                 isYearly
-                                    ? (loc?.get('yearly') ?? 'Annuel')
-                                    : (loc?.get('monthly') ?? 'Mensuel'),
+                                    ? AppL10n.of(context, 'yearly')
+                                    : AppL10n.of(context, 'monthly'),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 18,
@@ -168,8 +161,7 @@ class _PaymentPageState extends State<PaymentPage> {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                loc?.get('manage_unlimited') ??
-                                    'Gérez tous vos tickets sans limite',
+                                AppL10n.of(context, 'manage_unlimited'),
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: Colors.grey.shade600,
@@ -204,7 +196,7 @@ class _PaymentPageState extends State<PaymentPage> {
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          loc?.get('best_value_badge') ?? 'Meilleure valeur',
+                          AppL10n.of(context, 'best_value_badge'),
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 11,
@@ -218,10 +210,8 @@ class _PaymentPageState extends State<PaymentPage> {
               const Spacer(),
               Text(
                 Platform.isAndroid
-                    ? loc?.get('payment_secure_note_google_play') ??
-                          'Le paiement sera traité de manière sécurisée par Google Play. Vous pouvez annuler à tout moment dans vos paramètres Google Play.'
-                    : loc?.get('payment_secure_note_app_store') ??
-                          'Le paiement sera traité de manière sécurisée par l\'App Store. Vous pouvez annuler à tout moment dans vos réglages.',
+                    ? AppL10n.of(context, 'payment_secure_note_google_play')
+                    : AppL10n.of(context, 'payment_secure_note_app_store'),
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
               ),
@@ -253,10 +243,8 @@ class _PaymentPageState extends State<PaymentPage> {
                         )
                       : Text(
                           Platform.isAndroid
-                              ? (loc?.get('payment_button_google_play') ??
-                                    'Payer via Google Play')
-                              : (loc?.get('payment_button_app_store') ??
-                                    'Payer via l\'App Store'),
+                              ? AppL10n.of(context, 'payment_button_google_play')
+                              : AppL10n.of(context, 'payment_button_app_store'),
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -286,14 +274,8 @@ class _PaymentPageState extends State<PaymentPage> {
           SnackBar(
             content: Text(
               Platform.isAndroid
-                  ? (AppLocalizations.of(
-                          context,
-                        )?.get('payment_service_unavailable_google_play') ??
-                        'Le service Google Play n\'est pas disponible pour le moment.')
-                  : (AppLocalizations.of(
-                          context,
-                        )?.get('payment_service_unavailable_app_store') ??
-                        'Le service App Store n\'est pas disponible pour le moment.'),
+                  ? AppL10n.of(context, 'payment_service_unavailable_google_play')
+                  : AppL10n.of(context, 'payment_service_unavailable_app_store'),
             ),
           ),
         );

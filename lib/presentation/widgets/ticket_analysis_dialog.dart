@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import '../../core/services/ocr_service.dart';
 
 class TicketAnalysisDialog extends StatefulWidget {
@@ -80,8 +80,7 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
       final dateParts = dateStr.split('/');
       if (dateParts.length != 3)
         throw Exception(
-          AppLocalizations.of(context)?.get('invalid_date_format') ??
-              'Format de date invalide',
+          AppL10n.of(context, 'invalid_date_format'),
         );
 
       final DateTime finalDate = DateTime(
@@ -133,7 +132,7 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            '${AppLocalizations.of(context)?.get('error_prefix') ?? 'Erreur : '}${e.toString()}',
+            '${AppL10n.of(context, 'error_prefix')}${e.toString()}',
           ),
           backgroundColor: Colors.red,
         ),
@@ -145,18 +144,16 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
       _productWarrantyStates.any((hasWarranty) => hasWarranty);
 
   Future<void> _warnNoWarranty() async {
-    final loc = AppLocalizations.of(context);
     await showDialog<bool>(
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
-          loc?.get('no_warranty_title') ?? 'Aucun produit sous garantie',
+          AppL10n.of(context, 'no_warranty_title'),
         ),
         content: Text(
-          loc?.get('no_warranty_msg') ??
-              'Ce ticket ne présente aucun produit sous garantie. Il ne sera pas enregistré : sans produit garanti, il est inutile pour le suivi des garanties. Activez la garantie sur au moins un produit pour le conserver, ou abandonnez ce scan.',
+          AppL10n.of(context, 'no_warranty_msg'),
         ),
         actions: [
           TextButton(
@@ -164,12 +161,12 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
               Navigator.pop(dialogContext);
               _close(null);
             },
-            child: Text(loc?.get('abandon_scan') ?? 'Abandonner le scan'),
+            child: Text(AppL10n.of(context, 'abandon_scan')),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
             child: Text(
-              loc?.get('edit_warranty') ?? 'Modifier la garantie',
+              AppL10n.of(context, 'edit_warranty'),
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 color: Color(0xFF4F73FB),
@@ -183,8 +180,6 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
-
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Container(
@@ -205,36 +200,33 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
                     const SizedBox(height: 24),
                     _buildFormField(
                       controller: _storeController,
-                      label: loc?.get('store_name') ?? 'Magasin',
+                      label: AppL10n.of(context, 'store_name'),
                       icon: Icons.store,
                     ),
                     const SizedBox(height: 16),
                     _buildFormField(
                       controller: _dateController,
-                      label: loc?.get('date_label') ?? 'Date (JJ/MM/AAAA)',
+                      label: AppL10n.of(context, 'date_label'),
                       icon: Icons.calendar_today,
                       keyboardType: TextInputType.datetime,
                     ),
                     const SizedBox(height: 16),
                     _buildFormField(
                       controller: _amountController,
-                      label: loc?.get('total_amount') ?? 'Montant total',
+                      label: AppL10n.of(context, 'total_amount'),
                       icon: Icons.euro,
                       keyboardType: TextInputType.number,
                     ),
                     const SizedBox(height: 16),
                     _buildFormField(
                       controller: _warrantyController,
-                      label:
-                          loc?.get('warranty_years_label') ??
-                          'Garantie (années)',
+                      label: AppL10n.of(context, 'warranty_years_label'),
                       icon: Icons.security,
                       keyboardType: TextInputType.number,
                     ),
                     const SizedBox(height: 24),
                     Text(
-                      loc?.get('edit_products_warranty') ??
-                          'Modifier les produits & Garantie :',
+                      AppL10n.of(context, 'edit_products_warranty'),
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
@@ -261,8 +253,7 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                loc?.get('no_warranty_banner') ??
-                                    'Aucun produit garanti — le ticket ne sera pas enregistré',
+                                AppL10n.of(context, 'no_warranty_banner'),
                                 style: const TextStyle(
                                   color: Colors.orange,
                                   fontSize: 12,
@@ -304,8 +295,7 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              AppLocalizations.of(context)?.get('verification_title') ??
-                  'Vérification',
+              AppL10n.of(context, 'verification_title'),
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 18,
@@ -342,8 +332,7 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
               children: [
                 const Icon(Icons.error_outline, color: Colors.red),
                 Text(
-                  AppLocalizations.of(context)?.get('error_image') ??
-                      'Erreur image',
+                  AppL10n.of(context, 'error_image'),
                   style: const TextStyle(fontSize: 10),
                 ),
               ],
@@ -378,8 +367,7 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
   Widget _buildEditableProductsList() {
     if (_productNameControllers.isEmpty) {
       return Text(
-        AppLocalizations.of(context)?.get('no_products_detected') ??
-            'Aucun produit détecté',
+        AppL10n.of(context, 'no_products_detected'),
       );
     }
 
@@ -402,8 +390,7 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
                 onPressed: () => setState(
                   () => _productWarrantyStates[index] = !isGuaranteed,
                 ),
-                tooltip:
-                    AppLocalizations.of(context)?.get('warranty') ?? 'Garantie',
+                tooltip: AppL10n.of(context, 'warranty'),
               ),
               Expanded(
                 flex: 3,
@@ -411,9 +398,7 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
                   controller: _productNameControllers[index],
                   style: const TextStyle(fontSize: 13),
                   decoration: InputDecoration(
-                    hintText:
-                        AppLocalizations.of(context)?.get('product_hint') ??
-                        'Produit',
+                    hintText: AppL10n.of(context, 'product_hint'),
                     border: const OutlineInputBorder(),
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 8,
@@ -434,9 +419,7 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
                     fontWeight: FontWeight.bold,
                   ),
                   decoration: InputDecoration(
-                    hintText:
-                        AppLocalizations.of(context)?.get('price_hint') ??
-                        'Prix',
+                    hintText: AppL10n.of(context, 'price_hint'),
                     border: const OutlineInputBorder(),
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 8,
@@ -453,7 +436,6 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
   }
 
   Widget _buildActions(BuildContext context) {
-    final loc = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.all(20),
       child: Row(
@@ -473,7 +455,7 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
                 ),
               ),
               child: Text(
-                loc?.get('cancel') ?? 'Annuler',
+                AppL10n.of(context, 'cancel'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
@@ -501,7 +483,7 @@ class _TicketAnalysisDialogState extends State<TicketAnalysisDialog> {
                 ),
               ),
               child: Text(
-                loc?.get('save') ?? 'Enregistrer',
+                AppL10n.of(context, 'save'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(

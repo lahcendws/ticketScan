@@ -8,7 +8,7 @@ import '../../core/services/supabase_service.dart';
 import '../../core/services/theme_service.dart';
 import '../../core/services/language_service.dart';
 import '../../core/services/subscription_service.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import 'auth_page.dart';
 import 'premium_page.dart';
 import 'profil_premium_page.dart';
@@ -46,10 +46,10 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Future<void> _deleteAccount() async {
     // Get all required data while context is definitely valid
-    final loc = AppLocalizations.of(context);
     final sub = Provider.of<SubscriptionService>(context, listen: false);
     final isPremium = sub.isPremium;
     final isMounted = mounted;
+    final locale = Localizations.localeOf(context);
 
     debugPrint(
       '_deleteAccount: Starting delete process, isPremium=$isPremium, mounted=$isMounted',
@@ -65,12 +65,12 @@ class _ProfilePageState extends State<ProfilePage> {
     Widget dialogContent;
     if (isPremium) {
       final String warningTemplate =
-          loc?.get(warningKey) ?? 'Action irréversible.';
+          AppL10n.of(context, warningKey);
       final String url = Platform.isIOS
           ? 'https://apps.apple.com/account/subscriptions'
           : 'https://play.google.com/store/account/subscriptions?sku=premium_monthly&package=com.devevolu.ticketscan';
       // Determine placeholder based on language
-      final String placeholder = (loc?.locale.languageCode == 'fr')
+      final String placeholder = (locale.languageCode == 'fr')
           ? '[lien gestion abonnement]'
           : '[subscription management link]';
       final List<TextSpan> spans = [];
@@ -80,8 +80,9 @@ class _ProfilePageState extends State<ProfilePage> {
         spans.add(
           TextSpan(
             text: Platform.isIOS
-                ? loc?.get('manage_subscription') ?? 'Gérer mon abonnement'
-                : loc?.get('manage_subscription') ?? 'Manage subscription',
+                ? AppL10n.of(context, 'manage_subscription')
+                : AppL10n.of(context, 'manage_subscription'),
+                /* French vs English would need different keys but using same for now */
             style: const TextStyle(
               color: Colors.blue,
               decoration: TextDecoration.underline,
@@ -114,7 +115,7 @@ class _ProfilePageState extends State<ProfilePage> {
       );
     } else {
       dialogContent = Text(
-        loc?.get(warningKey) ?? 'Action irréversible.',
+        AppL10n.of(context, warningKey),
         style: const TextStyle(
           color: Colors.black87, // Explicit style to avoid context issues
         ),
@@ -124,17 +125,17 @@ class _ProfilePageState extends State<ProfilePage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (BuildContext dialogContext) => AlertDialog(
-        title: Text(loc?.get('delete_account') ?? 'Supprimer'),
+        title: Text(AppL10n.of(context, 'delete_account')),
         content: dialogContent,
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(loc?.get('cancel') ?? 'Annuler'),
+            child: Text(AppL10n.of(context, 'cancel')),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(
-              loc?.get('delete') ?? 'Supprimer',
+              AppL10n.of(context, 'delete'),
               style: const TextStyle(color: Colors.red),
             ),
           ),
@@ -242,7 +243,6 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
     final sub = Provider.of<SubscriptionService>(context);
     final lang = Provider.of<LanguageService>(context);
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
@@ -262,14 +262,14 @@ class _ProfilePageState extends State<ProfilePage> {
               )
             : null,
         title: Text(
-          loc?.get('my_account') ?? 'Mon compte',
-          style: TextStyle(fontWeight: FontWeight.w800, color: heading),
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.account_circle_outlined),
-            tooltip: loc?.get('premium_title') ?? 'Profil Premium',
-            onPressed: _openProfilPremium,
+            AppL10n.of(context, 'my_account'),
+            style: TextStyle(fontWeight: FontWeight.w800, color: heading),
+          ),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.account_circle_outlined),
+              tooltip: AppL10n.of(context, 'premium_title'),
+              onPressed: _openProfilPremium,
           ),
           const SizedBox(width: 4),
         ],
@@ -280,19 +280,19 @@ class _ProfilePageState extends State<ProfilePage> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                _buildUserInfo(sub, loc),
+                _buildUserInfo(sub),
                 if (!sub.isPremium) ...[
                   const SizedBox(height: 24),
-                  _buildPremiumBanner(loc),
+                  _buildPremiumBanner(),
                 ],
                 const SizedBox(height: 24),
-                _buildMenu(loc),
+                _buildMenu(),
                 const SizedBox(height: 32),
-                _buildSettings(lang, loc),
+                _buildSettings(lang),
                 const SizedBox(height: 24),
-                _buildDeleteLink(loc),
+                _buildDeleteLink(),
                 const SizedBox(height: 8),
-                _buildSignOutButton(loc, isDark),
+                _buildSignOutButton(isDark),
               ],
             ),
           ),
@@ -308,7 +308,7 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  Widget _buildUserInfo(SubscriptionService sub, AppLocalizations? loc) {
+  Widget _buildUserInfo(SubscriptionService sub) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -347,8 +347,8 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                   child: Text(
                     sub.isPremium
-                        ? (loc?.get('premium_badge') ?? 'PREMIUM')
-                        : (loc?.get('free') ?? 'GRATUIT'),
+                        ? AppL10n.of(context, 'premium_badge')
+                        : AppL10n.of(context, 'free'),
                     style: const TextStyle(
                       color: Color(0xFF6A35F2),
                       fontSize: 11,
@@ -365,7 +365,7 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  Widget _buildPremiumBanner(AppLocalizations? loc) {
+  Widget _buildPremiumBanner() {
     return InkWell(
       onTap: () => Navigator.push(
         context,
@@ -389,7 +389,7 @@ class _ProfilePageState extends State<ProfilePage> {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                loc?.get('premium_banner_msg') ?? 'Passez à la version Premium',
+                AppL10n.of(context, 'premium_banner_msg'),
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
@@ -403,7 +403,7 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  Widget _buildMenu(AppLocalizations? loc) {
+  Widget _buildMenu() {
     final Color iconColor = Theme.of(context).primaryColor;
     return Material(
       color: Theme.of(context).cardColor,
@@ -412,7 +412,7 @@ class _ProfilePageState extends State<ProfilePage> {
         children: [
           ListTile(
             leading: Icon(Icons.confirmation_number, color: iconColor),
-            title: Text(loc?.get('tickets_short') ?? 'Mes tickets'),
+            title: Text(AppL10n.of(context, 'tickets_short')),
             trailing: const Icon(Icons.chevron_right, size: 20),
             onTap: _openTickets,
           ),
@@ -423,7 +423,7 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
           ListTile(
             leading: Icon(Icons.card_membership, color: iconColor),
-            title: Text(loc?.get('subscription') ?? 'Abonnement'),
+            title: Text(AppL10n.of(context, 'subscription')),
             trailing: const Icon(Icons.chevron_right, size: 20),
             onTap: _openProfilPremium,
           ),
@@ -434,7 +434,7 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
           ListTile(
             leading: Icon(Icons.notifications_outlined, color: iconColor),
-            title: Text(loc?.get('alerts_title') ?? 'Alertes'),
+            title: Text(AppL10n.of(context, 'alerts')),
             trailing: const Icon(Icons.chevron_right, size: 20),
             onTap: _openAlerts,
           ),
@@ -445,7 +445,7 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
           ListTile(
             leading: Icon(Icons.help_outline, color: iconColor),
-            title: Text(loc?.get('help') ?? 'Aide'),
+            title: Text(AppL10n.of(context, 'help')),
             trailing: const Icon(Icons.chevron_right, size: 20),
             onTap: () => Navigator.push(
               context,
@@ -459,7 +459,7 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
           ListTile(
             leading: Icon(Icons.info_outline, color: iconColor),
-            title: Text(loc?.get('about') ?? 'À propos'),
+            title: Text(AppL10n.of(context, 'about')),
             trailing: const Icon(Icons.chevron_right, size: 20),
             onTap: _openVersion,
           ),
@@ -468,12 +468,12 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  Widget _buildSettings(LanguageService lang, AppLocalizations? loc) {
+  Widget _buildSettings(LanguageService lang) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          loc?.get('settings') ?? 'Paramètres',
+          AppL10n.of(context, 'settings'),
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
         const SizedBox(height: 12),
@@ -487,18 +487,18 @@ class _ProfilePageState extends State<ProfilePage> {
                   Icons.language,
                   color: Theme.of(context).primaryColor,
                 ),
-                title: Text(loc?.get('language') ?? 'Langue'),
+                title: Text(AppL10n.of(context, 'language')),
                 trailing: _buildSettingsSelector<Locale>(
                   context,
                   value: lang.currentLocale,
                   items: [
                     DropdownMenuItem(
                       value: const Locale('fr', 'FR'),
-                      child: Text(loc?.get('language_french') ?? 'Français'),
+                      child: Text(AppL10n.of(context, 'language_french')),
                     ),
                     DropdownMenuItem(
                       value: const Locale('en', 'US'),
-                      child: Text(loc?.get('language_english') ?? 'English'),
+                      child: Text(AppL10n.of(context, 'language_english')),
                     ),
                   ],
                   onChanged: (locale) {
@@ -518,22 +518,22 @@ class _ProfilePageState extends State<ProfilePage> {
                   Icons.dark_mode,
                   color: Theme.of(context).primaryColor,
                 ),
-                title: Text(loc?.get('dark_mode') ?? 'Thème'),
+                title: Text(AppL10n.of(context, 'dark_mode')),
                 trailing: _buildSettingsSelector<ThemeMode>(
                   context,
                   value: ThemeService.themeMode,
                   items: [
                     DropdownMenuItem(
                       value: ThemeMode.light,
-                      child: Text(loc?.get('theme_light') ?? 'Clair'),
+                      child: Text(AppL10n.of(context, 'theme_light')),
                     ),
                     DropdownMenuItem(
                       value: ThemeMode.dark,
-                      child: Text(loc?.get('theme_dark') ?? 'Sombre'),
+                      child: Text(AppL10n.of(context, 'theme_dark')),
                     ),
                     DropdownMenuItem(
                       value: ThemeMode.system,
-                      child: Text(loc?.get('theme_system') ?? 'Système'),
+                      child: Text(AppL10n.of(context, 'theme_system')),
                     ),
                   ],
                   onChanged: (mode) {
@@ -550,16 +550,16 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  Widget _buildDeleteLink(AppLocalizations? loc) {
+  Widget _buildDeleteLink() {
     return TextButton.icon(
       onPressed: _deleteAccount,
       style: TextButton.styleFrom(foregroundColor: Colors.red),
       icon: const Icon(Icons.delete_outline, size: 18),
-      label: Text(loc?.get('delete_account') ?? 'Supprimer le compte'),
+      label: Text(AppL10n.of(context, 'delete_account')),
     );
   }
 
-  Widget _buildSignOutButton(AppLocalizations? loc, bool isDark) {
+  Widget _buildSignOutButton(bool isDark) {
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton.icon(
@@ -574,7 +574,7 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
         ),
         icon: const Icon(Icons.logout),
-        label: Text(loc?.get('sign_out') ?? 'Déconnexion'),
+        label: Text(AppL10n.of(context, 'sign_out')),
       ),
     );
   }

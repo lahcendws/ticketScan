@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/services/supabase_service.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import '../widgets/custom_text_field.dart';
 import '../widgets/primary_button.dart';
 
@@ -27,7 +27,6 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isLoading = true);
 
-    final loc = AppLocalizations.of(context);
     try {
       final redirectUrl = 'ticketscan://login-callback';
       await SupabaseService.resetPassword(
@@ -40,20 +39,15 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           context: context,
           barrierDismissible: false,
           builder: (context) => AlertDialog(
-            title: Text(
-              loc?.get('reset_password') ?? 'Réinitialiser le mot de passe',
-            ),
-            content: Text(
-              loc?.get('reset_link_sent') ??
-                  'Un lien de réinitialisation a été envoyé à votre adresse email.',
-            ),
+            title: Text(AppL10n.of(context, 'reset_password')),
+            content: Text(AppL10n.of(context, 'reset_link_sent')),
             actions: [
               TextButton(
                 onPressed: () {
                   Navigator.pop(context); // close dialog
                   Navigator.pop(context); // return to auth_page
                 },
-                child: const Text('OK'),
+                child: Text(AppL10n.of(context, 'ok')),
               ),
             ],
           ),
@@ -74,28 +68,22 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
   }
 
   void _showForgotEmailDialog() {
-    final loc = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(loc?.get('forgot_email_title') ?? 'Email oublié ?'),
-        content: Text(
-          loc?.get('forgot_email_content') ??
-              'Instructions pour retrouver votre email...',
-        ),
+        title: Text(AppL10n.of(context, 'forgot_email_title')),
+        content: Text(AppL10n.of(context, 'forgot_email_content')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(loc?.get('cancel') ?? 'Fermer'),
+            child: Text(AppL10n.of(context, 'cancel')),
           ),
           ElevatedButton(
             onPressed: () {
               Navigator.pop(context);
               _contactSupport();
             },
-            child: Text(
-              loc?.get('contact_support_button') ?? 'Contacter le support',
-            ),
+            child: Text(AppL10n.of(context, 'contact_support_button')),
           ),
         ],
       ),
@@ -133,12 +121,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          loc?.get('reset_password') ?? 'Réinitialiser le mot de passe',
-        ),
+        title: Text(AppL10n.of(context, 'reset_password')),
         elevation: 0,
         backgroundColor: Colors.transparent,
         foregroundColor: Theme.of(context).colorScheme.onBackground,
@@ -153,7 +138,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
               children: [
                 const SizedBox(height: 20),
                 Text(
-                  loc?.get('reset_password') ?? 'Réinitialiser le mot de passe',
+                  AppL10n.of(context, 'reset_password'),
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).primaryColor,
@@ -162,15 +147,14 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  loc?.get('limit_reached_sub') ??
-                      'Entrez votre e-mail pour recevoir un lien de réinitialisation.',
+                  AppL10n.of(context, 'limit_reached_sub'),
                   style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 40),
                 CustomTextField(
                   controller: _emailController,
-                  label: loc?.get('email') ?? 'Email',
+                  label: AppL10n.of(context, 'email'),
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: Icons.email_outlined,
                   validator: (value) {
@@ -187,7 +171,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 ),
                 const SizedBox(height: 24),
                 PrimaryButton(
-                  text: loc?.get('send_reset_link') ?? 'Envoyer le lien',
+                  text: AppL10n.of(context, 'send_reset_link'),
                   onPressed: _submit,
                   isLoading: _isLoading,
                 ),
@@ -195,11 +179,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 Center(
                   child: TextButton(
                     onPressed: _showForgotEmailDialog,
-                    child: Text(
-                      loc?.get('forgot_email') ??
-                          'Identifiant / Email oublié ?',
-                      style: const TextStyle(fontSize: 14),
-                    ),
+                    child: Text(AppL10n.of(context, 'forgot_email')),
                   ),
                 ),
               ],

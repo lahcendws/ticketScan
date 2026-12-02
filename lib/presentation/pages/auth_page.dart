@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/services/supabase_service.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import '../widgets/custom_text_field.dart';
 import '../widgets/primary_button.dart';
 import 'home_page.dart';
-import 'privacy_policy_page.dart'; // Import ajouté
 import 'forgot_password_page.dart';
 
 class AuthPage extends StatefulWidget {
@@ -25,28 +24,25 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
   bool _obscurePassword = true;
 
   void _showForgotEmailDialog() {
-    final loc = AppLocalizations.of(context);
+    final String key = Localizations.localeOf(context).languageCode == 'fr' ? 'forgot_email_title' : 'forgot_email_title';
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(loc?.get('forgot_email_title') ?? 'Email oublié ?'),
+        title: Text(AppL10n.of(context, key) ?? 'Email oublié ?'),
         content: Text(
-          loc?.get('forgot_email_content') ??
-              'Instructions pour retrouver votre email...',
+          AppL10n.of(context, 'forgot_email_content') ?? 'Instructions pour retrouver votre email...',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(loc?.get('cancel') ?? 'Fermer'),
+            child: Text(AppL10n.of(context, 'cancel') ?? 'Fermer'),
           ),
           ElevatedButton(
             onPressed: () {
               Navigator.pop(context);
               _contactSupport();
             },
-            child: Text(
-              loc?.get('contact_support_button') ?? 'Contacter le support',
-            ),
+            child: Text(AppL10n.of(context, 'contact_support_button') ?? 'Contacter le support'),
           ),
         ],
       ),
@@ -110,49 +106,42 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  String _mapAuthError(String errorMessage, AppLocalizations? loc) {
+  String _mapAuthError(String errorMessage) {
     final msg = errorMessage.toLowerCase();
     if (msg.contains('invalid login credentials') ||
         msg.contains('invalid_credentials')) {
-      return loc?.get('error_invalid_credentials') ??
-          'Email ou mot de passe incorrect.';
+      return AppL10n.of(context, 'error_invalid_credentials');
     }
     if (msg.contains('email not confirmed') ||
         msg.contains('email_not_confirmed')) {
-      return loc?.get('error_email_not_confirmed') ??
-          'Votre email n\'a pas été confirmé.';
+      return AppL10n.of(context, 'error_email_not_confirmed');
     }
     if (msg.contains('user not found') || msg.contains('user_not_found')) {
-      return loc?.get('error_user_not_found') ??
-          'Aucun compte trouvé avec cette adresse.';
+      return AppL10n.of(context, 'error_user_not_found');
     }
     if (msg.contains('weak password') || msg.contains('weak_password')) {
-      return loc?.get('error_weak_password') ??
-          'Le mot de passe doit contenir au moins 6 caractères.';
+      return AppL10n.of(context, 'error_weak_password');
     }
     if (msg.contains('already registered') ||
         msg.contains('user_already_exists') ||
         msg.contains('already been registered')) {
-      return loc?.get('error_email_taken') ??
-          'Un compte existe déjà avec cette adresse.';
+      return AppL10n.of(context, 'error_email_taken');
     }
     if (msg.contains('rate limit') ||
         msg.contains('too many requests') ||
         msg.contains('over_request_rate_limit')) {
-      return loc?.get('error_too_many_requests') ??
-          'Trop de tentatives. Veuillez patienter.';
+      return AppL10n.of(context, 'error_too_many_requests');
     }
     if (msg.contains('network') ||
         msg.contains('socket') ||
         msg.contains('connection')) {
-      return loc?.get('error_network') ?? 'Erreur de connexion réseau.';
+      return AppL10n.of(context, 'error_network');
     }
-    return loc?.get('error_generic') ?? 'Une erreur est survenue.';
+    return AppL10n.of(context, 'error_generic');
   }
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    final loc = AppLocalizations.of(context);
     setState(() => _isLoading = true);
     try {
       if (_isLogin) {
@@ -166,12 +155,8 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
           );
         } else if (mounted) {
           _showInfoDialog(
-            title:
-                loc?.get('success_email_not_confirmed_title') ??
-                'Email non confirmé',
-            message:
-                loc?.get('success_email_not_confirmed_msg') ??
-                'Veuillez vérifier votre boîte mail.',
+            title: AppL10n.of(context, 'success_email_not_confirmed_title') ?? 'Email non confirmé',
+            message: AppL10n.of(context, 'success_email_not_confirmed_msg') ?? 'Veuillez vérifier votre boîte mail.',
           );
         }
       } else {
@@ -188,14 +173,11 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
           } else {
             // Email confirmation is enabled, show confirmation message with resend option
             _showInfoDialog(
-              title:
-                  loc?.get('success_account_created_title') ?? 'Compte créé !',
-              message:
-                  loc?.get('success_account_created_msg') ??
-                  'Un email de confirmation vous a été envoyé.',
+              title: AppL10n.of(context, 'success_account_created_title') ?? 'Compte créé !',
+              message: AppL10n.of(context, 'success_account_created_msg') ?? 'Un email de confirmation vous a été envoyé.',
               onConfirm: () => setState(() => _isLogin = true),
               onResend: () => _resendConfirmationEmail(
-                loc?.get('email') ?? _emailController.text.trim(),
+                AppL10n.of(context, 'email') ?? _emailController.text.trim(),
               ),
             );
           }
@@ -204,11 +186,11 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
     } catch (e) {
       if (mounted) {
         final errorTitle = _isLogin
-            ? (loc?.get('error_title') ?? 'Erreur de connexion')
-            : (loc?.get('error_signup_title') ?? 'Erreur d\'inscription');
+            ? AppL10n.of(context, 'error_title')
+            : AppL10n.of(context, 'error_signup_title');
         _showErrorDialog(
           title: errorTitle,
-          message: _mapAuthError(e.toString(), loc),
+          message: _mapAuthError(e.toString()),
         );
       }
     } finally {
@@ -257,8 +239,7 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                     onResend?.call();
                   },
                   child: Text(
-                    AppLocalizations.of(context)?.get('resend_email') ??
-                        'Renvoyer l\'email',
+                    AppL10n.of(context, 'resend_email') ?? 'Renvoyer l\'email',
                     style: TextStyle(
                       color: Theme.of(context).primaryColor,
                       fontSize: 12,
@@ -280,7 +261,7 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                   ),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
-                child: Text(AppLocalizations.of(context)?.get('ok') ?? 'OK'),
+                child: Text(AppL10n.of(context, 'ok') ?? 'OK'),
               ),
             ],
           ),
@@ -323,7 +304,7 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                 ),
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
-              child: Text(AppLocalizations.of(context)?.get('ok') ?? 'OK'),
+              child: Text(AppL10n.of(context, 'ok') ?? 'OK'),
             ),
           ),
         ],
@@ -339,7 +320,6 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -380,7 +360,7 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                       CustomTextField(
                         key: const Key('email_field'),
                         controller: _emailController,
-                        label: loc?.get('email') ?? 'Email',
+                        label: AppL10n.of(context, 'email') ?? 'Email',
                         keyboardType: TextInputType.emailAddress,
                         prefixIcon: Icons.email_outlined,
                       ),
@@ -388,7 +368,7 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                       CustomTextField(
                         key: const Key('password_field'),
                         controller: _passwordController,
-                        label: loc?.get('password') ?? 'Mot de passe',
+                        label: AppL10n.of(context, 'password') ?? 'Mot de passe',
                         obscureText: _obscurePassword,
                         prefixIcon: Icons.lock_outline,
                         suffixIcon: IconButton(
@@ -405,10 +385,33 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                       const SizedBox(height: 24),
                       PrimaryButton(
                         text: _isLogin
-                            ? (loc?.get('sign_in') ?? 'Se connecter')
-                            : (loc?.get('sign_up') ?? 'S\'inscrire'),
+                            ? AppL10n.of(context, 'sign_in') ?? 'Se connecter'
+                            : AppL10n.of(context, 'sign_up') ?? 'S\'inscrire',
                         onPressed: _submit,
                         isLoading: _isLoading,
+                      ),
+                      const SizedBox(height: 24),
+                      // BIENVENUE / WELCOME
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            AppL10n.of(context, 'welcome_title') ?? 'Bienvenue !',
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          Flexible(
+                            child: Text(
+                              AppL10n.of(context, 'welcome_subtitle') ?? 'Gardez vos tickets et garanties\nau même endroit.',
+                              style: const TextStyle(
+                                fontSize: 10,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 24),
                       Center(
@@ -416,10 +419,8 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                           onPressed: _toggleAuthMode,
                           child: Text(
                             _isLogin
-                                ? (loc?.get('no_account_prompt') ??
-                                      'Pas encore de compte ? S\'inscrire')
-                                : (loc?.get('already_account_prompt') ??
-                                      'Déjà un compte ? Se connecter'),
+                                ? AppL10n.of(context, 'no_account_question') ?? 'Pas encore de compte ? S\'inscrire'
+                                : AppL10n.of(context, 'already_account_question') ?? 'Déjà un compte ? Se connecter',
                           ),
                         ),
                       ),
@@ -434,8 +435,7 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                               ),
                             ),
                             child: Text(
-                              loc?.get('forgot_password') ??
-                                  'Mot de passe oublié ?',
+                              AppL10n.of(context, 'forgot_password') ?? 'Mot de passe oublié ?',
                               style: TextStyle(
                                 fontSize: 11,
                                 color: Theme.of(
@@ -447,25 +447,6 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                         ),
                       ],
                       const SizedBox(height: 30),
-                      // LIEN LÉGAL OBLIGATOIRE
-                      Center(
-                        child: TextButton(
-                          onPressed: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const PrivacyPolicyPage(),
-                            ),
-                          ),
-                          child: Text(
-                            loc?.get('privacy_policy') ??
-                                'Politique de confidentialité',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              decoration: TextDecoration.underline,
-                            ),
-                          ),
-                        ),
-                      ),
                     ],
                   ),
                 ),
