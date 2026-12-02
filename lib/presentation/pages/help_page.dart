@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import '../../core/services/supabase_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:convert';
@@ -73,19 +73,15 @@ class _HelpPageState extends State<HelpPage> {
   }
 
   void _showSuccessDialog() {
-    final loc = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(loc?.get('support_title') ?? 'Contact support'),
-        content: Text(
-          loc?.get('success_message_sent') ??
-              'Your message has been sent successfully. We will respond shortly.',
-        ),
+        title: Text(AppL10n.of(context, 'support_title')),
+        content: Text(AppL10n.of(context, 'success_message_sent')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(loc?.get('ok') ?? 'OK'),
+            child: Text(AppL10n.of(context, 'ok')),
           ),
         ],
       ),
@@ -94,10 +90,10 @@ class _HelpPageState extends State<HelpPage> {
 
   Future<List<FaqItem>> _loadFaqFromAssets() async {
     // Get the locale before the async call to avoid using BuildContext across async gap
-    final locale = AppLocalizations.of(context)?.locale.languageCode ?? 'en';
+    final locale = Localizations.localeOf(context);
     final String raw = await rootBundle.loadString('assets/faq.json');
     final Map<String, dynamic> jsonData = json.decode(raw);
-    final String langKey = locale == 'fr' ? 'fr' : 'en';
+    final String langKey = locale.languageCode == 'fr' ? 'fr' : 'en';
     final List<dynamic> faqList = jsonData[langKey];
     return faqList
         .map(
@@ -109,12 +105,7 @@ class _HelpPageState extends State<HelpPage> {
         .toList();
   }
 
-  Widget _buildFAQList(
-    AppLocalizations? loc,
-    bool isDark,
-    Color heading,
-    Color muted,
-  ) {
+  Widget _buildFAQList(bool isDark, Color heading, Color muted) {
     return FutureBuilder<List<FaqItem>>(
       future: _loadFaqFromAssets(),
       builder: (context, snapshot) {
@@ -159,12 +150,7 @@ class _HelpPageState extends State<HelpPage> {
     );
   }
 
-  Widget _buildContactFormHeader(
-    AppLocalizations? loc,
-    bool isDark,
-    Color heading,
-    Color muted,
-  ) {
+  Widget _buildContactFormHeader(bool isDark, Color heading, Color muted) {
     return InkWell(
       onTap: () {
         setState(() {
@@ -183,7 +169,7 @@ class _HelpPageState extends State<HelpPage> {
           children: [
             // Write us button
             PrimaryButton(
-              text: loc?.get('write_us') ?? 'Write to us',
+              text: AppL10n.of(context, 'write_us'),
               onPressed: () {
                 setState(() {
                   _showForm = !_showForm;
@@ -194,8 +180,7 @@ class _HelpPageState extends State<HelpPage> {
             const SizedBox(height: 12),
             // Description text
             Text(
-              loc?.get('support_description') ??
-                  'A question or an issue? Our team answers by email.',
+              AppL10n.of(context, 'support_description'),
               style: TextStyle(color: muted),
             ),
           ],
@@ -204,12 +189,7 @@ class _HelpPageState extends State<HelpPage> {
     );
   }
 
-  Widget _buildContactFormBody(
-    AppLocalizations? loc,
-    bool isDark,
-    Color heading,
-    Color muted,
-  ) {
+  Widget _buildContactFormBody(bool isDark, Color heading, Color muted) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
@@ -224,12 +204,11 @@ class _HelpPageState extends State<HelpPage> {
             // ---- NAME ----
             CustomTextField(
               controller: _nameController,
-              label: loc?.get('name') ?? 'Name',
-              hintText: loc?.get('name_hint') ?? 'Enter your name',
+              label: AppL10n.of(context, 'name'),
+              hintText: AppL10n.of(context, 'name_hint'),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return loc?.get('error_field_required') ??
-                      'This field is required';
+                  return AppL10n.of(context, 'error_field_required');
                 }
                 return null;
               },
@@ -241,16 +220,16 @@ class _HelpPageState extends State<HelpPage> {
             /*
             CustomTextField(
               controller: _emailController,
-              label: loc?.get('email') ?? 'Email',
-              hintText: loc?.get('email_hint') ?? 'Enter your email',
+              label: AppL10n.of(context, 'email'),
+              hintText: AppL10n.of(context, 'email_hint'),
               keyboardType: TextInputType.emailAddress,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return loc?.get('error_field_required') ?? 'This field is required';
+                  return AppL10n.of(context, 'error_field_required');
                 }
                 if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
                     .hasMatch(value)) {
-                  return loc?.get('error_invalid_email') ?? 'Enter a valid email';
+                  return AppL10n.of(context, 'error_invalid_email');
                 }
                 return null;
               },
@@ -260,12 +239,11 @@ class _HelpPageState extends State<HelpPage> {
             // ---- SUBJECT ----
             CustomTextField(
               controller: _subjectController,
-              label: loc?.get('subject') ?? 'Subject',
-              hintText: loc?.get('subject_hint') ?? 'Enter subject',
+              label: AppL10n.of(context, 'subject'),
+              hintText: AppL10n.of(context, 'subject_hint'),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return loc?.get('error_field_required') ??
-                      'This field is required';
+                  return AppL10n.of(context, 'error_field_required');
                 }
                 return null;
               },
@@ -274,13 +252,12 @@ class _HelpPageState extends State<HelpPage> {
             // ---- MESSAGE ----
             CustomTextField(
               controller: _messageController,
-              label: loc?.get('message') ?? 'Message',
-              hintText: loc?.get('message_hint') ?? 'Enter your message',
+              label: AppL10n.of(context, 'message'),
+              hintText: AppL10n.of(context, 'message_hint'),
               maxLines: 5,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return loc?.get('error_field_required') ??
-                      'This field is required';
+                  return AppL10n.of(context, 'error_field_required');
                 }
                 return null;
               },
@@ -288,7 +265,7 @@ class _HelpPageState extends State<HelpPage> {
             const SizedBox(height: 24),
             // ---- SEND BUTTON (label from localisation) ----
             PrimaryButton(
-              text: loc?.get('send_button') ?? 'Send',
+              text: AppL10n.of(context, 'send_button'),
               onPressed: _submitForm,
               isLoading: _isLoading,
             ),
@@ -300,7 +277,6 @@ class _HelpPageState extends State<HelpPage> {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color heading = isDark
         ? const Color(0xFFECF0F1)
@@ -315,7 +291,7 @@ class _HelpPageState extends State<HelpPage> {
         foregroundColor: heading,
         elevation: 0,
         title: Text(
-          loc?.get('support_title') ?? 'Contact support',
+          AppL10n.of(context, 'support_title'),
           style: TextStyle(fontWeight: FontWeight.w800, color: heading),
         ),
         centerTitle: true,
@@ -326,19 +302,19 @@ class _HelpPageState extends State<HelpPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // Contact form header (always visible)
-            _buildContactFormHeader(loc, isDark, heading, muted),
+            _buildContactFormHeader(isDark, heading, muted),
             // Animated form body
             AnimatedSize(
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,
               child: _showForm
-                  ? _buildContactFormBody(loc, isDark, heading, muted)
+                  ? _buildContactFormBody(isDark, heading, muted)
                   : Container(), // empty container when collapsed
             ),
             const SizedBox(height: 24),
             // FAQ title
             Text(
-              loc?.get('faq') ?? 'FAQ',
+              AppL10n.of(context, 'faq'),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 18,
@@ -346,7 +322,7 @@ class _HelpPageState extends State<HelpPage> {
               ),
             ),
             const SizedBox(height: 16),
-            _buildFAQList(loc, isDark, heading, muted),
+            _buildFAQList(isDark, heading, muted),
           ],
         ),
       ),

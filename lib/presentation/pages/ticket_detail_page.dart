@@ -3,7 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../../data/models/ticket_model.dart';
 import '../../data/models/ticket_provider.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/services/pdf_service.dart';
 import '../../core/services/subscription_service.dart';
@@ -118,11 +118,10 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
       return;
     }
 
-    final localizations = AppLocalizations.of(context);
     try {
       await TicketShareService.shareTicket(
         widget.ticket,
-        locale: localizations?.locale.toString() ?? 'fr_FR',
+        locale: Localizations.localeOf(context).toString(),
       );
     } catch (error) {
       if (!mounted) return;
@@ -177,7 +176,6 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
     final ticketId = widget.ticket.id;
     if (ticketId == null) return;
 
-    final localizations = AppLocalizations.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final surfaceColor = isDark ? const Color(0xFF16213E) : Colors.white;
     final textColor = isDark
@@ -193,19 +191,18 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
         backgroundColor: surfaceColor,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
-          localizations?.get('delete_ticket') ?? 'Supprimer le ticket',
+          AppL10n.of(context, 'delete_ticket'),
           style: TextStyle(color: textColor),
         ),
         content: Text(
-          localizations?.get('delete_ticket_warning') ??
-              'Ce ticket sera supprimé définitivement.',
+          AppL10n.of(context, 'delete_ticket_warning'),
           style: TextStyle(color: mutedText),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
             child: Text(
-              localizations?.get('cancel') ?? 'Annuler',
+              AppL10n.of(context, 'cancel'),
               style: TextStyle(color: mutedText),
             ),
           ),
@@ -220,14 +217,14 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                    localizations?.get('ticket_deleted') ?? 'Ticket supprimé',
+                    AppL10n.of(context, 'ticket_deleted'),
                   ),
                 ),
               );
               Navigator.of(context).pop();
             },
             child: Text(
-              localizations?.get('delete') ?? 'Supprimer',
+              AppL10n.of(context, 'delete'),
               style: const TextStyle(color: Colors.red),
             ),
           ),
@@ -300,17 +297,15 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
   }
 
   Future<void> _showNoWarrantyEditWarning() async {
-    final loc = AppLocalizations.of(context);
     await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) => AlertDialog(
         title: Text(
-          loc?.get('no_warranty_title') ?? 'Aucun produit sous garantie',
+          AppL10n.of(context, 'no_warranty_title'),
         ),
         content: Text(
-          loc?.get('no_warranty_edit_msg') ??
-              'Ce ticket ne peut pas être modifié sans produit sous garantie. La modification ne sera pas enregistrée.',
+          AppL10n.of(context, 'no_warranty_edit_msg'),
         ),
         actions: [
           TextButton(
@@ -324,20 +319,20 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                    loc?.get('ticket_deleted') ?? 'Ticket supprimé',
+                    AppL10n.of(context, 'ticket_deleted'),
                   ),
                 ),
               );
               Navigator.of(context).pop();
             },
             child: Text(
-              loc?.get('delete_invalid_ticket') ?? 'Supprimer le ticket',
+              AppL10n.of(context, 'delete_invalid_ticket'),
               style: const TextStyle(color: Colors.red),
             ),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: Text(loc?.get('edit_warranty') ?? 'Modifier la garantie'),
+            child: Text(AppL10n.of(context, 'edit_warranty')),
           ),
         ],
       ),
@@ -417,8 +412,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
-    final locale = localizations?.locale.toString() ?? 'fr_FR';
+    final locale = Localizations.localeOf(context).toString();
     final primary = Theme.of(context).primaryColor;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final surfaceColor = isDark ? const Color(0xFF16213E) : Colors.white;
@@ -437,8 +431,8 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
         elevation: 0,
         title: Text(
           _isEditing
-              ? (localizations?.get('edit_ticket') ?? 'Modifier le ticket')
-              : (localizations?.get('ticket_details') ?? 'Détails du ticket'),
+              ? AppL10n.of(context, 'edit_ticket')
+              : AppL10n.of(context, 'ticket_details'),
           style: TextStyle(
             fontWeight: FontWeight.w800,
             color: textOnSurface,
@@ -461,9 +455,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                   )
                 : PopupMenuButton<String>(
                     icon: Icon(Icons.more_vert, color: mutedColor),
-                    tooltip:
-                        localizations?.get('ticket_actions') ??
-                        'Actions du ticket',
+                    tooltip: AppL10n.of(context, 'ticket_actions'),
                     onSelected: (value) {
                       switch (value) {
                         case 'share':
@@ -489,7 +481,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                             const SizedBox(width: 12),
                             Flexible(
                               child: Text(
-                                localizations?.get('share') ?? 'Partager',
+                                AppL10n.of(context, 'share'),
                                 style: TextStyle(color: textOnSurface),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -505,8 +497,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                             const SizedBox(width: 12),
                             Flexible(
                               child: Text(
-                                localizations?.get('export_pdf') ??
-                                    'Exporter PDF',
+                                AppL10n.of(context, 'export_pdf'),
                                 style: TextStyle(color: textOnSurface),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -522,8 +513,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                             const SizedBox(width: 12),
                             Flexible(
                               child: Text(
-                                localizations?.get('edit_ticket') ??
-                                    'Modifier le ticket',
+                                AppL10n.of(context, 'edit_ticket'),
                                 style: TextStyle(color: textOnSurface),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -539,8 +529,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                             const SizedBox(width: 12),
                             Flexible(
                               child: Text(
-                                localizations?.get('delete_ticket') ??
-                                    'Supprimer le ticket',
+                                AppL10n.of(context, 'delete_ticket'),
                                 style: const TextStyle(color: Colors.red),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -588,7 +577,6 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
             const SizedBox(height: 20),
             _isEditing
                 ? _buildEditForm(
-                    localizations,
                     primary,
                     isDark,
                     surfaceColor,
@@ -596,7 +584,6 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                   )
                 : _buildInfoCard(
                     locale,
-                    localizations,
                     primary,
                     isDark,
                     surfaceColor,
@@ -604,7 +591,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                   ),
             const SizedBox(height: 24),
             Text(
-              localizations?.get('products') ?? 'Articles',
+              AppL10n.of(context, 'products'),
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
@@ -613,7 +600,6 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
             ),
             const SizedBox(height: 12),
             _buildProductsSection(
-              localizations,
               primary,
               isDark,
               surfaceColor,
@@ -627,7 +613,6 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
   }
 
   Widget _buildEditForm(
-    AppLocalizations? localizations,
     Color primary,
     bool isDark,
     Color surfaceColor,
@@ -643,7 +628,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
         child: Column(
           children: [
             _buildEditField(
-              localizations?.get('store_name') ?? 'Store Name',
+              AppL10n.of(context, 'store_name'),
               _storeController,
               Icons.store_outlined,
               primary,
@@ -652,7 +637,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
             ),
             const SizedBox(height: 16),
             _buildEditField(
-              localizations?.get('date') ?? 'Date (DD/MM/YYYY)',
+              AppL10n.of(context, 'date'),
               _dateController,
               Icons.calendar_today_outlined,
               primary,
@@ -661,7 +646,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
             ),
             const SizedBox(height: 16),
             _buildEditField(
-              '${localizations?.get('total_amount') ?? 'Total Amount'} (${widget.ticket.currency})',
+              '${AppL10n.of(context, 'total_amount')} (${widget.ticket.currency})',
               _amountController,
               Icons.attach_money_outlined,
               primary,
@@ -797,7 +782,6 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
 
   Widget _buildInfoCard(
     String locale,
-    AppLocalizations? localizations,
     Color primary,
     bool isDark,
     Color surfaceColor,
@@ -847,7 +831,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
             ),
             Divider(height: 24, color: mutedColor.withValues(alpha: 0.2)),
             _buildInfoRow(
-              localizations?.get('total_amount') ?? 'Total',
+              AppL10n.of(context, 'total_amount'),
               '${widget.ticket.totalAmount.toStringAsFixed(2)} ${widget.ticket.currency}',
               primary: primary,
               isBold: true,
@@ -855,7 +839,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
             ),
             const SizedBox(height: 8),
             _buildInfoRow(
-              localizations?.get('warranty_end_date') ?? 'Warranty End',
+              AppL10n.of(context, 'warranty_end_date'),
               DateFormat(
                 'dd/MM/yyyy',
                 locale,
@@ -903,7 +887,6 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
   }
 
   Widget _buildProductsSection(
-    AppLocalizations? localizations,
     Color primary,
     bool isDark,
     Color surfaceColor,
@@ -962,8 +945,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                                   ),
                                   decoration: InputDecoration(
                                     hintText:
-                                        localizations?.get('product_name') ??
-                                        'Product Name',
+                                        AppL10n.of(context, 'product_name'),
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(8),
                                       borderSide: BorderSide(
@@ -1008,7 +990,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                                   ),
                                   decoration: InputDecoration(
                                     hintText:
-                                        '${localizations?.get('price') ?? 'Price'} (${widget.ticket.currency})',
+                                        '${AppL10n.of(context, 'price')} (${widget.ticket.currency})',
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(8),
                                       borderSide: BorderSide(
@@ -1078,7 +1060,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    localizations?.get('total') ?? 'Total',
+                    AppL10n.of(context, 'total'),
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: textOnSurface,

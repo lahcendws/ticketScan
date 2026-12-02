@@ -12,7 +12,7 @@ import 'package:ticketscan_new/core/services/hash_service.dart';
 import '../../core/services/offline_hash_queue.dart';
 import '../../data/models/ticket_model.dart';
 import '../../data/models/ticket_provider.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import '../widgets/ticket_analysis_dialog.dart';
 import 'premium_page.dart';
 import 'package:image/image.dart' as img;
@@ -280,14 +280,13 @@ class _ScanPageState extends State<ScanPage> {
     showDialog(
       context: context,
       builder: (dialogContext) {
-        final loc = AppLocalizations.of(dialogContext);
         return AlertDialog(
-          title: Text(loc?.get('scan_error_title') ?? 'Scan error'),
-          content: Text(loc?.get(messageKey) ?? messageKey),
+          title: Text(AppL10n.of(dialogContext, 'scan_error_title')),
+          content: Text(AppL10n.of(dialogContext, messageKey)),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: Text(loc?.get('ok') ?? 'OK'),
+              child: Text(AppL10n.of(dialogContext, 'ok')),
             ),
           ],
         );

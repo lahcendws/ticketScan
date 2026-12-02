@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import '../../core/services/subscription_service.dart';
 import 'payment_page.dart';
 import 'privacy_policy_page.dart';
@@ -88,9 +88,6 @@ class _PremiumPageState extends State<PremiumPage> {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
-    // TEST COMMENT
-
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -101,7 +98,7 @@ class _PremiumPageState extends State<PremiumPage> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
-          loc?.get('subscription') ?? 'Abonnement',
+          AppL10n.of(context, 'subscription'),
           style: const TextStyle(
             fontWeight: FontWeight.w800,
             color: Color(0xFF1A1C1E),
@@ -117,8 +114,7 @@ class _PremiumPageState extends State<PremiumPage> {
                 children: [
                   const SizedBox(height: 10),
                   Text(
-                    loc?.get('limit_reached_msg') ??
-                        'Désolé, votre essai est expiré.',
+                    AppL10n.of(context, 'limit_reached_msg'),
                     style: const TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
@@ -129,8 +125,7 @@ class _PremiumPageState extends State<PremiumPage> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    loc?.get('limit_reached_sub') ??
-                        'Votre accès est limité. Abonnez-vous dès maintenant pour bénéficier d\'un accès complet.',
+                    AppL10n.of(context, 'limit_reached_sub'),
                     style: TextStyle(
                       fontSize: 15,
                       color: Colors.grey.shade600,
@@ -182,24 +177,18 @@ class _PremiumPageState extends State<PremiumPage> {
 
                   _buildPlanOption(
                     id: 'yearly',
-                    title:
-                        loc?.get('premium_yearly_detail') ??
-                        'Abonnement annuel',
+                    title: AppL10n.of(context, 'premium_yearly_detail'),
                     price: '29,99 €',
-                    monthlyPrice: '2,50 € ${loc?.get('per_month') ?? '/ Mois'}',
+                    monthlyPrice: '2,50 € ${AppL10n.of(context, 'per_month')}',
                     isBestValue: true,
-                    loc: loc,
                   ),
                   const SizedBox(height: 16),
                   _buildPlanOption(
                     id: 'monthly',
-                    title:
-                        loc?.get('premium_monthly_detail') ??
-                        'Abonnement mensuel',
+                    title: AppL10n.of(context, 'premium_monthly_detail'),
                     price: '2,99 €',
-                    monthlyPrice: '2,99 € ${loc?.get('per_month') ?? '/ Mois'}',
+                    monthlyPrice: '2,99 € ${AppL10n.of(context, 'per_month')}',
                     isBestValue: false,
-                    loc: loc,
                   ),
                 ],
               ),
@@ -245,7 +234,7 @@ class _PremiumPageState extends State<PremiumPage> {
                       elevation: 0,
                     ),
                     child: Text(
-                      '${loc?.get('subscribe') ?? 'Souscrire'} →',
+                      '${AppL10n.of(context, 'subscribe')} →',
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -267,8 +256,7 @@ class _PremiumPageState extends State<PremiumPage> {
                           ),
                         ),
                         child: Text(
-                          loc?.get('privacy_policy') ??
-                              'Politique de confidentialité',
+                          AppL10n.of(context, 'privacy_policy'),
                           style: TextStyle(
                             color: Colors.grey.shade500,
                             fontSize: 12,
@@ -285,8 +273,7 @@ class _PremiumPageState extends State<PremiumPage> {
                           MaterialPageRoute(builder: (c) => const TermsPage()),
                         ),
                         child: Text(
-                          loc?.get('terms_of_service') ??
-                              'Conditions d\'utilisation',
+                          AppL10n.of(context, 'terms_of_service'),
                           style: TextStyle(
                             color: Colors.grey.shade500,
                             fontSize: 12,
@@ -323,7 +310,6 @@ class _PremiumPageState extends State<PremiumPage> {
     required String price,
     required String monthlyPrice,
     bool isBestValue = false,
-    AppLocalizations? loc,
   }) {
     final isSelected = _selectedPlan == id;
     return GestureDetector(
@@ -359,8 +345,7 @@ class _PremiumPageState extends State<PremiumPage> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        loc?.get('manage_unlimited') ??
-                            'Gérez tous vos tickets sans limite',
+                        AppL10n.of(context, 'manage_unlimited'),
                         style: TextStyle(
                           fontSize: 12,
                           color: Colors.grey.shade600,
@@ -405,7 +390,7 @@ class _PremiumPageState extends State<PremiumPage> {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  loc?.get('best_value_badge') ?? 'Meilleure valeur',
+                  AppL10n.of(context, 'best_value_badge'),
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 11,

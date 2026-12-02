@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import 'privacy_policy_page.dart';
 
 class VersionPage extends StatefulWidget {
@@ -34,7 +34,6 @@ class _VersionPageState extends State<VersionPage> {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color heading = isDark
         ? const Color(0xFFECF0F1)
@@ -46,7 +45,7 @@ class _VersionPageState extends State<VersionPage> {
         foregroundColor: heading,
         elevation: 0,
         title: Text(
-          loc?.get('about') ?? 'À propos',
+          AppL10n.of(context, 'about'),
           style: TextStyle(fontWeight: FontWeight.w800, color: heading),
         ),
       ),
@@ -55,16 +54,16 @@ class _VersionPageState extends State<VersionPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildAppInfo(loc),
+            _buildAppInfo(),
             const SizedBox(height: 24),
-            _buildPrivacy(loc),
+            _buildPrivacy(),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildAppInfo(AppLocalizations? loc) {
+  Widget _buildAppInfo() {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
@@ -99,8 +98,7 @@ class _VersionPageState extends State<VersionPage> {
           ),
           const SizedBox(height: 12),
           Text(
-            loc?.get('app_info_description') ??
-                'TicketScan vous aide à garder vos tickets et garanties au même endroit.',
+            AppL10n.of(context, 'app_info_description'),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.grey[600],
@@ -113,7 +111,7 @@ class _VersionPageState extends State<VersionPage> {
     );
   }
 
-  Widget _buildPrivacy(AppLocalizations? loc) {
+  Widget _buildPrivacy() {
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -121,7 +119,7 @@ class _VersionPageState extends State<VersionPage> {
       ),
       child: ListTile(
         leading: const Icon(Icons.privacy_tip),
-        title: Text(loc?.get('privacy_policy') ?? 'Confidentialité'),
+        title: Text(AppL10n.of(context, 'privacy_policy')),
         trailing: const Icon(Icons.chevron_right, size: 20),
         onTap: () => Navigator.push(
           context,

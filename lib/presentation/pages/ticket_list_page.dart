@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import '../../core/services/subscription_service.dart';
 import '../../data/models/ticket_provider.dart';
 import '../widgets/ticket_card.dart';
@@ -30,7 +30,6 @@ class _TicketListPageState extends State<TicketListPage> {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
     final provider = context.watch<TicketProvider>();
     final subscription = context.watch<SubscriptionService>();
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -49,7 +48,7 @@ class _TicketListPageState extends State<TicketListPage> {
         foregroundColor: appBarForegroundColor,
         elevation: 0,
         title: Text(
-          localizations?.get('my_tickets') ?? 'Mes tickets',
+          AppL10n.of(context, 'my_tickets'),
           style: TextStyle(
             fontWeight: FontWeight.w800,
             color: appBarForegroundColor,
@@ -59,7 +58,7 @@ class _TicketListPageState extends State<TicketListPage> {
       body: RefreshIndicator(
         color: _primary,
         onRefresh: provider.loadTickets,
-        child: _buildBody(provider, subscription, localizations),
+        child: _buildBody(provider, subscription),
       ),
     );
   }
@@ -67,7 +66,6 @@ class _TicketListPageState extends State<TicketListPage> {
   Widget _buildBody(
     TicketProvider provider,
     SubscriptionService subscription,
-    AppLocalizations? localizations,
   ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final quotaCardColor = isDark
@@ -90,8 +88,7 @@ class _TicketListPageState extends State<TicketListPage> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                localizations?.get('registered_tickets') ??
-                    'Tickets enregistrés',
+                AppL10n.of(context, 'registered_tickets'),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: bodyColor,
@@ -111,10 +108,8 @@ class _TicketListPageState extends State<TicketListPage> {
               const SizedBox(height: 2),
               Text(
                 subscription.isPremium
-                    ? (localizations?.get('premium_ticket_access') ??
-                          'Tickets illimités')
-                    : (localizations?.get('free_offer_limit') ??
-                          'Offre gratuite : 3 tickets max'),
+                    ? AppL10n.of(context, 'premium_ticket_access')
+                    : AppL10n.of(context, 'free_offer_limit'),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: bodyColor,
@@ -135,7 +130,7 @@ class _TicketListPageState extends State<TicketListPage> {
             ).push(MaterialPageRoute(builder: (_) => const ScanPage())),
             icon: const Icon(Icons.camera_alt_outlined),
             label: Text(
-              localizations?.get('scan_ticket_action') ?? 'Scanner un ticket',
+              AppL10n.of(context, 'scan_ticket_action'),
             ),
             style: ElevatedButton.styleFrom(
               backgroundColor: _primary,
@@ -153,7 +148,7 @@ class _TicketListPageState extends State<TicketListPage> {
         ),
         const SizedBox(height: 26),
         Text(
-          localizations?.get('my_tickets') ?? 'Mes tickets',
+          AppL10n.of(context, 'my_tickets'),
           style: TextStyle(
             color: headingColor,
             fontSize: 21,
@@ -178,7 +173,7 @@ class _TicketListPageState extends State<TicketListPage> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  localizations?.get('no_tickets') ?? 'Aucun ticket enregistré',
+                  AppL10n.of(context, 'no_tickets'),
                   style: const TextStyle(color: _muted, fontSize: 16),
                 ),
               ],

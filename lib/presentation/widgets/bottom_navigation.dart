@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 
 class CustomBottomNavigation extends StatelessWidget {
   final int currentIndex;
@@ -124,16 +124,15 @@ class CustomBottomNavigation extends StatelessWidget {
   }
 
   String _labelFor(int index, BuildContext context) {
-    final loc = AppLocalizations.of(context);
     switch (index) {
       case 0:
-        return loc?.get('home') ?? 'Accueil';
+        return AppL10n.of(context, 'home');
       case 1:
-        return loc?.get('my_tickets') ?? 'Mes tickets';
+        return AppL10n.of(context, 'my_tickets');
       case 2:
-        return loc?.get('alerts') ?? 'Alertes';
+        return AppL10n.of(context, 'alerts');
       case 3:
-        return loc?.get('account') ?? 'Compte';
+        return AppL10n.of(context, 'account');
       default:
         return '';
     }

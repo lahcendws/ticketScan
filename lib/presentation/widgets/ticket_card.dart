@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../data/models/ticket_model.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import '../../core/services/supabase_service.dart';
 
 class TicketCard extends StatelessWidget {
@@ -12,8 +12,7 @@ class TicketCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
-    final locale = localizations?.locale.toString() ?? 'fr_FR';
+    final locale = Localizations.localeOf(context).toString();
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -103,7 +102,7 @@ class TicketCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            localizations?.get('warranty') ?? 'Garantie',
+                            AppL10n.of(context, 'warranty'),
                             style: const TextStyle(
                               color: Colors.orange,
                               fontSize: 10,
@@ -135,7 +134,7 @@ class TicketCard extends StatelessWidget {
                   ),
                   if (ticket.isWarrantyExpired())
                     Text(
-                      localizations?.get('expired') ?? 'Expiré',
+                      AppL10n.of(context, 'expired'),
                       style: const TextStyle(
                         color: Colors.red,
                         fontSize: 12,

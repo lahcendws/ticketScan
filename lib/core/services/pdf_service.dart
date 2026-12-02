@@ -6,7 +6,7 @@ import '../../data/models/ticket_model.dart';
 import 'package:intl/intl.dart';
 import 'supabase_service.dart';
 import 'package:http/http.dart' as http;
-import 'app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 
 class PDFService {
   static Future<void> generateAndPreviewTicketPDF(
@@ -14,9 +14,7 @@ class PDFService {
     TicketModel ticket,
   ) async {
     final pdf = pw.Document();
-    final localizations = AppLocalizations.of(context);
-    String tr(String key, String fallback) =>
-        localizations?.get(key) ?? fallback;
+    String tr(String key) => AppL10n.of(context, key);
 
     // Charger une police qui supporte le symbole €
     final font = await PdfGoogleFonts.robotoRegular();
@@ -71,7 +69,7 @@ class PDFService {
                   ),
                   pw.SizedBox(height: 4),
                   pw.Text(
-                    tr('pdf_warranty_certificate', 'ATTESTATION DE GARANTIE'),
+                    tr('pdf_warranty_certificate'),
                     style: pw.TextStyle(
                       color: navy,
                       fontSize: 11,
@@ -102,10 +100,7 @@ class PDFService {
             children: [
               pw.Expanded(
                 child: pw.Text(
-                  tr(
-                    'pdf_footer',
-                    'Document généré par l\'application TicketScan - Gardez vos preuves d\'achat en sécurité.',
-                  ),
+                  tr('pdf_footer'),
                   style: const pw.TextStyle(fontSize: 8, color: muted),
                 ),
               ),
@@ -146,12 +141,12 @@ class PDFService {
                       ),
                       pw.SizedBox(height: 8),
                       pw.Text(
-                        '${tr('pdf_purchase_date', 'Date d\'achat')}: ${DateFormat('dd/MM/yyyy').format(ticket.date)}',
+                        '${tr('pdf_purchase_date')}: ${DateFormat('dd/MM/yyyy').format(ticket.date)}',
                         style: const pw.TextStyle(color: muted, fontSize: 10),
                       ),
                       pw.SizedBox(height: 3),
                       pw.Text(
-                        '${tr('pdf_category', 'Catégorie')}: ${ticket.category ?? "Autre"}',
+                        '${tr('pdf_category')}: ${ticket.category ?? "Autre"}',
                         style: const pw.TextStyle(color: muted, fontSize: 10),
                       ),
                     ],
@@ -162,7 +157,7 @@ class PDFService {
                   crossAxisAlignment: pw.CrossAxisAlignment.end,
                   children: [
                     pw.Text(
-                      tr('pdf_total_amount', 'MONTANT TOTAL'),
+                      tr('pdf_total_amount'),
                       style: const pw.TextStyle(color: muted, fontSize: 9),
                     ),
                     pw.SizedBox(height: 4),
@@ -206,10 +201,7 @@ class PDFService {
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
                       pw.Text(
-                        tr(
-                          'pdf_warranty_valid_until',
-                          'GARANTIE VALIDE JUSQU\'AU :',
-                        ),
+                        tr('pdf_warranty_valid_until'),
                         style: pw.TextStyle(
                           color: navy,
                           fontSize: 9,
@@ -238,7 +230,7 @@ class PDFService {
           ),
           pw.SizedBox(height: 26),
           pw.Text(
-            tr('pdf_items_detail', 'DÉTAIL DES ARTICLES'),
+            tr('pdf_items_detail'),
             style: pw.TextStyle(
               color: navy,
               fontSize: 13,
@@ -276,7 +268,7 @@ class PDFService {
                     children: [
                       pw.Expanded(
                         child: pw.Text(
-                          '$name ${product['hasWarranty'] == true ? "(${tr('pdf_warrantied', 'Garanti')})" : ""}',
+                          '$name ${product['hasWarranty'] == true ? "(${tr('pdf_warrantied')})" : ""}',
                           style: pw.TextStyle(
                             color: navy,
                             fontSize: 10,
@@ -303,7 +295,7 @@ class PDFService {
           if (ticketImage != null) ...[
             pw.SizedBox(height: 26),
             pw.Text(
-              tr('pdf_purchase_proof', 'PREUVE D\'ACHAT (PHOTO)'),
+              tr('pdf_purchase_proof'),
               style: pw.TextStyle(
                 color: navy,
                 fontSize: 13,
@@ -332,7 +324,7 @@ class PDFService {
       context,
       MaterialPageRoute(
         builder: (context) => Scaffold(
-          appBar: AppBar(title: Text(tr('pdf_preview', 'Aperçu du PDF'))),
+          appBar: AppBar(title: Text(tr('pdf_preview'))),
           body: PdfPreview(build: (format) => pdf.save(), canDebug: false),
         ),
       ),

@@ -4,7 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'dart:io';
 import '../../core/services/subscription_service.dart';
 import '../../core/services/supabase_service.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import 'premium_page.dart';
 
 class ProfilPremiumPage extends StatelessWidget {
@@ -12,7 +12,6 @@ class ProfilPremiumPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
     final sub = Provider.of<SubscriptionService>(context);
     final user = SupabaseService.currentUser;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
@@ -26,7 +25,7 @@ class ProfilPremiumPage extends StatelessWidget {
         foregroundColor: heading,
         elevation: 0,
         title: Text(
-          loc?.get('premium_title') ?? 'Profil Premium',
+          AppL10n.of(context, 'premium_title'),
           style: TextStyle(fontWeight: FontWeight.w800, color: heading),
         ),
       ),
@@ -35,15 +34,14 @@ class ProfilPremiumPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildHeroCard(context, sub, loc, user?.email ?? 'Utilisateur'),
+            _buildHeroCard(context, sub, user?.email ?? 'Utilisateur'),
             const SizedBox(height: 32),
             Text(
-              loc?.get('premium_features_list_title') ??
-                  'Vos avantages Premium',
+              AppL10n.of(context, 'premium_features_list_title'),
               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
             ),
             const SizedBox(height: 16),
-            _buildFeaturesGrid(context, loc),
+            _buildFeaturesGrid(context),
           ],
         ),
       ),
@@ -53,7 +51,6 @@ class ProfilPremiumPage extends StatelessWidget {
   Widget _buildHeroCard(
     BuildContext context,
     SubscriptionService sub,
-    AppLocalizations? loc,
     String email,
   ) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
@@ -106,8 +103,8 @@ class ProfilPremiumPage extends StatelessWidget {
             ),
             child: Text(
               sub.isPremium
-                  ? (loc?.get('premium_badge') ?? 'PREMIUM')
-                  : (loc?.get('free') ?? 'GRATUIT'),
+                  ? AppL10n.of(context, 'premium_badge')
+                  : AppL10n.of(context, 'free'),
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 12,
@@ -119,10 +116,8 @@ class ProfilPremiumPage extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             sub.isPremium
-                ? (loc?.get('premium_active_status') ??
-                      'Votre abonnement est actif')
-                : (loc?.get('premium_banner_msg') ??
-                      'Passez à la version Premium'),
+                ? AppL10n.of(context, 'premium_active_status')
+                : AppL10n.of(context, 'premium_banner_msg'),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.9),
@@ -131,7 +126,7 @@ class ProfilPremiumPage extends StatelessWidget {
           ),
           if (sub.isPremium) ...[
             const SizedBox(height: 12),
-            _buildSubscriptionInfo(context, sub, loc),
+            _buildSubscriptionInfo(context, sub),
           ],
           const SizedBox(height: 20),
           SizedBox(
@@ -167,10 +162,8 @@ class ProfilPremiumPage extends StatelessWidget {
               ),
               child: Text(
                 sub.isPremium
-                    ? (loc?.get('manage_subscription') ??
-                          'Gérer mon abonnement')
-                    : (loc?.get('premium_banner_msg') ??
-                          'Passez à la version Premium'),
+                    ? AppL10n.of(context, 'manage_subscription')
+                    : AppL10n.of(context, 'premium_banner_msg'),
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 15,
@@ -186,15 +179,14 @@ class ProfilPremiumPage extends StatelessWidget {
   Widget _buildSubscriptionInfo(
     BuildContext context,
     SubscriptionService sub,
-    AppLocalizations? loc,
   ) {
     final String? type = sub.subscriptionType;
     // Convert product_id to a readable short label using localization
     String typeLabel = '';
-    if (type == 'premium_monthly' && loc != null) {
-      typeLabel = loc.get('monthly');
-    } else if (type == 'premium_yearly' && loc != null) {
-      typeLabel = loc.get('yearly');
+    if (type == 'premium_monthly') {
+      typeLabel = AppL10n.of(context, 'monthly');
+    } else if (type == 'premium_yearly') {
+      typeLabel = AppL10n.of(context, 'yearly');
     } else if (type != null) {
       // fallback: replace underscores with spaces and capitalize
       typeLabel = type.replaceAll('_', ' ').toLowerCase();
@@ -203,8 +195,8 @@ class ProfilPremiumPage extends StatelessWidget {
     final String daysLabel = days == null
         ? ''
         : sub.isSubscriptionExpired
-        ? (loc?.get('expired') ?? 'Expiré')
-        : '$days ${(loc?.get('premium_days_remaining')) ?? 'jours restants'}';
+        ? AppL10n.of(context, 'expired')
+        : '$days ${AppL10n.of(context, 'premium_days_remaining')}';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -230,27 +222,27 @@ class ProfilPremiumPage extends StatelessWidget {
     );
   }
 
-  Widget _buildFeaturesGrid(BuildContext context, AppLocalizations? loc) {
+  Widget _buildFeaturesGrid(BuildContext context) {
     final features = [
       {
         'icon': Icons.confirmation_num,
         'color': const Color(0xFF6A35F2),
-        'label': loc?.get('feat_unlimited_tickets') ?? 'Tickets illimités',
+        'label': AppL10n.of(context, 'feat_unlimited_tickets'),
       },
       {
         'icon': Icons.picture_as_pdf,
         'color': const Color(0xFFE5484D),
-        'label': loc?.get('feat_export') ?? 'Export PDF/CSV',
+        'label': AppL10n.of(context, 'feat_export'),
       },
       {
         'icon': Icons.notifications_active,
         'color': const Color(0xFFF5A524),
-        'label': loc?.get('feat_reminders') ?? 'Rappels de garantie',
+        'label': AppL10n.of(context, 'feat_reminders'),
       },
       {
         'icon': Icons.verified_user,
         'color': const Color(0xFF30A46C),
-        'label': loc?.get('feat_warranty') ?? 'Extension de garantie',
+        'label': AppL10n.of(context, 'feat_warranty'),
       },
     ];
 

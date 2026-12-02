@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import '../widgets/custom_text_field.dart';
 import '../widgets/primary_button.dart';
 import 'home_page.dart';
@@ -32,7 +32,6 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isLoading = true);
 
-    final loc = AppLocalizations.of(context);
     try {
       final newPassword = _passwordController.text;
 
@@ -46,11 +45,10 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
           barrierDismissible: false,
           builder: (context) => AlertDialog(
             title: Text(
-              loc?.get('reset_password') ?? 'Réinitialiser le mot de passe',
+              AppL10n.of(context, 'reset_password'),
             ),
             content: Text(
-              loc?.get('password_reset_success') ??
-                  'Votre mot de passe a été réinitialisé avec succès !',
+              AppL10n.of(context, 'password_reset_success'),
             ),
             actions: [
               TextButton(
@@ -62,7 +60,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                     (route) => false,
                   );
                 },
-                child: const Text('OK'),
+                child: Text(AppL10n.of(context, 'ok')),
               ),
             ],
           ),
@@ -84,13 +82,12 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(loc?.get('reset_password') ?? 'Nouveau mot de passe'),
+        title: Text(AppL10n.of(context, 'reset_password')),
         elevation: 0,
         backgroundColor: Colors.transparent,
-        foregroundColor: Theme.of(context).colorScheme.onBackground,
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
         automaticallyImplyLeading:
             false, // Don't show back button since we came from deep link
       ),
@@ -104,7 +101,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
               children: [
                 const SizedBox(height: 20),
                 Text(
-                  loc?.get('reset_password') ?? 'Nouveau mot de passe',
+                  AppL10n.of(context, 'reset_password'),
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).primaryColor,
@@ -113,15 +110,14 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  loc?.get('limit_reached_sub') ??
-                      'Définissez votre nouveau mot de passe de connexion.',
+                  AppL10n.of(context, 'limit_reached_sub'),
                   style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 40),
                 CustomTextField(
                   controller: _passwordController,
-                  label: loc?.get('new_password') ?? 'Nouveau mot de passe',
+                  label: AppL10n.of(context, 'new_password'),
                   obscureText: _obscurePassword,
                   prefixIcon: Icons.lock_outline,
                   suffixIcon: IconButton(
@@ -135,10 +131,10 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Veuillez entrer un mot de passe';
+                      return AppL10n.of(context, 'error_field_required');
                     }
                     if (value.length < 6) {
-                      return 'Le mot de passe doit contenir au moins 6 caractères';
+                      return AppL10n.of(context, 'error_weak_password');
                     }
                     return null;
                   },
@@ -146,9 +142,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                 const SizedBox(height: 16),
                 CustomTextField(
                   controller: _confirmPasswordController,
-                  label:
-                      loc?.get('confirm_password') ??
-                      'Confirmer le mot de passe',
+                  label: AppL10n.of(context, 'confirm_password'),
                   obscureText: _obscureConfirmPassword,
                   prefixIcon: Icons.lock_outline,
                   suffixIcon: IconButton(
@@ -163,18 +157,17 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Veuillez confirmer votre mot de passe';
+                      return AppL10n.of(context, 'error_field_required');
                     }
                     if (value != _passwordController.text) {
-                      return loc?.get('passwords_dont_match') ??
-                          'Les mots de passe ne correspondent pas';
+                      return AppL10n.of(context, 'passwords_dont_match');
                     }
                     return null;
                   },
                 ),
                 const SizedBox(height: 32),
                 PrimaryButton(
-                  text: loc?.get('save') ?? 'Enregistrer',
+                  text: AppL10n.of(context, 'save'),
                   onPressed: _submit,
                   isLoading: _isLoading,
                 ),

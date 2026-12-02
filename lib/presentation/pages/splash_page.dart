@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/services/version_service.dart';
 import 'home_page.dart';
@@ -73,20 +74,19 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        title: const Text('Mise à jour requise'),
-        content: const Text(
-          'Une nouvelle version est disponible. Veuillez mettre à jour pour continuer.',
-        ),
+        title: Text(AppL10n.of(context, 'update_required_title')),
+        content: Text(AppL10n.of(context, 'update_required_message')),
         actions: [
           ElevatedButton(
             onPressed: () async {
-              if (url.isNotEmpty)
+              if (url.isNotEmpty) {
                 await launchUrl(
                   Uri.parse(url),
                   mode: LaunchMode.externalApplication,
                 );
+              }
             },
-            child: const Text('Mettre à jour'),
+            child: Text(AppL10n.of(context, 'update_button')),
           ),
         ],
       ),
@@ -97,9 +97,9 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => const AlertDialog(
-        title: Text('Maintenance'),
-        content: Text('Application en maintenance.'),
+      builder: (context) => AlertDialog(
+        title: Text(AppL10n.of(context, 'maintenance_title')),
+        content: Text(AppL10n.of(context, 'maintenance_message')),
       ),
     );
   }
@@ -131,7 +131,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
+                        color: Colors.black.withValues(alpha: 0.1),
                         blurRadius: 20,
                         offset: const Offset(0, 8),
                       ),

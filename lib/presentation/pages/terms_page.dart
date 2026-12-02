@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
-import '../../core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_l10n.dart';
 
 class TermsPage extends StatelessWidget {
   const TermsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
-    final isFr = localizations?.locale.languageCode == 'fr';
+    final locale = Localizations.localeOf(context);
+    final isFr = locale.languageCode == 'fr';
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          localizations?.get('terms_of_service') ?? "Conditions d'utilisation",
+          AppL10n.of(context, 'terms_of_service'),
         ),
       ),
       body: SingleChildScrollView(
