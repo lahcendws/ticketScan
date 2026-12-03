@@ -174,7 +174,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get limitReachedMsg => 'You have used your 3 free tickets.';
 
   @override
-  String get limitReachedSub => 'Your access is limited. Subscribe now for full access.';
+  String get limitReachedSub =>
+      'Your access is limited. Subscribe now for full access.';
 
   @override
   String get subscribe => 'Subscribe';
@@ -201,10 +202,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get premiumUnlockMsg => 'Unlock all features';
 
   @override
-  String get paymentSecureNoteGooglePlay => 'Payment will be processed securely by Google Play. You can cancel anytime in your Google Play settings.';
+  String get paymentSecureNoteGooglePlay =>
+      'Payment will be processed securely by Google Play. You can cancel anytime in your Google Play settings.';
 
   @override
-  String get paymentSecureNoteAppStore => 'Payment will be processed securely by the App Store. You can cancel anytime in your settings.';
+  String get paymentSecureNoteAppStore =>
+      'Payment will be processed securely by the App Store. You can cancel anytime in your settings.';
 
   @override
   String get paymentButtonGooglePlay => 'Pay via Google Play';
@@ -216,13 +219,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentButtonUnsupported => 'Payment not supported';
 
   @override
-  String get paymentServiceUnavailableGooglePlay => 'Google Play is not available at the moment. Please try again.';
+  String get paymentServiceUnavailableGooglePlay =>
+      'Google Play is not available at the moment. Please try again.';
 
   @override
-  String get paymentServiceUnavailableAppStore => 'The App Store is not available at the moment. Please try again.';
+  String get paymentServiceUnavailableAppStore =>
+      'The App Store is not available at the moment. Please try again.';
 
   @override
-  String get paymentPlatformUnsupported => 'Subscription payment is not supported on this platform.';
+  String get paymentPlatformUnsupported =>
+      'Subscription payment is not supported on this platform.';
 
   @override
   String get paymentErrorGeneric => 'Payment failed. Please try again.';
@@ -243,16 +249,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAccount => 'Delete my account';
 
   @override
-  String get deleteAccountWarning => 'Warning: this action is irreversible. All your data will be deleted.';
+  String get deleteAccountWarning =>
+      'Warning: this action is irreversible. All your data will be deleted.';
 
   @override
-  String get deleteAccountPremiumWarning => 'Your subscription will continue to be billed by Apple/Google,\ncancel it here: [subscription management link]';
+  String get deleteAccountPremiumWarning =>
+      'Your subscription will continue to be billed by Apple/Google,\ncancel it here: [subscription management link]';
 
   @override
-  String get deleteAccountPremiumWarningIos => 'Your subscription will continue to be billed by Apple,\nyou can cancel it here: [subscription management link]';
+  String get deleteAccountPremiumWarningIos =>
+      'Your subscription will continue to be billed by Apple,\nyou can cancel it here: [subscription management link]';
 
   @override
-  String get deleteAccountPremiumWarningAndroid => 'Your subscription will continue to be billed by Google,\nyou can cancel it here: [subscription management link]';
+  String get deleteAccountPremiumWarningAndroid =>
+      'Your subscription will continue to be billed by Google,\nyou can cancel it here: [subscription management link]';
 
   @override
   String get darkMode => 'Dark mode';
@@ -300,16 +310,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordsDontMatch => 'Passwords do not match';
 
   @override
-  String get passwordResetSuccess => 'Your password has been successfully reset!';
+  String get passwordResetSuccess =>
+      'Your password has been successfully reset!';
 
   @override
-  String get resetLinkSent => 'A reset link has been sent to your email address.';
+  String get resetLinkSent =>
+      'A reset link has been sent to your email address.';
 
   @override
   String get forgotEmailTitle => 'Forgot email?';
 
   @override
-  String get forgotEmailContent => 'To recover your account, we invite you to:\n\n1. Search for \"TicketScan\" in your email boxes to find the sign-up email.\n\n2. If you have an active Premium subscription, contact support with your proof to recover your account.';
+  String get forgotEmailContent =>
+      'To recover your account, we invite you to:\n\n1. Search for \"TicketScan\" in your email boxes to find the sign-up email.\n\n2. If you have an active Premium subscription, contact support with your proof to recover your account.';
 
   @override
   String get contactSupportButton => 'Contact support';
@@ -318,10 +331,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorTitle => 'Sign in error';
 
   @override
-  String get errorInvalidCredentials => 'Invalid email or password. Please check your credentials and try again.';
+  String get errorInvalidCredentials =>
+      'Invalid email or password. Please check your credentials and try again.';
 
   @override
-  String get errorEmailNotConfirmed => 'Your email has not yet been confirmed. Please check your inbox.';
+  String get errorEmailNotConfirmed =>
+      'Your email has not yet been confirmed. Please check your inbox.';
 
   @override
   String get errorUserNotFound => 'No account found with this email address.';
@@ -330,13 +345,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorWeakPassword => 'Password must be at least 6 characters.';
 
   @override
-  String get errorEmailTaken => 'An account already exists with this email address.';
+  String get errorEmailTaken =>
+      'An account already exists with this email address.';
 
   @override
-  String get errorTooManyRequests => 'Too many attempts. Wait a few minutes before trying again.';
+  String get errorTooManyRequests =>
+      'Too many attempts. Wait a few minutes before trying again.';
 
   @override
-  String get errorNetwork => 'Network error. Check your internet connection and try again.';
+  String get errorNetwork =>
+      'Network error. Check your internet connection and try again.';
 
   @override
   String get errorGeneric => 'An error occurred. Please try again.';
@@ -348,13 +366,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get successEmailNotConfirmedTitle => 'Email not confirmed';
 
   @override
-  String get successEmailNotConfirmedMsg => 'Please check your email and click the confirmation link.';
+  String get successEmailNotConfirmedMsg =>
+      'Please check your email and click the confirmation link.';
 
   @override
   String get successAccountCreatedTitle => 'Account created !';
 
   @override
-  String get successAccountCreatedMsg => 'A confirmation email has been sent to you.';
+  String get successAccountCreatedMsg =>
+      'A confirmation email has been sent to you.';
 
   @override
   String get noWarrantyTitle => 'No warranted product';
@@ -378,10 +398,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketDeleted => 'Ticket deleted';
 
   @override
-  String get noWarrantyEditMsg => 'This ticket has no warranty date. Would you like to add one?';
+  String get noWarrantyEditMsg =>
+      'This ticket has no warranty date. Would you like to add one?';
 
   @override
-  String get deleteInvalidTicket => 'This ticket has no valid data. Would you like to delete it?';
+  String get deleteInvalidTicket =>
+      'This ticket has no valid data. Would you like to delete it?';
 
   @override
   String get editWarranty => 'Edit warranty';
@@ -390,7 +412,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get share => 'Share';
 
   @override
-  String get appInfoDescription => 'TicketScan allows you to scan your receipts, automatically extract information and track your warranties.';
+  String get appInfoDescription =>
+      'TicketScan allows you to scan your receipts, automatically extract information and track your warranties.';
 
   @override
   String get supportTitle => 'Support';
@@ -402,7 +425,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get writeUs => 'Write us';
 
   @override
-  String get supportDescription => 'A question, a problem? Our team is here to help.';
+  String get supportDescription =>
+      'A question, a problem? Our team is here to help.';
 
   @override
   String get name => 'Name';
@@ -600,7 +624,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get securityTitle => 'Security';
 
   @override
-  String get securityDescription => 'Your data is encrypted and stored securely.';
+  String get securityDescription =>
+      'Your data is encrypted and stored securely.';
 
   @override
   String get premiumDescription => 'Access all features without limits.';
@@ -618,7 +643,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noAlertsTitle => 'No alerts';
 
   @override
-  String get noAlertsDescription => 'You don\'t have any warranty alerts at the moment.';
+  String get noAlertsDescription =>
+      'You don\'t have any warranty alerts at the moment.';
 
   @override
   String get warrantyUntil => 'Warranty until';
@@ -654,7 +680,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateRequiredTitle => 'Update Required';
 
   @override
-  String get updateRequiredMessage => 'A new version of the app is available. Please update to continue.';
+  String get updateRequiredMessage =>
+      'A new version of the app is available. Please update to continue.';
 
   @override
   String get updateButton => 'Update';
@@ -663,7 +690,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maintenanceTitle => 'Maintenance';
 
   @override
-  String get maintenanceMessage => 'The app is under maintenance. Please try again later.';
+  String get maintenanceMessage =>
+      'The app is under maintenance. Please try again later.';
 
   @override
   String get scanErrorTitle => 'Scan Error';

@@ -174,7 +174,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get limitReachedMsg => 'Vous avez utilisé vos 3 tickets gratuits.';
 
   @override
-  String get limitReachedSub => 'Votre accès est limité. Abonnez-vous dès maintenant pour bénéficier d\'un accès complet.';
+  String get limitReachedSub =>
+      'Votre accès est limité. Abonnez-vous dès maintenant pour bénéficier d\'un accès complet.';
 
   @override
   String get subscribe => 'Souscrire';
@@ -201,10 +202,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get premiumUnlockMsg => 'Accès illimité à toutes les fonctions';
 
   @override
-  String get paymentSecureNoteGooglePlay => 'Le paiement sera traité de manière sécurisée par Google Play. Vous pouvez annuler à tout moment dans vos paramètres Google Play.';
+  String get paymentSecureNoteGooglePlay =>
+      'Le paiement sera traité de manière sécurisée par Google Play. Vous pouvez annuler à tout moment dans vos paramètres Google Play.';
 
   @override
-  String get paymentSecureNoteAppStore => 'Le paiement sera traité de manière sécurisée par l\'App Store. Vous pouvez annuler à tout moment dans vos réglages.';
+  String get paymentSecureNoteAppStore =>
+      'Le paiement sera traité de manière sécurisée par l\'App Store. Vous pouvez annuler à tout moment dans vos réglages.';
 
   @override
   String get paymentButtonGooglePlay => 'Payer via Google Play';
@@ -216,19 +219,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get paymentButtonUnsupported => 'Paiement non disponible';
 
   @override
-  String get paymentServiceUnavailableGooglePlay => 'Google Play n\'est pas disponible pour le moment. Veuillez réessayer.';
+  String get paymentServiceUnavailableGooglePlay =>
+      'Google Play n\'est pas disponible pour le moment. Veuillez réessayer.';
 
   @override
-  String get paymentServiceUnavailableAppStore => 'L\'App Store n\'est pas disponible pour le moment. Veuillez réessayer.';
+  String get paymentServiceUnavailableAppStore =>
+      'L\'App Store n\'est pas disponible pour le moment. Veuillez réessayer.';
 
   @override
-  String get paymentPlatformUnsupported => 'Le paiement d\'abonnement n\'est pas disponible sur cette plateforme.';
+  String get paymentPlatformUnsupported =>
+      'Le paiement d\'abonnement n\'est pas disponible sur cette plateforme.';
 
   @override
-  String get paymentErrorGeneric => 'Le paiement n\'a pas pu aboutir. Veuillez réessayer.';
+  String get paymentErrorGeneric =>
+      'Le paiement n\'a pas pu aboutir. Veuillez réessayer.';
 
   @override
-  String get premiumActivated => 'Félicitations ! Vous êtes maintenant Premium 🚀';
+  String get premiumActivated =>
+      'Félicitations ! Vous êtes maintenant Premium 🚀';
 
   @override
   String get liveEnv => 'Environnement en direct';
@@ -243,16 +251,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteAccount => 'Supprimer mon compte';
 
   @override
-  String get deleteAccountWarning => 'Attention : cette action est irréversible. Toutes vos données seront supprimées.';
+  String get deleteAccountWarning =>
+      'Attention : cette action est irréversible. Toutes vos données seront supprimées.';
 
   @override
-  String get deleteAccountPremiumWarning => 'Ton abonnement continuera d\'être facturé par Apple/Google,\nrésilie-le d\'ici : [lien gestion abonnement]';
+  String get deleteAccountPremiumWarning =>
+      'Ton abonnement continuera d\'être facturé par Apple/Google,\nrésilie-le d\'ici : [lien gestion abonnement]';
 
   @override
-  String get deleteAccountPremiumWarningIos => 'Votre abonnement continuera d\'être facturé par Apple, vous pouvez le résilier ici : [lien gestion abonnement]';
+  String get deleteAccountPremiumWarningIos =>
+      'Votre abonnement continuera d\'être facturé par Apple, vous pouvez le résilier ici : [lien gestion abonnement]';
 
   @override
-  String get deleteAccountPremiumWarningAndroid => 'Votre abonnement continuera d\'être facturé par Google, vous pouvez le résilier ici : [lien gestion abonnement]';
+  String get deleteAccountPremiumWarningAndroid =>
+      'Votre abonnement continuera d\'être facturé par Google, vous pouvez le résilier ici : [lien gestion abonnement]';
 
   @override
   String get darkMode => 'Thème';
@@ -300,16 +312,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get passwordsDontMatch => 'Les mots de passe ne correspondent pas';
 
   @override
-  String get passwordResetSuccess => 'Votre mot de passe a été réinitialisé avec succès !';
+  String get passwordResetSuccess =>
+      'Votre mot de passe a été réinitialisé avec succès !';
 
   @override
-  String get resetLinkSent => 'Un lien de réinitialisation a été envoyé à votre adresse email.';
+  String get resetLinkSent =>
+      'Un lien de réinitialisation a été envoyé à votre adresse email.';
 
   @override
   String get forgotEmailTitle => 'Email oublié ?';
 
   @override
-  String get forgotEmailContent => 'Pour retrouver votre compte, nous vous invitons à :\n\n1. Rechercher \"TicketScan\" dans vos boîtes mail pour retrouver l\'email d\'inscription.\n\n2. Si vous avez un abonnement Premium actif, contactez le support avec votre justificatif pour retrouver votre compte.';
+  String get forgotEmailContent =>
+      'Pour retrouver votre compte, nous vous invitons à :\n\n1. Rechercher \"TicketScan\" dans vos boîtes mail pour retrouver l\'email d\'inscription.\n\n2. Si vous avez un abonnement Premium actif, contactez le support avec votre justificatif pour retrouver votre compte.';
 
   @override
   String get contactSupportButton => 'Contacter le support';
@@ -318,25 +333,32 @@ class AppLocalizationsFr extends AppLocalizations {
   String get errorTitle => 'Erreur de connexion';
 
   @override
-  String get errorInvalidCredentials => 'Email ou mot de passe incorrect. Veuillez vérifier vos identifiants et réessayer.';
+  String get errorInvalidCredentials =>
+      'Email ou mot de passe incorrect. Veuillez vérifier vos identifiants et réessayer.';
 
   @override
-  String get errorEmailNotConfirmed => 'Votre adresse email n\'a pas encore été confirmée. Veuillez vérifier votre boîte de réception.';
+  String get errorEmailNotConfirmed =>
+      'Votre adresse email n\'a pas encore été confirmée. Veuillez vérifier votre boîte de réception.';
 
   @override
-  String get errorUserNotFound => 'Aucun compte trouvé avec cette adresse email.';
+  String get errorUserNotFound =>
+      'Aucun compte trouvé avec cette adresse email.';
 
   @override
-  String get errorWeakPassword => 'Le mot de passe doit contenir au moins 6 caractères.';
+  String get errorWeakPassword =>
+      'Le mot de passe doit contenir au moins 6 caractères.';
 
   @override
-  String get errorEmailTaken => 'Un compte existe déjà avec cette adresse email.';
+  String get errorEmailTaken =>
+      'Un compte existe déjà avec cette adresse email.';
 
   @override
-  String get errorTooManyRequests => 'Trop de tentatives. Veuillez patienter quelques minutes avant de réessayer.';
+  String get errorTooManyRequests =>
+      'Trop de tentatives. Veuillez patienter quelques minutes avant de réessayer.';
 
   @override
-  String get errorNetwork => 'Erreur de connexion réseau. Vérifiez votre connexion internet et réessayez.';
+  String get errorNetwork =>
+      'Erreur de connexion réseau. Vérifiez votre connexion internet et réessayez.';
 
   @override
   String get errorGeneric => 'Une erreur est survenue. Veuillez réessayer.';
@@ -348,13 +370,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get successEmailNotConfirmedTitle => 'Email non confirmé';
 
   @override
-  String get successEmailNotConfirmedMsg => 'Veuillez vérifier votre boîte mail et cliquer sur le lien de confirmation.';
+  String get successEmailNotConfirmedMsg =>
+      'Veuillez vérifier votre boîte mail et cliquer sur le lien de confirmation.';
 
   @override
   String get successAccountCreatedTitle => 'Compte créé !';
 
   @override
-  String get successAccountCreatedMsg => 'Un email de confirmation vous a été envoyé.';
+  String get successAccountCreatedMsg =>
+      'Un email de confirmation vous a été envoyé.';
 
   @override
   String get noWarrantyTitle => 'Aucun produit sous garantie';
@@ -372,16 +396,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get signInWithApple => 'Continuer avec Apple';
 
   @override
-  String get deleteTicketWarning => 'Voulez-vous vraiment supprimer ce ticket ?';
+  String get deleteTicketWarning =>
+      'Voulez-vous vraiment supprimer ce ticket ?';
 
   @override
   String get ticketDeleted => 'Ticket supprimé';
 
   @override
-  String get noWarrantyEditMsg => 'Ce ticket n\'a pas de date de garantie. Voulez-vous en ajouter une ?';
+  String get noWarrantyEditMsg =>
+      'Ce ticket n\'a pas de date de garantie. Voulez-vous en ajouter une ?';
 
   @override
-  String get deleteInvalidTicket => 'Ce ticket n\'a pas de données valides. Voulez-vous le supprimer ?';
+  String get deleteInvalidTicket =>
+      'Ce ticket n\'a pas de données valides. Voulez-vous le supprimer ?';
 
   @override
   String get editWarranty => 'Modifier la garantie';
@@ -390,7 +417,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get share => 'Partager';
 
   @override
-  String get appInfoDescription => 'TicketScan vous permet de scanner vos tickets de caisse, d\'extraire les informations automatiquement et de suivre vos garanties.';
+  String get appInfoDescription =>
+      'TicketScan vous permet de scanner vos tickets de caisse, d\'extraire les informations automatiquement et de suivre vos garanties.';
 
   @override
   String get supportTitle => 'Support';
@@ -402,7 +430,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get writeUs => 'Nous écrire';
 
   @override
-  String get supportDescription => 'Une question, un problème ? Notre équipe est là pour vous aider.';
+  String get supportDescription =>
+      'Une question, un problème ? Notre équipe est là pour vous aider.';
 
   @override
   String get name => 'Nom';
@@ -438,7 +467,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get errorPrefix => 'Erreur : ';
 
   @override
-  String get noWarrantyMsg => 'Aucune garantie n\'a été détectée pour ce ticket.';
+  String get noWarrantyMsg =>
+      'Aucune garantie n\'a été détectée pour ce ticket.';
 
   @override
   String get abandonScan => 'Abandonner le scan';
@@ -600,10 +630,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get securityTitle => 'Sécurité';
 
   @override
-  String get securityDescription => 'Vos données sont chiffrées et stockées en sécurité.';
+  String get securityDescription =>
+      'Vos données sont chiffrées et stockées en sécurité.';
 
   @override
-  String get premiumDescription => 'Accédez à toutes les fonctionnalités sans limite.';
+  String get premiumDescription =>
+      'Accédez à toutes les fonctionnalités sans limite.';
 
   @override
   String get ticketsShort => 'Tickets';
@@ -618,7 +650,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noAlertsTitle => 'Aucune alerte';
 
   @override
-  String get noAlertsDescription => 'Vous n\'avez pas d\'alertes de garantie pour le moment.';
+  String get noAlertsDescription =>
+      'Vous n\'avez pas d\'alertes de garantie pour le moment.';
 
   @override
   String get warrantyUntil => 'Garantie jusqu\'au';
@@ -654,7 +687,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get updateRequiredTitle => 'Mise à jour requise';
 
   @override
-  String get updateRequiredMessage => 'Une nouvelle version de l\'application est disponible. Veuillez la mettre à jour pour continuer.';
+  String get updateRequiredMessage =>
+      'Une nouvelle version de l\'application est disponible. Veuillez la mettre à jour pour continuer.';
 
   @override
   String get updateButton => 'Mettre à jour';
@@ -663,7 +697,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get maintenanceTitle => 'Maintenance';
 
   @override
-  String get maintenanceMessage => 'L\'application est en maintenance. Veuillez réessayer plus tard.';
+  String get maintenanceMessage =>
+      'L\'application est en maintenance. Veuillez réessayer plus tard.';
 
   @override
   String get scanErrorTitle => 'Erreur de scan';
