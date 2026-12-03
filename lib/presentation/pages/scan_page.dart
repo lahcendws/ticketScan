@@ -12,7 +12,7 @@ import 'package:ticketscan_new/core/services/hash_service.dart';
 import '../../core/services/offline_hash_queue.dart';
 import '../../data/models/ticket_model.dart';
 import '../../data/models/ticket_provider.dart';
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import '../widgets/ticket_analysis_dialog.dart';
 import 'premium_page.dart';
 import 'package:image/image.dart' as img;
@@ -277,21 +277,51 @@ class _ScanPageState extends State<ScanPage> {
   }
 
   void _showErrorDialog(String messageKey) {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: Text(AppL10n.of(dialogContext, 'scan_error_title')),
-          content: Text(AppL10n.of(dialogContext, messageKey)),
+          title: Text(AppLocalizations.of(dialogContext)!.scanErrorTitle),
+          content: Text(_getErrorMessage(l10n, messageKey)),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: Text(AppL10n.of(dialogContext, 'ok')),
+              child: Text(AppLocalizations.of(dialogContext)!.ok),
             ),
           ],
         );
       },
     );
+  }
+
+  String _getErrorMessage(AppLocalizations l10n, String key) {
+    switch (key) {
+      case 'scan_not_a_receipt':
+        return l10n.scanNotAReceipt ??
+            'Ce n\'est pas un ticket de caisse valide.';
+      case 'scan_quota_exceeded':
+        return l10n.scanQuotaExceeded ?? 'Limite de scans atteinte.';
+      case 'scan_technical_error':
+        return l10n.scanTechnicalError ?? 'Erreur technique lors du scan.';
+      case 'scan_access_denied':
+        return l10n.scanAccessDenied ?? 'Accès refusé.';
+      case 'scan_invalid_request':
+        return l10n.scanInvalidRequest ?? 'Requête invalide.';
+      case 'scan_service_unavailable':
+        return l10n.scanServiceUnavailable ?? 'Service indisponible.';
+      case 'scan_server_error':
+        return l10n.scanServerError ?? 'Erreur serveur.';
+      case 'scan_multi_image_error':
+        return l10n.scanMultiImageError ??
+            'Erreur lors de l\'analyse multi-images.';
+      case 'scan_unexpected_error':
+        return l10n.scanUnexpectedError ?? 'Erreur inattendue.';
+      case 'scan_save_error':
+        return l10n.scanSaveError ?? 'Erreur lors de la sauvegarde.';
+      default:
+        return key;
+    }
   }
 
   @override

@@ -4,7 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'dart:io';
 import '../../core/services/subscription_service.dart';
 import '../../core/services/supabase_service.dart';
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import 'premium_page.dart';
 
 class ProfilPremiumPage extends StatelessWidget {
@@ -25,7 +25,7 @@ class ProfilPremiumPage extends StatelessWidget {
         foregroundColor: heading,
         elevation: 0,
         title: Text(
-          AppL10n.of(context, 'premium_title'),
+          AppLocalizations.of(context)!.premiumTitle,
           style: TextStyle(fontWeight: FontWeight.w800, color: heading),
         ),
       ),
@@ -37,7 +37,7 @@ class ProfilPremiumPage extends StatelessWidget {
             _buildHeroCard(context, sub, user?.email ?? 'Utilisateur'),
             const SizedBox(height: 32),
             Text(
-              AppL10n.of(context, 'premium_features_list_title'),
+              AppLocalizations.of(context)!.premiumFeaturesListTitle,
               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
             ),
             const SizedBox(height: 16),
@@ -103,8 +103,8 @@ class ProfilPremiumPage extends StatelessWidget {
             ),
             child: Text(
               sub.isPremium
-                  ? AppL10n.of(context, 'premium_badge')
-                  : AppL10n.of(context, 'free'),
+                  ? AppLocalizations.of(context)!.premiumBadge
+                  : AppLocalizations.of(context)!.free,
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 12,
@@ -116,8 +116,8 @@ class ProfilPremiumPage extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             sub.isPremium
-                ? AppL10n.of(context, 'premium_active_status')
-                : AppL10n.of(context, 'premium_banner_msg'),
+                ? AppLocalizations.of(context)!.premiumActiveStatus
+                : AppLocalizations.of(context)!.premiumBannerMsg,
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.9),
@@ -162,8 +162,8 @@ class ProfilPremiumPage extends StatelessWidget {
               ),
               child: Text(
                 sub.isPremium
-                    ? AppL10n.of(context, 'manage_subscription')
-                    : AppL10n.of(context, 'premium_banner_msg'),
+                    ? AppLocalizations.of(context)!.manageSubscription
+                    : AppLocalizations.of(context)!.premiumBannerMsg,
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 15,
@@ -176,17 +176,14 @@ class ProfilPremiumPage extends StatelessWidget {
     );
   }
 
-  Widget _buildSubscriptionInfo(
-    BuildContext context,
-    SubscriptionService sub,
-  ) {
+  Widget _buildSubscriptionInfo(BuildContext context, SubscriptionService sub) {
     final String? type = sub.subscriptionType;
     // Convert product_id to a readable short label using localization
     String typeLabel = '';
     if (type == 'premium_monthly') {
-      typeLabel = AppL10n.of(context, 'monthly');
+      typeLabel = AppLocalizations.of(context)!.monthly;
     } else if (type == 'premium_yearly') {
-      typeLabel = AppL10n.of(context, 'yearly');
+      typeLabel = AppLocalizations.of(context)!.yearly;
     } else if (type != null) {
       // fallback: replace underscores with spaces and capitalize
       typeLabel = type.replaceAll('_', ' ').toLowerCase();
@@ -195,8 +192,8 @@ class ProfilPremiumPage extends StatelessWidget {
     final String daysLabel = days == null
         ? ''
         : sub.isSubscriptionExpired
-        ? AppL10n.of(context, 'expired')
-        : '$days ${AppL10n.of(context, 'premium_days_remaining')}';
+        ? AppLocalizations.of(context)!.expired
+        : '$days ${AppLocalizations.of(context)!.premiumDaysRemaining}';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -227,22 +224,22 @@ class ProfilPremiumPage extends StatelessWidget {
       {
         'icon': Icons.confirmation_num,
         'color': const Color(0xFF6A35F2),
-        'label': AppL10n.of(context, 'feat_unlimited_tickets'),
+        'label': AppLocalizations.of(context)!.featUnlimitedTickets,
       },
       {
         'icon': Icons.picture_as_pdf,
         'color': const Color(0xFFE5484D),
-        'label': AppL10n.of(context, 'feat_export'),
+        'label': AppLocalizations.of(context)!.featExport,
       },
       {
         'icon': Icons.notifications_active,
         'color': const Color(0xFFF5A524),
-        'label': AppL10n.of(context, 'feat_reminders'),
+        'label': AppLocalizations.of(context)!.featReminders,
       },
       {
         'icon': Icons.verified_user,
         'color': const Color(0xFF30A46C),
-        'label': AppL10n.of(context, 'feat_warranty'),
+        'label': AppLocalizations.of(context)!.featWarranty,
       },
     ];
 

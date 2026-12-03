@@ -3,7 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../data/models/ticket_provider.dart';
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 
 class AlertsPage extends StatelessWidget {
   const AlertsPage({super.key});
@@ -34,7 +34,7 @@ class AlertsPage extends StatelessWidget {
         foregroundColor: heading,
         elevation: 0,
         title: Text(
-          AppL10n.of(context, 'alerts_title'),
+          AppLocalizations.of(context)!.alertsTitle,
           style: TextStyle(fontWeight: FontWeight.w800, color: heading),
         ),
       ),
@@ -46,7 +46,7 @@ class AlertsPage extends StatelessWidget {
                   Icon(Icons.notifications_none, color: _primary, size: 52),
                   SizedBox(height: 14),
                   Text(
-                    AppL10n.of(context, 'no_alerts_title'),
+                    AppLocalizations.of(context)!.noAlertsTitle,
                     style: TextStyle(
                       color: heading,
                       fontSize: 18,
@@ -55,7 +55,7 @@ class AlertsPage extends StatelessWidget {
                   ),
                   SizedBox(height: 6),
                   Text(
-                    AppL10n.of(context, 'no_alerts_description'),
+                    AppLocalizations.of(context)!.noAlertsDescription,
                     style: TextStyle(color: muted),
                   ),
                 ],
@@ -97,7 +97,7 @@ class AlertsPage extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              '${AppL10n.of(context, 'warranty_until')} ${DateFormat('dd/MM/yyyy', Localizations.localeOf(context).languageCode).format(ticket.warrantyEndDate)}',
+                              '${AppLocalizations.of(context)!.warrantyUntil} ${DateFormat('dd/MM/yyyy', Localizations.localeOf(context).languageCode).format(ticket.warrantyEndDate)}',
                               style: TextStyle(color: muted),
                             ),
                           ],

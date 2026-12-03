@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../data/models/ticket_model.dart';
 import '../../data/models/ticket_provider.dart';
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import '../../core/services/camera_service.dart';
 import '../../core/services/subscription_service.dart';
 import 'scan_page.dart';
@@ -54,7 +54,7 @@ class _TicketsPageState extends State<TicketsPage> {
               Padding(
                 padding: EdgeInsets.fromLTRB(24, 8, 24, 24),
                 child: Text(
-                  AppL10n.of(context, 'app_name'),
+                  AppLocalizations.of(context)!.appName,
                   style: TextStyle(
                     color: primaryText,
                     fontSize: 24,
@@ -64,7 +64,7 @@ class _TicketsPageState extends State<TicketsPage> {
               ),
               ListTile(
                 leading: const Icon(Icons.home_outlined, color: _primary),
-                title: Text(AppL10n.of(context, 'home')),
+                title: Text(AppLocalizations.of(context)!.home),
                 onTap: () => Navigator.pop(context),
               ),
               ListTile(
@@ -72,17 +72,17 @@ class _TicketsPageState extends State<TicketsPage> {
                   Icons.confirmation_number_outlined,
                   color: _primary,
                 ),
-                title: Text(AppL10n.of(context, 'my_tickets')),
+                title: Text(AppLocalizations.of(context)!.myTickets),
                 onTap: () => _openDrawerPage(const TicketListPage()),
               ),
               ListTile(
                 leading: const Icon(Icons.notifications_none, color: _primary),
-                title: Text(AppL10n.of(context, 'alerts')),
+                title: Text(AppLocalizations.of(context)!.alerts),
                 onTap: () => _openDrawerPage(const AlertsPage()),
               ),
               ListTile(
                 leading: const Icon(Icons.person_outline, color: _primary),
-                title: Text(AppL10n.of(context, 'account')),
+                title: Text(AppLocalizations.of(context)!.account),
                 onTap: () => _openDrawerPage(
                   ProfilePage(onNavigateTab: widget.onNavigateTab),
                 ),
@@ -97,7 +97,7 @@ class _TicketsPageState extends State<TicketsPage> {
         leading: Builder(
           builder: (context) => IconButton(
             icon: Icon(Icons.menu, color: primaryText),
-            tooltip: AppL10n.of(context, 'menu'),
+            tooltip: AppLocalizations.of(context)!.menu,
             onPressed: () => Scaffold.of(context).openDrawer(),
           ),
         ),
@@ -163,7 +163,7 @@ class _TicketsPageState extends State<TicketsPage> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      AppL10n.of(context, 'limit_reached_msg'),
+                      AppLocalizations.of(context)!.limitReachedMsg,
                       style: const TextStyle(
                         color: Colors.orange,
                         fontWeight: FontWeight.bold,
@@ -208,8 +208,7 @@ class _TicketsPageState extends State<TicketsPage> {
         _buildScanActions(),
         _buildSecurityCard(),
         _buildStatsSection(provider.tickets),
-        if (!context.read<SubscriptionService>().isPremium)
-          _buildPremiumCard(),
+        if (!context.read<SubscriptionService>().isPremium) _buildPremiumCard(),
         if (provider.tickets.isEmpty) _buildEmptyState(),
       ],
     );
@@ -225,7 +224,7 @@ class _TicketsPageState extends State<TicketsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            AppL10n.of(context, 'welcome_title'),
+            AppLocalizations.of(context)!.welcomeTitle,
             style: TextStyle(
               color: headingColor,
               fontSize: 30,
@@ -234,7 +233,7 @@ class _TicketsPageState extends State<TicketsPage> {
           ),
           SizedBox(height: 6),
           Text(
-            AppL10n.of(context, 'welcome_subtitle'),
+            AppLocalizations.of(context)!.welcomeSubtitle,
             style: TextStyle(
               color: bodyColor,
               fontSize: 17,
@@ -270,9 +269,7 @@ class _TicketsPageState extends State<TicketsPage> {
                 context,
               ).push(MaterialPageRoute(builder: (_) => const ScanPage())),
               icon: const Icon(Icons.camera_alt_outlined),
-              label: Text(
-                AppL10n.of(context, 'scan_ticket_action'),
-              ),
+              label: Text(AppLocalizations.of(context)!.scanTicketAction),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _primary,
                 foregroundColor: Colors.white,
@@ -294,9 +291,7 @@ class _TicketsPageState extends State<TicketsPage> {
             child: OutlinedButton.icon(
               onPressed: pickImage,
               icon: const Icon(Icons.image_outlined),
-              label: Text(
-                AppL10n.of(context, 'choose_image_action'),
-              ),
+              label: Text(AppLocalizations.of(context)!.chooseImageAction),
               style: OutlinedButton.styleFrom(
                 backgroundColor: Theme.of(context).brightness == Brightness.dark
                     ? const Color(0xFF16213E)
@@ -350,7 +345,7 @@ class _TicketsPageState extends State<TicketsPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  AppL10n.of(context, 'security_title'),
+                  AppLocalizations.of(context)!.securityTitle,
                   style: TextStyle(
                     color: headingColor,
                     fontSize: 16,
@@ -359,7 +354,7 @@ class _TicketsPageState extends State<TicketsPage> {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  AppL10n.of(context, 'security_description'),
+                  AppLocalizations.of(context)!.securityDescription,
                   style: TextStyle(color: bodyColor, height: 1.35),
                 ),
               ],
@@ -406,7 +401,7 @@ class _TicketsPageState extends State<TicketsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    AppL10n.of(context, 'upgrade_premium'),
+                    AppLocalizations.of(context)!.upgradePremium,
                     style: TextStyle(
                       color: headingColor,
                       fontSize: 16,
@@ -415,7 +410,7 @@ class _TicketsPageState extends State<TicketsPage> {
                   ),
                   SizedBox(height: 4),
                   Text(
-                    AppL10n.of(context, 'premium_description'),
+                    AppLocalizations.of(context)!.premiumDescription,
                     style: TextStyle(color: bodyColor, height: 1.3),
                   ),
                 ],
@@ -442,7 +437,7 @@ class _TicketsPageState extends State<TicketsPage> {
           ),
           const SizedBox(height: 16),
           Text(
-            AppL10n.of(context, 'no_tickets'),
+            AppLocalizations.of(context)!.noTickets,
             style: TextStyle(
               color: isDark ? const Color(0xFFBDC3C7) : _muted,
               fontSize: 16,
@@ -462,11 +457,11 @@ class _TicketsPageState extends State<TicketsPage> {
       subscription.freeLimit,
     );
     final ticketsValue = subscription.isPremium
-        ? AppL10n.of(context, 'unlimited')
+        ? AppLocalizations.of(context)!.unlimited
         : '$remainingTickets';
     final ticketsSubtitle = subscription.isPremium
-        ? AppL10n.of(context, 'premium_access')
-        : AppL10n.of(context, 'tickets_remaining');
+        ? AppLocalizations.of(context)!.premiumAccess
+        : AppLocalizations.of(context)!.ticketsRemaining;
     final expiringCount = tickets
         .where((ticket) => ticket.isWarrantyExpiringSoon())
         .length;
@@ -479,7 +474,7 @@ class _TicketsPageState extends State<TicketsPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                AppL10n.of(context, 'my_tickets'),
+                AppLocalizations.of(context)!.myTickets,
                 style: TextStyle(
                   color: headingColor,
                   fontSize: 21,
@@ -491,7 +486,7 @@ class _TicketsPageState extends State<TicketsPage> {
                   MaterialPageRoute(builder: (_) => const TicketListPage()),
                 ),
                 icon: const Icon(Icons.chevron_right, size: 18),
-                label: Text(AppL10n.of(context, 'see_all')),
+                label: Text(AppLocalizations.of(context)!.seeAll),
                 style: TextButton.styleFrom(
                   foregroundColor: _primary,
                   padding: EdgeInsets.zero,
@@ -504,7 +499,7 @@ class _TicketsPageState extends State<TicketsPage> {
             children: [
               Expanded(
                 child: _buildStatItem(
-                  AppL10n.of(context, 'tickets_label'),
+                  AppLocalizations.of(context)!.ticketsLabel,
                   ticketsValue,
                   ticketsSubtitle,
                   Icons.confirmation_number_outlined,
@@ -518,9 +513,9 @@ class _TicketsPageState extends State<TicketsPage> {
               const SizedBox(width: 10),
               Expanded(
                 child: _buildStatItem(
-                  AppL10n.of(context, 'products_under_warranty'),
+                  AppLocalizations.of(context)!.productsUnderWarranty,
                   '${tickets.where((ticket) => ticket.products.any((product) => product['hasWarranty'] == true)).length}',
-                  AppL10n.of(context, 'under_warranty'),
+                  AppLocalizations.of(context)!.underWarranty,
                   Icons.shield_outlined,
                   const Color(0xFF00B87A),
                   Theme.of(context).brightness == Brightness.dark
@@ -532,9 +527,9 @@ class _TicketsPageState extends State<TicketsPage> {
               const SizedBox(width: 10),
               Expanded(
                 child: _buildStatItem(
-                  AppL10n.of(context, 'alerts_upcoming'),
+                  AppLocalizations.of(context)!.alertsUpcoming,
                   '$expiringCount',
-                  AppL10n.of(context, 'upcoming'),
+                  AppLocalizations.of(context)!.upcoming,
                   Icons.notifications_none,
                   const Color(0xFFFFA400),
                   Theme.of(context).brightness == Brightness.dark
@@ -546,13 +541,13 @@ class _TicketsPageState extends State<TicketsPage> {
               const SizedBox(width: 10),
               Expanded(
                 child: _buildStatItem(
-                  AppL10n.of(context, 'premium_plan'),
+                  AppLocalizations.of(context)!.premiumPlan,
                   subscription.isPremium
-                      ? AppL10n.of(context, 'premium_active')
-                      : AppL10n.of(context, 'upgrade_short'),
+                      ? AppLocalizations.of(context)!.premiumActive
+                      : AppLocalizations.of(context)!.upgradeShort,
                   subscription.isPremium
-                      ? AppL10n.of(context, 'full_access')
-                      : AppL10n.of(context, 'premium_features'),
+                      ? AppLocalizations.of(context)!.fullAccess
+                      : AppLocalizations.of(context)!.premiumFeatures,
                   Icons.workspace_premium_outlined,
                   const Color(0xFF6A35F2),
                   Theme.of(context).brightness == Brightness.dark

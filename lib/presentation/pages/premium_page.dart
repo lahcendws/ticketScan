@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import '../../core/services/subscription_service.dart';
 import 'payment_page.dart';
 import 'privacy_policy_page.dart';
@@ -98,7 +98,7 @@ class _PremiumPageState extends State<PremiumPage> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
-          AppL10n.of(context, 'subscription'),
+          AppLocalizations.of(context)!.subscription,
           style: const TextStyle(
             fontWeight: FontWeight.w800,
             color: Color(0xFF1A1C1E),
@@ -114,7 +114,7 @@ class _PremiumPageState extends State<PremiumPage> {
                 children: [
                   const SizedBox(height: 10),
                   Text(
-                    AppL10n.of(context, 'limit_reached_msg'),
+                    AppLocalizations.of(context)!.limitReachedMsg,
                     style: const TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
@@ -125,7 +125,7 @@ class _PremiumPageState extends State<PremiumPage> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    AppL10n.of(context, 'limit_reached_sub'),
+                    AppLocalizations.of(context)!.limitReachedSub,
                     style: TextStyle(
                       fontSize: 15,
                       color: Colors.grey.shade600,
@@ -177,17 +177,19 @@ class _PremiumPageState extends State<PremiumPage> {
 
                   _buildPlanOption(
                     id: 'yearly',
-                    title: AppL10n.of(context, 'premium_yearly_detail'),
+                    title: AppLocalizations.of(context)!.premiumYearlyDetail,
                     price: '29,99 €',
-                    monthlyPrice: '2,50 € ${AppL10n.of(context, 'per_month')}',
+                    monthlyPrice:
+                        '2,50 € ${AppLocalizations.of(context)!.perMonth}',
                     isBestValue: true,
                   ),
                   const SizedBox(height: 16),
                   _buildPlanOption(
                     id: 'monthly',
-                    title: AppL10n.of(context, 'premium_monthly_detail'),
+                    title: AppLocalizations.of(context)!.premiumMonthlyDetail,
                     price: '2,99 €',
-                    monthlyPrice: '2,99 € ${AppL10n.of(context, 'per_month')}',
+                    monthlyPrice:
+                        '2,99 € ${AppLocalizations.of(context)!.perMonth}',
                     isBestValue: false,
                   ),
                 ],
@@ -234,7 +236,7 @@ class _PremiumPageState extends State<PremiumPage> {
                       elevation: 0,
                     ),
                     child: Text(
-                      '${AppL10n.of(context, 'subscribe')} →',
+                      '${AppLocalizations.of(context)!.subscribe} →',
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -256,7 +258,7 @@ class _PremiumPageState extends State<PremiumPage> {
                           ),
                         ),
                         child: Text(
-                          AppL10n.of(context, 'privacy_policy'),
+                          AppLocalizations.of(context)!.privacyPolicy,
                           style: TextStyle(
                             color: Colors.grey.shade500,
                             fontSize: 12,
@@ -273,7 +275,7 @@ class _PremiumPageState extends State<PremiumPage> {
                           MaterialPageRoute(builder: (c) => const TermsPage()),
                         ),
                         child: Text(
-                          AppL10n.of(context, 'terms_of_service'),
+                          AppLocalizations.of(context)!.termsOfService,
                           style: TextStyle(
                             color: Colors.grey.shade500,
                             fontSize: 12,
@@ -345,7 +347,7 @@ class _PremiumPageState extends State<PremiumPage> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        AppL10n.of(context, 'manage_unlimited'),
+                        AppLocalizations.of(context)!.manageUnlimited,
                         style: TextStyle(
                           fontSize: 12,
                           color: Colors.grey.shade600,
@@ -390,7 +392,7 @@ class _PremiumPageState extends State<PremiumPage> {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  AppL10n.of(context, 'best_value_badge'),
+                  AppLocalizations.of(context)!.bestValueBadge,
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 11,

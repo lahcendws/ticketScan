@@ -3,7 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../../data/models/ticket_model.dart';
 import '../../data/models/ticket_provider.dart';
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/services/pdf_service.dart';
 import '../../core/services/subscription_service.dart';
@@ -191,18 +191,18 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
         backgroundColor: surfaceColor,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
-          AppL10n.of(context, 'delete_ticket'),
+          AppLocalizations.of(context)!.deleteTicket,
           style: TextStyle(color: textColor),
         ),
         content: Text(
-          AppL10n.of(context, 'delete_ticket_warning'),
+          AppLocalizations.of(context)!.deleteTicketWarning,
           style: TextStyle(color: mutedText),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
             child: Text(
-              AppL10n.of(context, 'cancel'),
+              AppLocalizations.of(context)!.cancel,
               style: TextStyle(color: mutedText),
             ),
           ),
@@ -216,15 +216,13 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
               if (!mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text(
-                    AppL10n.of(context, 'ticket_deleted'),
-                  ),
+                  content: Text(AppLocalizations.of(context)!.ticketDeleted),
                 ),
               );
               Navigator.of(context).pop();
             },
             child: Text(
-              AppL10n.of(context, 'delete'),
+              AppLocalizations.of(context)!.delete,
               style: const TextStyle(color: Colors.red),
             ),
           ),
@@ -301,12 +299,8 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) => AlertDialog(
-        title: Text(
-          AppL10n.of(context, 'no_warranty_title'),
-        ),
-        content: Text(
-          AppL10n.of(context, 'no_warranty_edit_msg'),
-        ),
+        title: Text(AppLocalizations.of(context)!.noWarrantyTitle),
+        content: Text(AppLocalizations.of(context)!.noWarrantyEditMsg),
         actions: [
           TextButton(
             onPressed: () async {
@@ -318,21 +312,19 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
               if (!mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text(
-                    AppL10n.of(context, 'ticket_deleted'),
-                  ),
+                  content: Text(AppLocalizations.of(context)!.ticketDeleted),
                 ),
               );
               Navigator.of(context).pop();
             },
             child: Text(
-              AppL10n.of(context, 'delete_invalid_ticket'),
+              AppLocalizations.of(context)!.deleteInvalidTicket,
               style: const TextStyle(color: Colors.red),
             ),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: Text(AppL10n.of(context, 'edit_warranty')),
+            child: Text(AppLocalizations.of(context)!.editWarranty),
           ),
         ],
       ),
@@ -431,8 +423,8 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
         elevation: 0,
         title: Text(
           _isEditing
-              ? AppL10n.of(context, 'edit_ticket')
-              : AppL10n.of(context, 'ticket_details'),
+              ? AppLocalizations.of(context)!.editTicket
+              : AppLocalizations.of(context)!.ticketDetails,
           style: TextStyle(
             fontWeight: FontWeight.w800,
             color: textOnSurface,
@@ -455,7 +447,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                   )
                 : PopupMenuButton<String>(
                     icon: Icon(Icons.more_vert, color: mutedColor),
-                    tooltip: AppL10n.of(context, 'ticket_actions'),
+                    tooltip: AppLocalizations.of(context)!.ticketActions,
                     onSelected: (value) {
                       switch (value) {
                         case 'share':
@@ -481,7 +473,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                             const SizedBox(width: 12),
                             Flexible(
                               child: Text(
-                                AppL10n.of(context, 'share'),
+                                AppLocalizations.of(context)!.share,
                                 style: TextStyle(color: textOnSurface),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -497,7 +489,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                             const SizedBox(width: 12),
                             Flexible(
                               child: Text(
-                                AppL10n.of(context, 'export_pdf'),
+                                AppLocalizations.of(context)!.exportPdf,
                                 style: TextStyle(color: textOnSurface),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -513,7 +505,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                             const SizedBox(width: 12),
                             Flexible(
                               child: Text(
-                                AppL10n.of(context, 'edit_ticket'),
+                                AppLocalizations.of(context)!.editTicket,
                                 style: TextStyle(color: textOnSurface),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -529,7 +521,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                             const SizedBox(width: 12),
                             Flexible(
                               child: Text(
-                                AppL10n.of(context, 'delete_ticket'),
+                                AppLocalizations.of(context)!.deleteTicket,
                                 style: const TextStyle(color: Colors.red),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -576,12 +568,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
             _buildImageThumbnails(primary),
             const SizedBox(height: 20),
             _isEditing
-                ? _buildEditForm(
-                    primary,
-                    isDark,
-                    surfaceColor,
-                    textOnSurface,
-                  )
+                ? _buildEditForm(primary, isDark, surfaceColor, textOnSurface)
                 : _buildInfoCard(
                     locale,
                     primary,
@@ -591,7 +578,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                   ),
             const SizedBox(height: 24),
             Text(
-              AppL10n.of(context, 'products'),
+              AppLocalizations.of(context)!.products,
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
@@ -628,7 +615,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
         child: Column(
           children: [
             _buildEditField(
-              AppL10n.of(context, 'store_name'),
+              AppLocalizations.of(context)!.storeName,
               _storeController,
               Icons.store_outlined,
               primary,
@@ -637,7 +624,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
             ),
             const SizedBox(height: 16),
             _buildEditField(
-              AppL10n.of(context, 'date'),
+              AppLocalizations.of(context)!.date,
               _dateController,
               Icons.calendar_today_outlined,
               primary,
@@ -646,7 +633,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
             ),
             const SizedBox(height: 16),
             _buildEditField(
-              '${AppL10n.of(context, 'total_amount')} (${widget.ticket.currency})',
+              '${AppLocalizations.of(context)!.totalAmount} (${widget.ticket.currency})',
               _amountController,
               Icons.attach_money_outlined,
               primary,
@@ -831,7 +818,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
             ),
             Divider(height: 24, color: mutedColor.withValues(alpha: 0.2)),
             _buildInfoRow(
-              AppL10n.of(context, 'total_amount'),
+              AppLocalizations.of(context)!.totalAmount,
               '${widget.ticket.totalAmount.toStringAsFixed(2)} ${widget.ticket.currency}',
               primary: primary,
               isBold: true,
@@ -839,7 +826,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
             ),
             const SizedBox(height: 8),
             _buildInfoRow(
-              AppL10n.of(context, 'warranty_end_date'),
+              AppLocalizations.of(context)!.warrantyEndDate,
               DateFormat(
                 'dd/MM/yyyy',
                 locale,
@@ -944,8 +931,9 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                                     fontSize: 14,
                                   ),
                                   decoration: InputDecoration(
-                                    hintText:
-                                        AppL10n.of(context, 'product_name'),
+                                    hintText: AppLocalizations.of(
+                                      context,
+                                    )!.productName,
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(8),
                                       borderSide: BorderSide(
@@ -990,7 +978,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                                   ),
                                   decoration: InputDecoration(
                                     hintText:
-                                        '${AppL10n.of(context, 'price')} (${widget.ticket.currency})',
+                                        '${AppLocalizations.of(context)!.price} (${widget.ticket.currency})',
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(8),
                                       borderSide: BorderSide(
@@ -1060,7 +1048,7 @@ class _TicketDetailPageState extends State<TicketDetailPage> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    AppL10n.of(context, 'total'),
+                    AppLocalizations.of(context)!.total,
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: textOnSurface,
