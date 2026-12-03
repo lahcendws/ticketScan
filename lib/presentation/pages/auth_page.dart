@@ -7,11 +7,9 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../../core/services/app_localizations.dart';
 import '../../core/services/supabase_service.dart';
-import 'package:ticketscan_new/l10n/app_l10n.dart';
-import '../widgets/custom_text_field.dart';
-import '../widgets/primary_button.dart';
-import 'home_page.dart';
 import 'forgot_password_page.dart';
 import 'home_page.dart';
 
@@ -91,25 +89,28 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
   // ---------------------------------------------------------------------------
 
   void _showForgotEmailDialog() {
-    final String key = Localizations.localeOf(context).languageCode == 'fr' ? 'forgot_email_title' : 'forgot_email_title';
+    final loc = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(AppL10n.of(context, key) ?? 'Email oublié ?'),
+        title: Text(loc?.get('forgot_email_title') ?? 'Email oublié ?'),
         content: Text(
-          AppL10n.of(context, 'forgot_email_content') ?? 'Instructions pour retrouver votre email...',
+          loc?.get('forgot_email_content') ??
+              'Instructions pour retrouver votre email...',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(AppL10n.of(context, 'cancel') ?? 'Fermer'),
+            child: Text(loc?.get('cancel') ?? 'Fermer'),
           ),
           ElevatedButton(
             onPressed: () {
               Navigator.pop(context);
               _contactSupport();
             },
-            child: Text(AppL10n.of(context, 'contact_support_button') ?? 'Contacter le support'),
+            child: Text(
+              loc?.get('contact_support_button') ?? 'Contacter le support',
+            ),
           ),
         ],
       ),
@@ -150,38 +151,44 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
   // Erreurs
   // ---------------------------------------------------------------------------
 
-  String _mapAuthError(String errorMessage) {
+  String _mapAuthError(String errorMessage, AppLocalizations? loc) {
     final msg = errorMessage.toLowerCase();
     if (msg.contains('invalid login credentials') ||
         msg.contains('invalid_credentials')) {
-      return AppL10n.of(context, 'error_invalid_credentials');
+      return loc?.get('error_invalid_credentials') ??
+          'Email ou mot de passe incorrect.';
     }
     if (msg.contains('email not confirmed') ||
         msg.contains('email_not_confirmed')) {
-      return AppL10n.of(context, 'error_email_not_confirmed');
+      return loc?.get('error_email_not_confirmed') ??
+          'Votre email n\'a pas été confirmé.';
     }
     if (msg.contains('user not found') || msg.contains('user_not_found')) {
-      return AppL10n.of(context, 'error_user_not_found');
+      return loc?.get('error_user_not_found') ??
+          'Aucun compte trouvé avec cette adresse.';
     }
     if (msg.contains('weak password') || msg.contains('weak_password')) {
-      return AppL10n.of(context, 'error_weak_password');
+      return loc?.get('error_weak_password') ??
+          'Le mot de passe doit contenir au moins 6 caractères.';
     }
     if (msg.contains('already registered') ||
         msg.contains('user_already_exists') ||
         msg.contains('already been registered')) {
-      return AppL10n.of(context, 'error_email_taken');
+      return loc?.get('error_email_taken') ??
+          'Un compte existe déjà avec cette adresse.';
     }
     if (msg.contains('rate limit') ||
         msg.contains('too many requests') ||
         msg.contains('over_request_rate_limit')) {
-      return AppL10n.of(context, 'error_too_many_requests');
+      return loc?.get('error_too_many_requests') ??
+          'Trop de tentatives. Veuillez patienter.';
     }
     if (msg.contains('network') ||
         msg.contains('socket') ||
         msg.contains('connection')) {
-      return AppL10n.of(context, 'error_network');
+      return loc?.get('error_network') ?? 'Erreur de connexion réseau.';
     }
-    return AppL10n.of(context, 'error_generic');
+    return loc?.get('error_generic') ?? 'Une erreur est survenue.';
   }
 
   // ---------------------------------------------------------------------------
@@ -190,6 +197,7 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
+    final loc = AppLocalizations.of(context);
     setState(() => _isLoading = true);
     try {
       if (_isLogin) {
@@ -203,8 +211,12 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
           );
         } else if (mounted) {
           _showInfoDialog(
-            title: AppL10n.of(context, 'success_email_not_confirmed_title') ?? 'Email non confirmé',
-            message: AppL10n.of(context, 'success_email_not_confirmed_msg') ?? 'Veuillez vérifier votre boîte mail.',
+            title:
+                loc?.get('success_email_not_confirmed_title') ??
+                'Email non confirmé',
+            message:
+                loc?.get('success_email_not_confirmed_msg') ??
+                'Veuillez vérifier votre boîte mail.',
           );
         }
       } else {
@@ -221,12 +233,14 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
           } else {
             // Confirmation d'email activée : message avec option de renvoi
             _showInfoDialog(
-              title: AppL10n.of(context, 'success_account_created_title') ?? 'Compte créé !',
-              message: AppL10n.of(context, 'success_account_created_msg') ?? 'Un email de confirmation vous a été envoyé.',
+              title:
+                  loc?.get('success_account_created_title') ?? 'Compte créé !',
+              message:
+                  loc?.get('success_account_created_msg') ??
+                  'Un email de confirmation vous a été envoyé.',
               onConfirm: () => setState(() => _isLogin = true),
-              onResend: () => _resendConfirmationEmail(
-                AppL10n.of(context, 'email') ?? _emailController.text.trim(),
-              ),
+              onResend: () =>
+                  _resendConfirmationEmail(_emailController.text.trim()),
             );
           }
         }
@@ -234,11 +248,11 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
     } catch (e) {
       if (mounted) {
         final errorTitle = _isLogin
-            ? AppL10n.of(context, 'error_title')
-            : AppL10n.of(context, 'error_signup_title');
+            ? (loc?.get('error_title') ?? 'Erreur de connexion')
+            : (loc?.get('error_signup_title') ?? 'Erreur d\'inscription');
         _showErrorDialog(
           title: errorTitle,
-          message: _mapAuthError(e.toString()),
+          message: _mapAuthError(e.toString(), loc),
         );
       }
     } finally {
@@ -424,11 +438,9 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                     onResend.call();
                   },
                   child: Text(
-                    AppL10n.of(context, 'resend_email') ?? 'Renvoyer l\'email',
-                    style: TextStyle(
-                      color: Theme.of(context).primaryColor,
-                      fontSize: 12,
-                    ),
+                    AppLocalizations.of(context)?.get('resend_email') ??
+                        'Renvoyer l\'email',
+                    style: const TextStyle(color: _indigo, fontSize: 12),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -449,7 +461,7 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                     horizontal: 32,
                   ),
                 ),
-                child: Text(AppL10n.of(context, 'ok') ?? 'OK'),
+                child: Text(AppLocalizations.of(context)?.get('ok') ?? 'OK'),
               ),
             ],
           ),
@@ -492,7 +504,7 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                 ),
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
-              child: Text(AppL10n.of(context, 'ok') ?? 'OK'),
+              child: Text(AppLocalizations.of(context)?.get('ok') ?? 'OK'),
             ),
           ),
         ],
@@ -506,135 +518,40 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: _bg,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
-          child: AnimatedBuilder(
-            animation: _fadeAnimation,
-            builder: (context, child) {
-              return Opacity(
-                opacity: _fadeAnimation.value,
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const SizedBox(height: 40),
-                      // Logo
-                      Center(
-                        child: Column(
-                          children: [
-                            Image.asset(
-                              'assets/icons/app_icon.png',
-                              width: 80,
-                              height: 80,
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              'TicketScan',
-                              style: Theme.of(context).textTheme.headlineLarge
-                                  ?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: Theme.of(context).primaryColor,
-                                  ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 48),
-                      CustomTextField(
-                        key: const Key('email_field'),
-                        controller: _emailController,
-                        label: AppL10n.of(context, 'email') ?? 'Email',
-                        keyboardType: TextInputType.emailAddress,
-                        prefixIcon: Icons.email_outlined,
-                      ),
-                      const SizedBox(height: 16),
-                      CustomTextField(
-                        key: const Key('password_field'),
-                        controller: _passwordController,
-                        label: AppL10n.of(context, 'password') ?? 'Mot de passe',
-                        obscureText: _obscurePassword,
-                        prefixIcon: Icons.lock_outline,
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _obscurePassword
-                                ? Icons.visibility_off
-                                : Icons.visibility,
-                          ),
-                          onPressed: () => setState(
-                            () => _obscurePassword = !_obscurePassword,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 24),
-                      PrimaryButton(
-                        text: _isLogin
-                            ? AppL10n.of(context, 'sign_in') ?? 'Se connecter'
-                            : AppL10n.of(context, 'sign_up') ?? 'S\'inscrire',
-                        onPressed: _submit,
-                        isLoading: _isLoading,
-                      ),
-                      const SizedBox(height: 24),
-                      // BIENVENUE / WELCOME
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            AppL10n.of(context, 'welcome_title') ?? 'Bienvenue !',
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          Flexible(
-                            child: Text(
-                              AppL10n.of(context, 'welcome_subtitle') ?? 'Gardez vos tickets et garanties\nau même endroit.',
-                              style: const TextStyle(
-                                fontSize: 10,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 24),
-                      Center(
-                        child: TextButton(
-                          onPressed: _toggleAuthMode,
-                          child: Text(
-                            _isLogin
-                                ? AppL10n.of(context, 'no_account_question') ?? 'Pas encore de compte ? S\'inscrire'
-                                : AppL10n.of(context, 'already_account_question') ?? 'Déjà un compte ? Se connecter',
-                          ),
-                        ),
-                      ),
-                      if (_isLogin) ...[
-                        Center(
-                          child: TextButton(
-                            onPressed: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    const ForgotPasswordPage(),
-                              ),
-                            ),
-                            child: Text(
-                              AppL10n.of(context, 'forgot_password') ?? 'Mot de passe oublié ?',
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: Theme.of(
-                                  context,
-                                ).primaryColor.withOpacity(0.85),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: 30),
-                    ],
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+          child: FadeTransition(
+            opacity: _fadeAnimation,
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _buildHeader(loc),
+                  const SizedBox(height: 24),
+                  _fieldLabel(loc?.get('email') ?? 'Email'),
+                  TextFormField(
+                    key: const Key('email_field'),
+                    controller: _emailController,
+                    keyboardType: TextInputType.emailAddress,
+                    autocorrect: false,
+                    style: const TextStyle(fontSize: 14, color: _ink),
+                    decoration: _inputDecoration(
+                      hint: 'name@example.com',
+                      icon: Icons.mail_outline,
+                    ),
+                    validator: (value) {
+                      final v = value?.trim() ?? '';
+                      if (v.isEmpty || !v.contains('@')) {
+                        return loc?.get('error_invalid_email') ??
+                            'Adresse email invalide';
+                      }
+                      return null;
+                    },
                   ),
                   const SizedBox(height: 16),
                   _fieldLabel(loc?.get('password') ?? 'Mot de passe'),
