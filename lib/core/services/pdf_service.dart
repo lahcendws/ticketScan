@@ -6,7 +6,7 @@ import '../../data/models/ticket_model.dart';
 import 'package:intl/intl.dart';
 import 'supabase_service.dart';
 import 'package:http/http.dart' as http;
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 
 class PDFService {
   static Future<void> generateAndPreviewTicketPDF(
@@ -14,7 +14,8 @@ class PDFService {
     TicketModel ticket,
   ) async {
     final pdf = pw.Document();
-    String tr(String key) => AppL10n.of(context, key);
+    final l10n = AppLocalizations.of(context)!;
+    String tr(String key) => _getTranslation(l10n, key);
 
     // Charger une police qui supporte le symbole €
     final font = await PdfGoogleFonts.robotoRegular();
@@ -329,5 +330,32 @@ class PDFService {
         ),
       ),
     );
+  }
+
+  static String _getTranslation(AppLocalizations l10n, String key) {
+    switch (key) {
+      case 'pdf_warranty_certificate':
+        return l10n.pdfWarrantyCertificate ?? 'Certificat de garantie';
+      case 'pdf_footer':
+        return l10n.pdfFooter ?? 'Généré par TicketScan';
+      case 'pdf_purchase_date':
+        return l10n.pdfPurchaseDate ?? 'Date d\'achat';
+      case 'pdf_category':
+        return l10n.pdfCategory ?? 'Catégorie';
+      case 'pdf_total_amount':
+        return l10n.pdfTotalAmount ?? 'Montant total';
+      case 'pdf_warranty_valid_until':
+        return l10n.pdfWarrantyValidUntil ?? 'Garantie valable jusqu\'au';
+      case 'pdf_items_detail':
+        return l10n.pdfItemsDetail ?? 'Détail des articles';
+      case 'pdf_warrantied':
+        return l10n.pdfWarrantied ?? 'Garanti';
+      case 'pdf_purchase_proof':
+        return l10n.pdfPurchaseProof ?? 'Preuve d\'achat';
+      case 'pdf_preview':
+        return l10n.pdfPreview ?? 'Aperçu PDF';
+      default:
+        return key;
+    }
   }
 }

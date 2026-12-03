@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../data/models/ticket_model.dart';
 import '../../core/services/supabase_service.dart';
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import '../widgets/ticket_card.dart';
 import 'ticket_detail_page.dart';
 
@@ -48,9 +48,7 @@ class _SearchPageState extends State<SearchPage> {
         _searchResults = tickets;
       });
     } catch (e) {
-      _showErrorSnackBar(
-        AppL10n.of(context, 'generic_error'),
-      );
+      _showErrorSnackBar(AppLocalizations.of(context)!.errorGeneric);
     } finally {
       setState(() => _isLoading = false);
     }
@@ -71,7 +69,7 @@ class _SearchPageState extends State<SearchPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppL10n.of(context, 'search_tickets')),
+        title: Text(AppLocalizations.of(context)!.searchTickets),
         elevation: 0,
       ),
       body: Column(
@@ -82,7 +80,7 @@ class _SearchPageState extends State<SearchPage> {
               controller: _searchController,
               onChanged: _performSearch,
               decoration: InputDecoration(
-                hintText: AppL10n.of(context, 'search_hint'),
+                hintText: AppLocalizations.of(context)!.searchHint,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
@@ -120,14 +118,14 @@ class _SearchPageState extends State<SearchPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            AppL10n.of(context, 'quick_search'),
+            AppLocalizations.of(context)!.quickSearch,
             style: Theme.of(
               context,
             ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 24),
           Text(
-            AppL10n.of(context, 'recent_searches'),
+            AppLocalizations.of(context)!.recentSearches,
             style: Theme.of(
               context,
             ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
@@ -147,7 +145,7 @@ class _SearchPageState extends State<SearchPage> {
                 ),
                 const SizedBox(width: 12),
                 Text(
-                  AppL10n.of(context, 'no_recent_searches'),
+                  AppLocalizations.of(context)!.noRecentSearches,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ],
@@ -179,7 +177,7 @@ class _SearchPageState extends State<SearchPage> {
             ),
             const SizedBox(height: 16),
             Text(
-              AppL10n.of(context, 'no_results'),
+              AppLocalizations.of(context)!.noTickets,
               style: Theme.of(
                 context,
               ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),

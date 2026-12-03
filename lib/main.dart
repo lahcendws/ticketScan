@@ -15,7 +15,7 @@ import 'core/services/subscription_service.dart';
 import 'data/models/ticket_provider.dart';
 import 'presentation/pages/splash_page.dart';
 import 'presentation/themes/app_theme.dart';
-import 'core/services/app_localizations.dart';
+import 'l10n/app_localizations.dart';
 import 'supabase_options.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 

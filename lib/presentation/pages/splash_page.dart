@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/services/version_service.dart';
 import 'home_page.dart';
@@ -74,8 +74,8 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        title: Text(AppL10n.of(context, 'update_required_title')),
-        content: Text(AppL10n.of(context, 'update_required_message')),
+        title: Text(AppLocalizations.of(context)!.updateRequiredTitle),
+        content: Text(AppLocalizations.of(context)!.updateRequiredMessage),
         actions: [
           ElevatedButton(
             onPressed: () async {
@@ -86,7 +86,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                 );
               }
             },
-            child: Text(AppL10n.of(context, 'update_button')),
+            child: Text(AppLocalizations.of(context)!.updateButton),
           ),
         ],
       ),
@@ -98,8 +98,8 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        title: Text(AppL10n.of(context, 'maintenance_title')),
-        content: Text(AppL10n.of(context, 'maintenance_message')),
+        title: Text(AppLocalizations.of(context)!.maintenanceTitle),
+        content: Text(AppLocalizations.of(context)!.maintenanceMessage),
       ),
     );
   }

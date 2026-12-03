@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../data/models/ticket_model.dart';
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import '../../core/services/supabase_service.dart';
 
 class TicketCard extends StatelessWidget {
@@ -102,7 +102,7 @@ class TicketCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            AppL10n.of(context, 'warranty'),
+                            AppLocalizations.of(context)!.warranty,
                             style: const TextStyle(
                               color: Colors.orange,
                               fontSize: 10,
@@ -134,7 +134,7 @@ class TicketCard extends StatelessWidget {
                   ),
                   if (ticket.isWarrantyExpired())
                     Text(
-                      AppL10n.of(context, 'expired'),
+                      AppLocalizations.of(context)!.expired,
                       style: const TextStyle(
                         color: Colors.red,
                         fontSize: 12,

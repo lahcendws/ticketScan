@@ -1,0 +1,911 @@
+{
+  "appName": "TicketScan",
+  "@appName": {
+    "description": "Application name"
+  },
+  "ok": "OK",
+  "@ok": {
+    "description": "OK button"
+  },
+  "cancel": "Annuler",
+  "@cancel": {
+    "description": "Cancel button"
+  },
+  "save": "Enregistrer",
+  "@save": {
+    "description": "Save button"
+  },
+  "delete": "Supprimer",
+  "@delete": {
+    "description": "Delete button"
+  },
+  "deleteTicket": "Supprimer le ticket",
+  "@deleteTicket": {
+    "description": "Delete ticket action"
+  },
+  "edit": "Modifier",
+  "@edit": {
+    "description": "Edit button"
+  },
+  "search": "Rechercher",
+  "@search": {
+    "description": "Search action"
+  },
+  "signIn": "Se connecter",
+  "@signIn": {
+    "description": "Sign in button"
+  },
+  "signUp": "S'inscrire",
+  "@signUp": {
+    "description": "Sign up button"
+  },
+  "noAccountPrompt": "Pas encore de compte ? S'inscrire",
+  "@noAccountPrompt": {
+    "description": "No account prompt"
+  },
+  "alreadyAccountPrompt": "Déjà un compte ? Se connecter",
+  "@alreadyAccountPrompt": {
+    "description": "Already has account prompt"
+  },
+  "welcome": "Bienvenue",
+  "@welcome": {
+    "description": "Welcome message"
+  },
+  "orContinueWith": "Ou continuer avec",
+  "@orContinueWith": {
+    "description": "Or continue with text"
+  },
+  "rememberMe": "Se souvenir de moi",
+  "@rememberMe": {
+    "description": "Remember me checkbox"
+  },
+  "noAccountQuestion": "Pas encore de compte ?",
+  "@noAccountQuestion": {
+    "description": "No account question"
+  },
+  "alreadyAccountQuestion": "Déjà un compte ?",
+  "@alreadyAccountQuestion": {
+    "description": "Already has account question"
+  },
+  "signOut": "Se déconnecter",
+  "@signOut": {
+    "description": "Sign out action"
+  },
+  "email": "Email",
+  "@email": {
+    "description": "Email field label"
+  },
+  "password": "Mot de passe",
+  "@password": {
+    "description": "Password field label"
+  },
+  "tickets": "Tickets",
+  "@tickets": {
+    "description": "Tickets label"
+  },
+  "searchTickets": "Rechercher un ticket",
+  "@searchTickets": {
+    "description": "Search tickets placeholder"
+  },
+  "scan": "Scanner",
+  "@scan": {
+    "description": "Scan action"
+  },
+  "profile": "Profil",
+  "@profile": {
+    "description": "Profile tab"
+  },
+  "home": "Accueil",
+  "@home": {
+    "description": "Home tab"
+  },
+  "quickSearch": "Recherche rapide",
+  "@quickSearch": {
+    "description": "Quick search label"
+  },
+  "searchHint": "Tapez un nom de magasin...",
+  "@searchHint": {
+    "description": "Search hint text"
+  },
+  "recentSearches": "Recherches récentes",
+  "@recentSearches": {
+    "description": "Recent searches label"
+  },
+  "noRecentSearches": "Aucune recherche récente",
+  "@noRecentSearches": {
+    "description": "No recent searches message"
+  },
+  "myTickets": "Mes tickets",
+  "@myTickets": {
+    "description": "My tickets tab"
+  },
+  "registeredTickets": "Tickets enregistrés",
+  "@registeredTickets": {
+    "description": "Registered tickets label"
+  },
+  "freeOfferLimit": "Offre gratuite : 3 tickets max",
+  "@freeOfferLimit": {
+    "description": "Free offer limit message"
+  },
+  "premiumTicketAccess": "Tickets illimités",
+  "@premiumTicketAccess": {
+    "description": "Premium ticket access"
+  },
+  "exportPdf": "Exporter PDF",
+  "@exportPdf": {
+    "description": "Export PDF action"
+  },
+  "ticketActions": "Actions du ticket",
+  "@ticketActions": {
+    "description": "Ticket actions menu"
+  },
+  "noTickets": "Aucun ticket enregistré",
+  "@noTickets": {
+    "description": "No tickets message"
+  },
+  "ticketDetails": "Détails du ticket",
+  "@ticketDetails": {
+    "description": "Ticket details title"
+  },
+  "storeName": "Magasin",
+  "@storeName": {
+    "description": "Store name label"
+  },
+  "date": "Date d'achat",
+  "@date": {
+    "description": "Purchase date label"
+  },
+  "totalAmount": "Montant total",
+  "@totalAmount": {
+    "description": "Total amount label"
+  },
+  "products": "Articles",
+  "@products": {
+    "description": "Products label"
+  },
+  "warranty": "Garantie",
+  "@warranty": {
+    "description": "Warranty label"
+  },
+  "warrantyEndDate": "Fin de garantie",
+  "@warrantyEndDate": {
+    "description": "Warranty end date label"
+  },
+  "settings": "Paramètres",
+  "@settings": {
+    "description": "Settings title"
+  },
+  "privacyPolicy": "Politique de confidentialité",
+  "@privacyPolicy": {
+    "description": "Privacy policy link"
+  },
+  "about": "À propos",
+  "@about": {
+    "description": "About page title"
+  },
+  "upgradePremium": "Passer au Premium",
+  "@upgradePremium": {
+    "description": "Upgrade to premium button"
+  },
+  "premiumPlan": "Version Premium",
+  "@premiumPlan": {
+    "description": "Premium plan label"
+  },
+  "bestValueBadge": "Meilleure valeur",
+  "@bestValueBadge": {
+    "description": "Best value badge"
+  },
+  "unlimitedScans": "Scans illimités",
+  "@unlimitedScans": {
+    "description": "Unlimited scans feature"
+  },
+  "monthlyLimit": "Limite de 3 tickets atteinte.",
+  "@monthlyLimit": {
+    "description": "Monthly limit reached message"
+  },
+  "later": "Plus tard",
+  "@later": {
+    "description": "Later button"
+  },
+  "perMonth": "/ Mois",
+  "@perMonth": {
+    "description": "Per month label"
+  },
+  "perYear": "/ An",
+  "@perYear": {
+    "description": "Per year label"
+  },
+  "limitReachedMsg": "Vous avez utilisé vos 3 tickets gratuits.",
+  "@limitReachedMsg": {
+    "description": "Limit reached message"
+  },
+  "limitReachedSub": "Votre accès est limité. Abonnez-vous dès maintenant pour bénéficier d'un accès complet.",
+  "@limitReachedSub": {
+    "description": "Limit reached subscription message"
+  },
+  "subscribe": "Souscrire",
+  "@subscribe": {
+    "description": "Subscribe button"
+  },
+  "termsOfService": "Conditions d'utilisation",
+  "@termsOfService": {
+    "description": "Terms of service link"
+  },
+  "premiumYearlyDetail": "Abonnement annuel",
+  "@premiumYearlyDetail": {
+    "description": "Yearly subscription detail"
+  },
+  "premiumMonthlyDetail": "Abonnement mensuel",
+  "@premiumMonthlyDetail": {
+    "description": "Monthly subscription detail"
+  },
+  "manageUnlimited": "Gérez tous vos tickets sans limite",
+  "@manageUnlimited": {
+    "description": "Manage unlimited tickets"
+  },
+  "yearly": "Annuel",
+  "@yearly": {
+    "description": "Yearly period"
+  },
+  "monthly": "Mensuel",
+  "@monthly": {
+    "description": "Monthly period"
+  },
+  "premiumUnlockMsg": "Accès illimité à toutes les fonctions",
+  "@premiumUnlockMsg": {
+    "description": "Premium unlock message"
+  },
+  "paymentSecureNoteGooglePlay": "Le paiement sera traité de manière sécurisée par Google Play. Vous pouvez annuler à tout moment dans vos paramètres Google Play.",
+  "@paymentSecureNoteGooglePlay": {
+    "description": "Google Play payment security note"
+  },
+  "paymentSecureNoteAppStore": "Le paiement sera traité de manière sécurisée par l'App Store. Vous pouvez annuler à tout moment dans vos réglages.",
+  "@paymentSecureNoteAppStore": {
+    "description": "App Store payment security note"
+  },
+  "paymentButtonGooglePlay": "Payer via Google Play",
+  "@paymentButtonGooglePlay": {
+    "description": "Google Play payment button"
+  },
+  "paymentButtonAppStore": "Payer via l'App Store",
+  "@paymentButtonAppStore": {
+    "description": "App Store payment button"
+  },
+  "paymentButtonUnsupported": "Paiement non disponible",
+  "@paymentButtonUnsupported": {
+    "description": "Payment unsupported message"
+  },
+  "paymentServiceUnavailableGooglePlay": "Google Play n'est pas disponible pour le moment. Veuillez réessayer.",
+  "@paymentServiceUnavailableGooglePlay": {
+    "description": "Google Play unavailable message"
+  },
+  "paymentServiceUnavailableAppStore": "L'App Store n'est pas disponible pour le moment. Veuillez réessayer.",
+  "@paymentServiceUnavailableAppStore": {
+    "description": "App Store unavailable message"
+  },
+  "paymentPlatformUnsupported": "Le paiement d'abonnement n'est pas disponible sur cette plateforme.",
+  "@paymentPlatformUnsupported": {
+    "description": "Payment platform unsupported"
+  },
+  "paymentErrorGeneric": "Le paiement n'a pas pu aboutir. Veuillez réessayer.",
+  "@paymentErrorGeneric": {
+    "description": "Generic payment error"
+  },
+  "premiumActivated": "Félicitations ! Vous êtes maintenant Premium 🚀",
+  "@premiumActivated": {
+    "description": "Premium activated message"
+  },
+  "liveEnv": "Environnement en direct",
+  "@liveEnv": {
+    "description": "Live environment label"
+  },
+  "premiumBannerMsg": "Passez à la version Premium",
+  "@premiumBannerMsg": {
+    "description": "Premium banner message"
+  },
+  "contactSupport": "Contacter le support",
+  "@contactSupport": {
+    "description": "Contact support link"
+  },
+  "deleteAccount": "Supprimer mon compte",
+  "@deleteAccount": {
+    "description": "Delete account action"
+  },
+  "deleteAccountWarning": "Attention : cette action est irréversible. Toutes vos données seront supprimées.",
+  "@deleteAccountWarning": {
+    "description": "Delete account warning"
+  },
+  "deleteAccountPremiumWarning": "Ton abonnement continuera d'être facturé par Apple/Google,\nrésilie-le d'ici : [lien gestion abonnement]",
+  "@deleteAccountPremiumWarning": {
+    "description": "Delete account premium warning"
+  },
+  "deleteAccountPremiumWarningIos": "Votre abonnement continuera d'être facturé par Apple, vous pouvez le résilier ici : [lien gestion abonnement]",
+  "@deleteAccountPremiumWarningIos": {
+    "description": "Delete account premium warning iOS"
+  },
+  "deleteAccountPremiumWarningAndroid": "Votre abonnement continuera d'être facturé par Google, vous pouvez le résilier ici : [lien gestion abonnement]",
+  "@deleteAccountPremiumWarningAndroid": {
+    "description": "Delete account premium warning Android"
+  },
+  "darkMode": "Thème",
+  "@darkMode": {
+    "description": "Dark mode setting"
+  },
+  "themeLight": "Clair",
+  "@themeLight": {
+    "description": "Light theme option"
+  },
+  "themeDark": "Sombre",
+  "@themeDark": {
+    "description": "Dark theme option"
+  },
+  "themeSystem": "Système",
+  "@themeSystem": {
+    "description": "System theme option"
+  },
+  "language": "Langue",
+  "@language": {
+    "description": "Language setting"
+  },
+  "languageFrench": "Français",
+  "@languageFrench": {
+    "description": "French language option"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "English language option"
+  },
+  "forgotPassword": "Mot de passe oublié ?",
+  "@forgotPassword": {
+    "description": "Forgot password link"
+  },
+  "forgotEmail": "Identifiant / Email oublié ?",
+  "@forgotEmail": {
+    "description": "Forgot email link"
+  },
+  "resendEmail": "Renvoyer l'email",
+  "@resendEmail": {
+    "description": "Resend email button"
+  },
+  "resetPassword": "Réinitialiser le mot de passe",
+  "@resetPassword": {
+    "description": "Reset password title"
+  },
+  "sendResetLink": "Envoyer le lien de réinitialisation",
+  "@sendResetLink": {
+    "description": "Send reset link button"
+  },
+  "newPassword": "Nouveau mot de passe",
+  "@newPassword": {
+    "description": "New password field"
+  },
+  "confirmPassword": "Confirmer le mot de passe",
+  "@confirmPassword": {
+    "description": "Confirm password field"
+  },
+  "passwordsDontMatch": "Les mots de passe ne correspondent pas",
+  "@passwordsDontMatch": {
+    "description": "Passwords don't match error"
+  },
+  "passwordResetSuccess": "Votre mot de passe a été réinitialisé avec succès !",
+  "@passwordResetSuccess": {
+    "description": "Password reset success message"
+  },
+  "resetLinkSent": "Un lien de réinitialisation a été envoyé à votre adresse email.",
+  "@resetLinkSent": {
+    "description": "Reset link sent message"
+  },
+  "forgotEmailTitle": "Email oublié ?",
+  "@forgotEmailTitle": {
+    "description": "Forgot email dialog title"
+  },
+  "forgotEmailContent": "Pour retrouver votre compte, nous vous invitons à :\n\n1. Rechercher \"TicketScan\" dans vos boîtes mail pour retrouver l'email d'inscription.\n\n2. Si vous avez un abonnement Premium actif, contactez le support avec votre justificatif pour retrouver votre compte.",
+  "@forgotEmailContent": {
+    "description": "Forgot email content"
+  },
+  "contactSupportButton": "Contacter le support",
+  "@contactSupportButton": {
+    "description": "Contact support button"
+  },
+  "errorTitle": "Erreur de connexion",
+  "@errorTitle": {
+    "description": "Error dialog title"
+  },
+  "errorInvalidCredentials": "Email ou mot de passe incorrect. Veuillez vérifier vos identifiants et réessayer.",
+  "@errorInvalidCredentials": {
+    "description": "Invalid credentials error"
+  },
+  "errorEmailNotConfirmed": "Votre adresse email n'a pas encore été confirmée. Veuillez vérifier votre boîte de réception.",
+  "@errorEmailNotConfirmed": {
+    "description": "Email not confirmed error"
+  },
+  "errorUserNotFound": "Aucun compte trouvé avec cette adresse email.",
+  "@errorUserNotFound": {
+    "description": "User not found error"
+  },
+  "errorWeakPassword": "Le mot de passe doit contenir au moins 6 caractères.",
+  "@errorWeakPassword": {
+    "description": "Weak password error"
+  },
+  "errorEmailTaken": "Un compte existe déjà avec cette adresse email.",
+  "@errorEmailTaken": {
+    "description": "Email already taken error"
+  },
+  "errorTooManyRequests": "Trop de tentatives. Veuillez patienter quelques minutes avant de réessayer.",
+  "@errorTooManyRequests": {
+    "description": "Too many requests error"
+  },
+  "errorNetwork": "Erreur de connexion réseau. Vérifiez votre connexion internet et réessayez.",
+  "@errorNetwork": {
+    "description": "Network error"
+  },
+  "errorGeneric": "Une erreur est survenue. Veuillez réessayer.",
+  "@errorGeneric": {
+    "description": "Generic error"
+  },
+  "errorSignupTitle": "Erreur d'inscription",
+  "@errorSignupTitle": {
+    "description": "Signup error title"
+  },
+  "successEmailNotConfirmedTitle": "Email non confirmé",
+  "@successEmailNotConfirmedTitle": {
+    "description": "Email not confirmed success title"
+  },
+  "successEmailNotConfirmedMsg": "Veuillez vérifier votre boîte mail et cliquer sur le lien de confirmation.",
+  "@successEmailNotConfirmedMsg": {
+    "description": "Email not confirmed success message"
+  },
+  "successAccountCreatedTitle": "Compte créé !",
+  "@successAccountCreatedTitle": {
+    "description": "Account created success title"
+  },
+  "successAccountCreatedMsg": "Un email de confirmation vous a été envoyé.",
+  "@successAccountCreatedMsg": {
+    "description": "Account created success message"
+  },
+  "noWarrantyTitle": "Aucun produit sous garantie",
+  "@noWarrantyTitle": {
+    "description": "No warranty title"
+  },
+  "editTicket": "Modifier le ticket",
+  "@editTicket": {
+    "description": "Edit ticket action"
+  },
+  "signInPrompt": "Connectez-vous à votre compte",
+  "@signInPrompt": {
+    "description": "Sign in prompt"
+  },
+  "signInWithGoogle": "Continuer avec Google",
+  "@signInWithGoogle": {
+    "description": "Sign in with Google button"
+  },
+  "signInWithApple": "Continuer avec Apple",
+  "@signInWithApple": {
+    "description": "Sign in with Apple button"
+  },
+  "deleteTicketWarning": "Voulez-vous vraiment supprimer ce ticket ?",
+  "@deleteTicketWarning": {
+    "description": "Delete ticket confirmation"
+  },
+  "ticketDeleted": "Ticket supprimé",
+  "@ticketDeleted": {
+    "description": "Ticket deleted confirmation"
+  },
+  "noWarrantyEditMsg": "Ce ticket n'a pas de date de garantie. Voulez-vous en ajouter une ?",
+  "@noWarrantyEditMsg": {
+    "description": "No warranty edit message"
+  },
+  "deleteInvalidTicket": "Ce ticket n'a pas de données valides. Voulez-vous le supprimer ?",
+  "@deleteInvalidTicket": {
+    "description": "Delete invalid ticket confirmation"
+  },
+  "editWarranty": "Modifier la garantie",
+  "@editWarranty": {
+    "description": "Edit warranty action"
+  },
+  "share": "Partager",
+  "@share": {
+    "description": "Share action"
+  },
+  "appInfoDescription": "TicketScan vous permet de scanner vos tickets de caisse, d'extraire les informations automatiquement et de suivre vos garanties.",
+  "@appInfoDescription": {
+    "description": "App info description"
+  },
+  "supportTitle": "Support",
+  "@supportTitle": {
+    "description": "Support page title"
+  },
+  "successMessageSent": "Votre message a été envoyé avec succès !",
+  "@successMessageSent": {
+    "description": "Message sent success"
+  },
+  "writeUs": "Nous écrire",
+  "@writeUs": {
+    "description": "Write us button"
+  },
+  "supportDescription": "Une question, un problème ? Notre équipe est là pour vous aider.",
+  "@supportDescription": {
+    "description": "Support description"
+  },
+  "name": "Nom",
+  "@name": {
+    "description": "Name field"
+  },
+  "nameHint": "Votre nom",
+  "@nameHint": {
+    "description": "Name hint"
+  },
+  "errorFieldRequired": "Ce champ est requis",
+  "@errorFieldRequired": {
+    "description": "Field required error"
+  },
+  "subject": "Sujet",
+  "@subject": {
+    "description": "Subject field"
+  },
+  "subjectHint": "Objet de votre message",
+  "@subjectHint": {
+    "description": "Subject hint"
+  },
+  "message": "Message",
+  "@message": {
+    "description": "Message field"
+  },
+  "messageHint": "Décrivez votre problème...",
+  "@messageHint": {
+    "description": "Message hint"
+  },
+  "sendButton": "Envoyer",
+  "@sendButton": {
+    "description": "Send button"
+  },
+  "faq": "Questions fréquentes",
+  "@faq": {
+    "description": "FAQ title"
+  },
+  "invalidDateFormat": "Format de date invalide",
+  "@invalidDateFormat": {
+    "description": "Invalid date format error"
+  },
+  "errorPrefix": "Erreur : ",
+  "@errorPrefix": {
+    "description": "Error prefix"
+  },
+  "noWarrantyMsg": "Aucune garantie n'a été détectée pour ce ticket.",
+  "@noWarrantyMsg": {
+    "description": "No warranty message"
+  },
+  "abandonScan": "Abandonner le scan",
+  "@abandonScan": {
+    "description": "Abandon scan button"
+  },
+  "editProductsWarranty": "Modifier les produits et garanties",
+  "@editProductsWarranty": {
+    "description": "Edit products warranty action"
+  },
+  "noWarrantyBanner": "Aucune garantie pour ce produit",
+  "@noWarrantyBanner": {
+    "description": "No warranty banner"
+  },
+  "verificationTitle": "Vérification",
+  "@verificationTitle": {
+    "description": "Verification dialog title"
+  },
+  "errorImage": "Erreur lors du chargement de l'image",
+  "@errorImage": {
+    "description": "Image load error"
+  },
+  "noProductsDetected": "Aucun produit détecté",
+  "@noProductsDetected": {
+    "description": "No products detected"
+  },
+  "productHint": "Nom du produit",
+  "@productHint": {
+    "description": "Product name hint"
+  },
+  "priceHint": "Prix",
+  "@priceHint": {
+    "description": "Price hint"
+  },
+  "dateLabel": "Date",
+  "@dateLabel": {
+    "description": "Date label"
+  },
+  "warrantyYearsLabel": "Années de garantie",
+  "@warrantyYearsLabel": {
+    "description": "Warranty years label"
+  },
+  "premiumFeaturesListTitle": "Fonctionnalités Premium",
+  "@premiumFeaturesListTitle": {
+    "description": "Premium features list title"
+  },
+  "premiumBadge": "Premium",
+  "@premiumBadge": {
+    "description": "Premium badge"
+  },
+  "free": "Gratuit",
+  "@free": {
+    "description": "Free tier label"
+  },
+  "premiumActiveStatus": "Premium actif",
+  "@premiumActiveStatus": {
+    "description": "Premium active status"
+  },
+  "manageSubscription": "Gérer l'abonnement",
+  "@manageSubscription": {
+    "description": "Manage subscription action"
+  },
+  "expired": "Expiré",
+  "@expired": {
+    "description": "Expired status"
+  },
+  "premiumDaysRemaining": "jours restants",
+  "scanNotAReceipt": "Ce n'est pas un ticket de caisse valide.",
+  "@scanNotAReceipt": {
+    "description": "Not a valid receipt error"
+  },
+  "scanQuotaExceeded": "Limite de scans atteinte.",
+  "@scanQuotaExceeded": {
+    "description": "Quota exceeded error"
+  },
+  "scanTechnicalError": "Erreur technique lors du scan.",
+  "@scanTechnicalError": {
+    "description": "Technical scan error"
+  },
+  "scanAccessDenied": "Accès refusé.",
+  "@scanAccessDenied": {
+    "description": "Access denied error"
+  },
+  "scanInvalidRequest": "Requête invalide.",
+  "@scanInvalidRequest": {
+    "description": "Invalid request error"
+  },
+  "scanServiceUnavailable": "Service indisponible.",
+  "@scanServiceUnavailable": {
+    "description": "Service unavailable error"
+  },
+  "scanServerError": "Erreur serveur.",
+  "@scanServerError": {
+    "description": "Server error"
+  },
+  "scanMultiImageError": "Erreur lors de l'analyse multi-images.",
+  "@scanMultiImageError": {
+    "description": "Multi image scan error"
+  },
+  "scanUnexpectedError": "Erreur inattendue.",
+  "@scanUnexpectedError": {
+    "description": "Unexpected scan error"
+  },
+  "scanSaveError": "Erreur lors de la sauvegarde.",
+  "@scanSaveError": {
+    "description": "Save scan error"
+  },
+  "premiumDaysRemaining": "jours restants",
+  "@premiumDaysRemaining": {
+    "description": "Premium days remaining"
+  },
+  "pdfWarrantyCertificate": "Certificat de garantie",
+  "@pdfWarrantyCertificate": {
+    "description": "PDF warranty certificate title"
+  },
+  "pdfFooter": "Généré par TicketScan",
+  "@pdfFooter": {
+    "description": "PDF footer text"
+  },
+  "pdfPurchaseDate": "Date d'achat",
+  "@pdfPurchaseDate": {
+    "description": "PDF purchase date label"
+  },
+  "pdfCategory": "Catégorie",
+  "@pdfCategory": {
+    "description": "PDF category label"
+  },
+  "pdfTotalAmount": "Montant total",
+  "@pdfTotalAmount": {
+    "description": "PDF total amount label"
+  },
+  "pdfWarrantyValidUntil": "Garantie valable jusqu'au",
+  "@pdfWarrantyValidUntil": {
+    "description": "PDF warranty valid until label"
+  },
+  "pdfItemsDetail": "Détail des articles",
+  "@pdfItemsDetail": {
+    "description": "PDF items detail label"
+  },
+  "pdfWarrantied": "Garanti",
+  "@pdfWarrantied": {
+    "description": "PDF warranted label"
+  },
+  "pdfPurchaseProof": "Preuve d'achat",
+  "@pdfPurchaseProof": {
+    "description": "PDF purchase proof label"
+  },
+  "pdfPreview": "Aperçu PDF",
+  "@pdfPreview": {
+    "description": "PDF preview title"
+  },
+  "myAccount": "Mon compte",
+  "@myAccount": {
+    "description": "My account label"
+  },
+  "help": "Aide",
+  "@help": {
+    "description": "Help page title"
+  },
+  "premiumActive": "Premium actif",
+  "@premiumActive": {
+    "description": "Premium active label"
+  },
+  "upgradeShort": "Accès court terme",
+  "@upgradeShort": {
+    "description": "Upgrade short label"
+  },
+  "fullAccess": "Accès complet",
+  "@fullAccess": {
+    "description": "Full access label"
+  },
+  "premiumFeatures": "Fonctionnalités Premium",
+  "@premiumFeatures": {
+    "description": "Premium features label"
+  },
+  "featUnlimitedTickets": "Tickets illimités",
+  "@featUnlimitedTickets": {
+    "description": "Unlimited tickets feature"
+  },
+  "featExport": "Export PDF",
+  "@featExport": {
+    "description": "Export feature"
+  },
+  "featReminders": "Rappels garantie",
+  "@featReminders": {
+    "description": "Warranty reminders feature"
+  },
+  "featWarranty": "Suivi garantie",
+  "@featWarranty": {
+    "description": "Warranty tracking feature"
+  },
+  "premiumTitle": "Premium",
+  "@premiumTitle": {
+    "description": "Premium page title"
+  },
+  "welcomeTitle": "Bienvenue sur TicketScan",
+  "@welcomeTitle": {
+    "description": "Welcome title"
+  },
+  "welcomeSubtitle": "Scannez vos tickets, suivez vos garanties",
+  "@welcomeSubtitle": {
+    "description": "Welcome subtitle"
+  },
+  "scanTicketAction": "Scanner un ticket",
+  "@scanTicketAction": {
+    "description": "Scan ticket action"
+  },
+  "chooseImageAction": "Choisir une image",
+  "@chooseImageAction": {
+    "description": "Choose image action"
+  },
+  "securityTitle": "Sécurité",
+  "@securityTitle": {
+    "description": "Security section title"
+  },
+  "securityDescription": "Vos données sont chiffrées et stockées en sécurité.",
+  "@securityDescription": {
+    "description": "Security description"
+  },
+  "premiumDescription": "Accédez à toutes les fonctionnalités sans limite.",
+  "@premiumDescription": {
+    "description": "Premium description"
+  },
+  "ticketsShort": "Tickets",
+  "@ticketsShort": {
+    "description": "Short tickets label"
+  },
+  "subscription": "Abonnement",
+  "@subscription": {
+    "description": "Subscription section"
+  },
+  "alertsTitle": "Alertes",
+  "@alertsTitle": {
+    "description": "Alerts page title"
+  },
+  "noAlertsTitle": "Aucune alerte",
+  "@noAlertsTitle": {
+    "description": "No alerts title"
+  },
+  "noAlertsDescription": "Vous n'avez pas d'alertes de garantie pour le moment.",
+  "@noAlertsDescription": {
+    "description": "No alerts description"
+  },
+  "warrantyUntil": "Garantie jusqu'au",
+  "@warrantyUntil": {
+    "description": "Warranty until label"
+  },
+  "alertsUpcoming": "Alertes à venir",
+  "@alertsUpcoming": {
+    "description": "Upcoming alerts"
+  },
+  "upcoming": "À venir",
+  "@upcoming": {
+    "description": "Upcoming label"
+  },
+  "productsUnderWarranty": "Produits sous garantie",
+  "@productsUnderWarranty": {
+    "description": "Products under warranty"
+  },
+  "underWarranty": "Sous garantie",
+  "@underWarranty": {
+    "description": "Under warranty label"
+  },
+  "ticketsLabel": "Tickets",
+  "@ticketsLabel": {
+    "description": "Tickets label"
+  },
+  "unlimited": "Illimité",
+  "@unlimited": {
+    "description": "Unlimited label"
+  },
+  "premiumAccess": "Accès Premium",
+  "@premiumAccess": {
+    "description": "Premium access label"
+  },
+  "ticketsRemaining": "Tickets restants",
+  "@ticketsRemaining": {
+    "description": "Tickets remaining label"
+  },
+  "seeAll": "Voir tout",
+  "@seeAll": {
+    "description": "See all link"
+  },
+  "updateRequiredTitle": "Mise à jour requise",
+  "@updateRequiredTitle": {
+    "description": "Update required title"
+  },
+  "updateRequiredMessage": "Une nouvelle version de l'application est disponible. Veuillez la mettre à jour pour continuer.",
+  "@updateRequiredMessage": {
+    "description": "Update required message"
+  },
+  "updateButton": "Mettre à jour",
+  "@updateButton": {
+    "description": "Update button"
+  },
+  "maintenanceTitle": "Maintenance",
+  "@maintenanceTitle": {
+    "description": "Maintenance title"
+  },
+  "maintenanceMessage": "L'application est en maintenance. Veuillez réessayer plus tard.",
+  "@maintenanceMessage": {
+    "description": "Maintenance message"
+  },
+  "scanErrorTitle": "Erreur de scan",
+  "@scanErrorTitle": {
+    "description": "Scan error title"
+  },
+  "total": "Total",
+  "@total": {
+    "description": "Total label"
+  },
+  "price": "Prix",
+  "@price": {
+    "description": "Price label"
+  },
+  "productName": "Nom du produit",
+  "@productName": {
+    "description": "Product name label"
+  },
+  "scan": "Scanner",
+  "@scan": {
+    "description": "Scan tab"
+  },
+  "alerts": "Alertes",
+  "@alerts": {
+    "description": "Alerts tab"
+  },
+  "account": "Compte",
+  "@account": {
+    "description": "Account tab"
+  },
+  "menu": "Menu",
+  "@menu": {
+    "description": "Menu tooltip"
+  }
+}

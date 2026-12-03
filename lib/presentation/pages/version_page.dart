@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import 'privacy_policy_page.dart';
 
 class VersionPage extends StatefulWidget {
@@ -45,7 +45,7 @@ class _VersionPageState extends State<VersionPage> {
         foregroundColor: heading,
         elevation: 0,
         title: Text(
-          AppL10n.of(context, 'about'),
+          AppLocalizations.of(context)!.about,
           style: TextStyle(fontWeight: FontWeight.w800, color: heading),
         ),
       ),
@@ -98,7 +98,7 @@ class _VersionPageState extends State<VersionPage> {
           ),
           const SizedBox(height: 12),
           Text(
-            AppL10n.of(context, 'app_info_description'),
+            AppLocalizations.of(context)!.appInfoDescription,
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.grey[600],
@@ -119,7 +119,7 @@ class _VersionPageState extends State<VersionPage> {
       ),
       child: ListTile(
         leading: const Icon(Icons.privacy_tip),
-        title: Text(AppL10n.of(context, 'privacy_policy')),
+        title: Text(AppLocalizations.of(context)!.privacyPolicy),
         trailing: const Icon(Icons.chevron_right, size: 20),
         onTap: () => Navigator.push(
           context,

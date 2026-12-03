@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import '../../core/services/subscription_service.dart';
 import '../../data/models/ticket_provider.dart';
 import '../widgets/ticket_card.dart';
@@ -48,7 +48,7 @@ class _TicketListPageState extends State<TicketListPage> {
         foregroundColor: appBarForegroundColor,
         elevation: 0,
         title: Text(
-          AppL10n.of(context, 'my_tickets'),
+          AppLocalizations.of(context)!.myTickets,
           style: TextStyle(
             fontWeight: FontWeight.w800,
             color: appBarForegroundColor,
@@ -63,10 +63,7 @@ class _TicketListPageState extends State<TicketListPage> {
     );
   }
 
-  Widget _buildBody(
-    TicketProvider provider,
-    SubscriptionService subscription,
-  ) {
+  Widget _buildBody(TicketProvider provider, SubscriptionService subscription) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final quotaCardColor = isDark
         ? const Color(0xFF16213E)
@@ -88,7 +85,7 @@ class _TicketListPageState extends State<TicketListPage> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                AppL10n.of(context, 'registered_tickets'),
+                AppLocalizations.of(context)!.registeredTickets,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: bodyColor,
@@ -108,8 +105,8 @@ class _TicketListPageState extends State<TicketListPage> {
               const SizedBox(height: 2),
               Text(
                 subscription.isPremium
-                    ? AppL10n.of(context, 'premium_ticket_access')
-                    : AppL10n.of(context, 'free_offer_limit'),
+                    ? AppLocalizations.of(context)!.premiumTicketAccess
+                    : AppLocalizations.of(context)!.freeOfferLimit,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: bodyColor,
@@ -129,9 +126,7 @@ class _TicketListPageState extends State<TicketListPage> {
               context,
             ).push(MaterialPageRoute(builder: (_) => const ScanPage())),
             icon: const Icon(Icons.camera_alt_outlined),
-            label: Text(
-              AppL10n.of(context, 'scan_ticket_action'),
-            ),
+            label: Text(AppLocalizations.of(context)!.scanTicketAction),
             style: ElevatedButton.styleFrom(
               backgroundColor: _primary,
               foregroundColor: Colors.white,
@@ -148,7 +143,7 @@ class _TicketListPageState extends State<TicketListPage> {
         ),
         const SizedBox(height: 26),
         Text(
-          AppL10n.of(context, 'my_tickets'),
+          AppLocalizations.of(context)!.myTickets,
           style: TextStyle(
             color: headingColor,
             fontSize: 21,
@@ -173,7 +168,7 @@ class _TicketListPageState extends State<TicketListPage> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  AppL10n.of(context, 'no_tickets'),
+                  AppLocalizations.of(context)!.noTickets,
                   style: const TextStyle(color: _muted, fontSize: 16),
                 ),
               ],

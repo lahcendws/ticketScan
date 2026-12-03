@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import '../widgets/custom_text_field.dart';
 import '../widgets/primary_button.dart';
 import 'home_page.dart';
@@ -44,12 +44,8 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
           context: context,
           barrierDismissible: false,
           builder: (context) => AlertDialog(
-            title: Text(
-              AppL10n.of(context, 'reset_password'),
-            ),
-            content: Text(
-              AppL10n.of(context, 'password_reset_success'),
-            ),
+            title: Text(AppLocalizations.of(context)!.resetPassword),
+            content: Text(AppLocalizations.of(context)!.passwordResetSuccess),
             actions: [
               TextButton(
                 onPressed: () {
@@ -60,7 +56,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                     (route) => false,
                   );
                 },
-                child: Text(AppL10n.of(context, 'ok')),
+                child: Text(AppLocalizations.of(context)!.ok),
               ),
             ],
           ),
@@ -84,7 +80,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppL10n.of(context, 'reset_password')),
+        title: Text(AppLocalizations.of(context)!.resetPassword),
         elevation: 0,
         backgroundColor: Colors.transparent,
         foregroundColor: Theme.of(context).colorScheme.onSurface,
@@ -101,7 +97,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
               children: [
                 const SizedBox(height: 20),
                 Text(
-                  AppL10n.of(context, 'reset_password'),
+                  AppLocalizations.of(context)!.resetPassword,
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).primaryColor,
@@ -110,14 +106,14 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  AppL10n.of(context, 'limit_reached_sub'),
+                  AppLocalizations.of(context)!.limitReachedSub,
                   style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 40),
                 CustomTextField(
                   controller: _passwordController,
-                  label: AppL10n.of(context, 'new_password'),
+                  label: AppLocalizations.of(context)!.newPassword,
                   obscureText: _obscurePassword,
                   prefixIcon: Icons.lock_outline,
                   suffixIcon: IconButton(
@@ -131,10 +127,10 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return AppL10n.of(context, 'error_field_required');
+                      return AppLocalizations.of(context)!.errorFieldRequired;
                     }
                     if (value.length < 6) {
-                      return AppL10n.of(context, 'error_weak_password');
+                      return AppLocalizations.of(context)!.errorWeakPassword;
                     }
                     return null;
                   },
@@ -142,7 +138,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                 const SizedBox(height: 16),
                 CustomTextField(
                   controller: _confirmPasswordController,
-                  label: AppL10n.of(context, 'confirm_password'),
+                  label: AppLocalizations.of(context)!.confirmPassword,
                   obscureText: _obscureConfirmPassword,
                   prefixIcon: Icons.lock_outline,
                   suffixIcon: IconButton(
@@ -157,17 +153,17 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return AppL10n.of(context, 'error_field_required');
+                      return AppLocalizations.of(context)!.errorFieldRequired;
                     }
                     if (value != _passwordController.text) {
-                      return AppL10n.of(context, 'passwords_dont_match');
+                      return AppLocalizations.of(context)!.passwordsDontMatch;
                     }
                     return null;
                   },
                 ),
                 const SizedBox(height: 32),
                 PrimaryButton(
-                  text: AppL10n.of(context, 'save'),
+                  text: AppLocalizations.of(context)!.save,
                   onPressed: _submit,
                   isLoading: _isLoading,
                 ),

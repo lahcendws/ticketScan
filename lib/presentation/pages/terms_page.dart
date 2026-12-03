@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 
 class TermsPage extends StatelessWidget {
   const TermsPage({super.key});
@@ -10,11 +10,7 @@ class TermsPage extends StatelessWidget {
     final isFr = locale.languageCode == 'fr';
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          AppL10n.of(context, 'terms_of_service'),
-        ),
-      ),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.termsOfService)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24.0),
         child: Column(

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ticketscan_new/l10n/app_l10n.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import '../../core/services/supabase_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:convert';
@@ -76,12 +76,12 @@ class _HelpPageState extends State<HelpPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(AppL10n.of(context, 'support_title')),
-        content: Text(AppL10n.of(context, 'success_message_sent')),
+        title: Text(AppLocalizations.of(context)!.supportTitle),
+        content: Text(AppLocalizations.of(context)!.successMessageSent),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(AppL10n.of(context, 'ok')),
+            child: Text(AppLocalizations.of(context)!.ok),
           ),
         ],
       ),
@@ -169,7 +169,7 @@ class _HelpPageState extends State<HelpPage> {
           children: [
             // Write us button
             PrimaryButton(
-              text: AppL10n.of(context, 'write_us'),
+              text: AppLocalizations.of(context)!.writeUs,
               onPressed: () {
                 setState(() {
                   _showForm = !_showForm;
@@ -180,7 +180,7 @@ class _HelpPageState extends State<HelpPage> {
             const SizedBox(height: 12),
             // Description text
             Text(
-              AppL10n.of(context, 'support_description'),
+              AppLocalizations.of(context)!.supportDescription,
               style: TextStyle(color: muted),
             ),
           ],
@@ -204,11 +204,11 @@ class _HelpPageState extends State<HelpPage> {
             // ---- NAME ----
             CustomTextField(
               controller: _nameController,
-              label: AppL10n.of(context, 'name'),
-              hintText: AppL10n.of(context, 'name_hint'),
+              label: AppLocalizations.of(context)!.name,
+              hintText: AppLocalizations.of(context)!.nameHint,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return AppL10n.of(context, 'error_field_required');
+                  return AppLocalizations.of(context)!.errorFieldRequired;
                 }
                 return null;
               },
@@ -220,16 +220,16 @@ class _HelpPageState extends State<HelpPage> {
             /*
             CustomTextField(
               controller: _emailController,
-              label: AppL10n.of(context, 'email'),
-              hintText: AppL10n.of(context, 'email_hint'),
+              label: AppLocalizations.of(context)!.email,
+              hintText: AppLocalizations.of(context)!.email_hint,
               keyboardType: TextInputType.emailAddress,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return AppL10n.of(context, 'error_field_required');
+                  return AppLocalizations.of(context)!.errorFieldRequired;
                 }
                 if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
                     .hasMatch(value)) {
-                  return AppL10n.of(context, 'error_invalid_email');
+                  return AppLocalizations.of(context)!.error_invalid_email;
                 }
                 return null;
               },
@@ -239,11 +239,11 @@ class _HelpPageState extends State<HelpPage> {
             // ---- SUBJECT ----
             CustomTextField(
               controller: _subjectController,
-              label: AppL10n.of(context, 'subject'),
-              hintText: AppL10n.of(context, 'subject_hint'),
+              label: AppLocalizations.of(context)!.subject,
+              hintText: AppLocalizations.of(context)!.subjectHint,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return AppL10n.of(context, 'error_field_required');
+                  return AppLocalizations.of(context)!.errorFieldRequired;
                 }
                 return null;
               },
@@ -252,12 +252,12 @@ class _HelpPageState extends State<HelpPage> {
             // ---- MESSAGE ----
             CustomTextField(
               controller: _messageController,
-              label: AppL10n.of(context, 'message'),
-              hintText: AppL10n.of(context, 'message_hint'),
+              label: AppLocalizations.of(context)!.message,
+              hintText: AppLocalizations.of(context)!.messageHint,
               maxLines: 5,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return AppL10n.of(context, 'error_field_required');
+                  return AppLocalizations.of(context)!.errorFieldRequired;
                 }
                 return null;
               },
@@ -265,7 +265,7 @@ class _HelpPageState extends State<HelpPage> {
             const SizedBox(height: 24),
             // ---- SEND BUTTON (label from localisation) ----
             PrimaryButton(
-              text: AppL10n.of(context, 'send_button'),
+              text: AppLocalizations.of(context)!.sendButton,
               onPressed: _submitForm,
               isLoading: _isLoading,
             ),
@@ -291,7 +291,7 @@ class _HelpPageState extends State<HelpPage> {
         foregroundColor: heading,
         elevation: 0,
         title: Text(
-          AppL10n.of(context, 'support_title'),
+          AppLocalizations.of(context)!.supportTitle,
           style: TextStyle(fontWeight: FontWeight.w800, color: heading),
         ),
         centerTitle: true,
@@ -314,7 +314,7 @@ class _HelpPageState extends State<HelpPage> {
             const SizedBox(height: 24),
             // FAQ title
             Text(
-              AppL10n.of(context, 'faq'),
+              AppLocalizations.of(context)!.faq,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 18,
