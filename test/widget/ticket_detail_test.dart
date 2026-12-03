@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ticketscan_new/presentation/pages/ticket_detail_page.dart';
 import 'package:ticketscan_new/data/models/ticket_model.dart';
-import 'package:ticketscan_new/core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:ticketscan_new/core/services/language_service.dart';
 import 'package:ticketscan_new/core/services/subscription_service.dart';
@@ -107,7 +107,7 @@ void main() {
     await tester.tap(find.text('Supprimer le ticket'));
     await tester.pumpAndSettle();
     expect(find.text('Supprimer le ticket'), findsOneWidget);
-    expect(find.textContaining('définitivement'), findsOneWidget);
+    expect(find.textContaining('Voulez-vous vraiment'), findsOneWidget);
     await tester.tap(find.text('Annuler'));
     await tester.pumpAndSettle();
 

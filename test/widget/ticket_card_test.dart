@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ticketscan_new/presentation/widgets/ticket_card.dart';
 import 'package:ticketscan_new/data/models/ticket_model.dart';
-import 'package:ticketscan_new/core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:ticketscan_new/core/services/language_service.dart';
 import 'package:ticketscan_new/core/services/subscription_service.dart';

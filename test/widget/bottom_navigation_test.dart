@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ticketscan_new/core/services/app_localizations.dart';
+import 'package:ticketscan_new/l10n/app_localizations.dart';
 import 'package:ticketscan_new/presentation/widgets/bottom_navigation.dart';
 import 'layout_overflow_helper.dart';
 
