@@ -13,7 +13,7 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
-application {
+android {
     // MODIFIÉ : Nouveau namespace
     namespace = "com.devevolu.ticketscan"
     compileSdk = flutter.compileSdkVersion
