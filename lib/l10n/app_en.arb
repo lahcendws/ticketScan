@@ -796,6 +796,42 @@
   "@premiumDescription": {
     "description": "Premium description"
   },
+  "onboardingTitle1": "Scan your receipts",
+  "@onboardingTitle1": {
+    "description": "Onboarding slide 1 title"
+  },
+  "onboardingDesc1": "Take a photo of your receipts to digitize them automatically.",
+  "@onboardingDesc1": {
+    "description": "Onboarding slide 1 description"
+  },
+  "onboardingTitle2": "Automatic warranty tracking",
+  "@onboardingTitle2": {
+    "description": "Onboarding slide 2 title"
+  },
+  "onboardingDesc2": "We detect purchase dates and calculate warranty end dates for you.",
+  "@onboardingDesc2": {
+    "description": "Onboarding slide 2 description"
+  },
+  "onboardingTitle3": "Free limit: 3 tickets",
+  "@onboardingTitle3": {
+    "description": "Onboarding slide 3 title"
+  },
+  "onboardingDesc3": "The free version allows 3 tickets. Upgrade to Premium for unlimited access.",
+  "@onboardingDesc3": {
+    "description": "Onboarding slide 3 description"
+  },
+  "onboardingSkip": "Skip",
+  "@onboardingSkip": {
+    "description": "Onboarding skip button"
+  },
+  "onboardingNext": "Next",
+  "@onboardingNext": {
+    "description": "Onboarding next button"
+  },
+  "onboardingGetStarted": "Get started",
+  "@onboardingGetStarted": {
+    "description": "Onboarding get started button"
+  },
   "ticketsShort": "Tickets",
   "@ticketsShort": {
     "description": "Short tickets label"

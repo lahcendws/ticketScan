@@ -12,6 +12,7 @@ import 'core/services/theme_service.dart';
 import 'core/services/language_service.dart';
 import 'core/services/camera_service.dart';
 import 'core/services/subscription_service.dart';
+import 'core/services/onboarding_service.dart';
 import 'data/models/ticket_provider.dart';
 import 'presentation/pages/splash_page.dart';
 import 'presentation/themes/app_theme.dart';
@@ -43,6 +44,8 @@ void main() async {
 
   final subscriptionService = SubscriptionService();
   await subscriptionService.init();
+
+  await OnboardingService.init();
 
   runApp(
     MultiProvider(

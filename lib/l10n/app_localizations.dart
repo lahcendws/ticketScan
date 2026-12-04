@@ -1292,6 +1292,60 @@ abstract class AppLocalizations {
   /// **'Access all features without limits.'**
   String get premiumDescription;
 
+  /// Onboarding slide 1 title
+  ///
+  /// In en, this message translates to:
+  /// **'Scan your receipts'**
+  String get onboardingTitle1;
+
+  /// Onboarding slide 1 description
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo of your receipts to digitize them automatically.'**
+  String get onboardingDesc1;
+
+  /// Onboarding slide 2 title
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic warranty tracking'**
+  String get onboardingTitle2;
+
+  /// Onboarding slide 2 description
+  ///
+  /// In en, this message translates to:
+  /// **'We detect purchase dates and calculate warranty end dates for you.'**
+  String get onboardingDesc2;
+
+  /// Onboarding slide 3 title
+  ///
+  /// In en, this message translates to:
+  /// **'Free limit: 3 tickets'**
+  String get onboardingTitle3;
+
+  /// Onboarding slide 3 description
+  ///
+  /// In en, this message translates to:
+  /// **'The free version allows 3 tickets. Upgrade to Premium for unlimited access.'**
+  String get onboardingDesc3;
+
+  /// Onboarding skip button
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// Onboarding next button
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// Onboarding get started button
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingGetStarted;
+
   /// Short tickets label
   ///
   /// In en, this message translates to:

@@ -638,6 +638,36 @@ class AppLocalizationsFr extends AppLocalizations {
       'Accédez à toutes les fonctionnalités sans limite.';
 
   @override
+  String get onboardingTitle1 => 'Scannez vos tickets';
+
+  @override
+  String get onboardingDesc1 =>
+      'Prenez en photo vos tickets de caisse pour les numériser automatiquement.';
+
+  @override
+  String get onboardingTitle2 => 'Suivi automatique des garanties';
+
+  @override
+  String get onboardingDesc2 =>
+      'Nous détectons les dates d\'achat et calculons la fin de garantie pour vous.';
+
+  @override
+  String get onboardingTitle3 => 'Limite gratuite : 3 tickets';
+
+  @override
+  String get onboardingDesc3 =>
+      'La version gratuite permet 3 tickets. Passez au Premium pour un accès illimité.';
+
+  @override
+  String get onboardingSkip => 'Ignorer';
+
+  @override
+  String get onboardingNext => 'Suivant';
+
+  @override
+  String get onboardingGetStarted => 'Commencer';
+
+  @override
   String get ticketsShort => 'Tickets';
 
   @override

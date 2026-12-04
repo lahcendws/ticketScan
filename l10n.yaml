@@ -1,0 +1,9 @@
+pubspec:
+  sources:
+    - l10n
+
+flutter_intl:
+  enabled: true
+  main_locale: fr_FR
+  arb:
+    section_separator: "@@"

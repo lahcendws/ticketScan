@@ -796,6 +796,42 @@
   "@premiumDescription": {
     "description": "Premium description"
   },
+  "onboardingTitle1": "Scannez vos tickets",
+  "@onboardingTitle1": {
+    "description": "Onboarding slide 1 title"
+  },
+  "onboardingDesc1": "Prenez en photo vos tickets de caisse pour les numériser automatiquement.",
+  "@onboardingDesc1": {
+    "description": "Onboarding slide 1 description"
+  },
+  "onboardingTitle2": "Suivi automatique des garanties",
+  "@onboardingTitle2": {
+    "description": "Onboarding slide 2 title"
+  },
+  "onboardingDesc2": "Nous détectons les dates d'achat et calculons la fin de garantie pour vous.",
+  "@onboardingDesc2": {
+    "description": "Onboarding slide 2 description"
+  },
+  "onboardingTitle3": "Limite gratuite : 3 tickets",
+  "@onboardingTitle3": {
+    "description": "Onboarding slide 3 title"
+  },
+  "onboardingDesc3": "La version gratuite permet 3 tickets. Passez au Premium pour un accès illimité.",
+  "@onboardingDesc3": {
+    "description": "Onboarding slide 3 description"
+  },
+  "onboardingSkip": "Ignorer",
+  "@onboardingSkip": {
+    "description": "Onboarding skip button"
+  },
+  "onboardingNext": "Suivant",
+  "@onboardingNext": {
+    "description": "Onboarding next button"
+  },
+  "onboardingGetStarted": "Commencer",
+  "@onboardingGetStarted": {
+    "description": "Onboarding get started button"
+  },
   "ticketsShort": "Tickets",
   "@ticketsShort": {
     "description": "Short tickets label"

@@ -3,8 +3,10 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:ticketscan_new/l10n/app_localizations.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/services/version_service.dart';
+import '../../core/services/onboarding_service.dart';
 import 'home_page.dart';
 import 'auth_page.dart';
+import 'onboarding_page.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -46,6 +48,16 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
 
   Future<void> _initializeApp() async {
     await Future.delayed(const Duration(milliseconds: 2000));
+
+    // Check if onboarding is complete
+    if (!OnboardingService.isOnboardingComplete()) {
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => const OnboardingPage()),
+      );
+      return;
+    }
+
     final status = await VersionService.checkVersion();
 
     if (status != null) {

@@ -12,6 +12,7 @@ class AppConstants {
   static const String prefLanguage = 'language';
   static const String prefNotificationsEnabled = 'notifications_enabled';
   static const String prefWarrantyNotifications = 'warranty_notifications';
+  static const String prefOnboardingComplete = 'onboarding_complete';
 
   // Durées par défaut
   static const int defaultWarrantyYears = 2;
