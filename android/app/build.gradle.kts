@@ -13,7 +13,7 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
-android {
+application {
     // MODIFIÉ : Nouveau namespace
     namespace = "com.devevolu.ticketscan"
     compileSdk = flutter.compileSdkVersion
@@ -25,8 +25,8 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
+    compilerOptions {
+        jvmTarget.set(17)
     }
 
     defaultConfig {
@@ -53,7 +53,7 @@ android {
             isShrinkResources = false
             signingConfig = signingConfigs.getByName("release")
         }
-        
+
         getByName("debug") {
             signingConfig = signingConfigs.getByName("debug")
         }
