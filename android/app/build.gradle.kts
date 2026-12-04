@@ -25,8 +25,8 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    compilerOptions {
-        jvmTarget.set(17)
+    kotlinOptions {
+        jvmTarget = "17"
     }
 
     defaultConfig {
