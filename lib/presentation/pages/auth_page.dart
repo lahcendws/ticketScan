@@ -307,9 +307,10 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
       if (googleUser == null) return;
 
       // Get server auth code for Supabase
-      final serverAuth = await googleUser.authorizationClient.authorizeServer(
-        ['email', 'profile'],
-      );
+      final serverAuth = await googleUser.authorizationClient.authorizeServer([
+        'email',
+        'profile',
+      ]);
       final String? idToken = serverAuth?.serverAuthCode;
 
       // Get access token
