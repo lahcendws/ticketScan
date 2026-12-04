@@ -1,9 +1,9 @@
 import java.util.Properties
 import java.io.FileInputStream
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
-    id("kotlin-android")
     id("dev.flutter.flutter-gradle-plugin")
 }
 
@@ -14,9 +14,8 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    // MODIFIÉ : Nouveau namespace
     namespace = "com.devevolu.ticketscan"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -25,12 +24,13 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
     }
 
     defaultConfig {
-        // MODIFIÉ : Nouvel identifiant unique pour le Play Store
         applicationId = "com.devevolu.ticketscan"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
@@ -48,20 +48,19 @@ android {
     }
 
     buildTypes {
-        getByName("release") {
+        release {
             isMinifyEnabled = false
             isShrinkResources = false
             signingConfig = signingConfigs.getByName("release")
         }
-
-        getByName("debug") {
-            signingConfig = signingConfigs.getByName("debug")
+        debug {
+            // config par défaut
         }
     }
 }
 
 dependencies {
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.3")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 flutter {

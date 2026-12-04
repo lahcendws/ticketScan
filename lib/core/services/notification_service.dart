@@ -39,7 +39,10 @@ class NotificationService {
           iOS: initializationSettingsIOS,
         );
 
-    await _notifications.initialize(initializationSettings);
+    await _notifications.initialize(
+      settings: initializationSettings,
+      onDidReceiveNotificationResponse: _onNotificationTapped,
+    );
     await _requestPermissions();
 
     _initialized = true;
@@ -102,25 +105,26 @@ class NotificationService {
     if (notificationDate.isAfter(now)) {
       // La date du rappel est dans le futur : on programme hors connexion.
       await _notifications.zonedSchedule(
-        safeId,
-        title,
-        body,
-        tz.TZDateTime.from(notificationDate, tz.local),
-        platformChannelSpecifics,
-        uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
-        androidScheduleMode: AndroidScheduleMode
-            .inexactAllowWhileIdle, // FIX: Utilise des alarmes inexactes pour éviter le plantage
+        id: safeId,
+        scheduledDate: tz.TZDateTime.from(notificationDate, tz.local),
+        notificationDetails: platformChannelSpecifics,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        title: title,
+        body: body,
       );
     } else {
       // La garantie est déjà à moins de 30 jours : on notifie immédiatement.
-      // (zonedSchedule refuserait une date passée, on passe donc par show.)
-      await _notifications.show(safeId, title, body, platformChannelSpecifics);
+      await _notifications.show(
+        id: safeId,
+        title: title,
+        body: body,
+        notificationDetails: platformChannelSpecifics,
+      );
     }
   }
 
   static Future<void> cancelWarrantyNotification(String ticketId) async {
-    await _notifications.cancel(notificationIdForTicket(ticketId));
+    await _notifications.cancel(id: notificationIdForTicket(ticketId));
   }
 
   static void _onNotificationTapped(NotificationResponse response) {

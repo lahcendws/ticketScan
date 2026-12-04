@@ -294,19 +294,28 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
     final loc = AppLocalizations.of(context);
     setState(() => _isLoading = true);
     try {
-      final GoogleSignIn googleSignIn = GoogleSignIn(
+      final GoogleSignIn googleSignIn = GoogleSignIn.instance;
+      await googleSignIn.initialize(
         clientId: Platform.isIOS ? dotenv.env['GOOGLE_IOS_CLIENT_ID'] : null,
         serverClientId: dotenv.env['GOOGLE_WEB_CLIENT_ID'],
       );
 
-      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
-      // Annulé par l'utilisateur (le finally remet _isLoading à false)
+      // Authenticate the user
+      final GoogleSignInAccount? googleUser = await googleSignIn.authenticate(
+        scopeHint: ['email', 'profile'],
+      );
       if (googleUser == null) return;
 
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
-      final String? idToken = googleAuth.idToken;
-      final String? accessToken = googleAuth.accessToken;
+      // Get server auth code for Supabase
+      final serverAuth = await googleUser.authorizationClient.authorizeServer(
+        ['email', 'profile'],
+      );
+      final String? idToken = serverAuth?.serverAuthCode;
+
+      // Get access token
+      final clientAuth = await googleUser.authorizationClient
+          .authorizationForScopes(['email', 'profile']);
+      final String? accessToken = clientAuth?.accessToken;
 
       if (idToken == null) {
         throw Exception('Google Sign-In failed: no ID token');
