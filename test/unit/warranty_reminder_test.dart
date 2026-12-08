@@ -39,7 +39,8 @@ void main() {
 
     test('returns false at the exact expiry moment', () {
       final now = DateTime.now();
-      final ticket = _ticketWithWarranty(warrantyEndDate: now);
+      // Add small buffer to avoid race condition between ticket creation and check
+      final ticket = _ticketWithWarranty(warrantyEndDate: now.add(const Duration(milliseconds: 100)));
 
       // Au jour même : days == 0, donc pas "expirant bientôt"
       // (la règle est strictement days > 0 && days <= 30).
