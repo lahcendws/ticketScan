@@ -1295,38 +1295,50 @@ abstract class AppLocalizations {
   /// Onboarding slide 1 title
   ///
   /// In en, this message translates to:
-  /// **'Scan your receipts'**
+  /// **'Scan your tickets'**
   String get onboardingTitle1;
 
   /// Onboarding slide 1 description
   ///
   /// In en, this message translates to:
-  /// **'Take a photo of your receipts to digitize them automatically.'**
+  /// **'Take a photo of a receipt, AI automatically extracts store, date, products and prices.'**
   String get onboardingDesc1;
 
   /// Onboarding slide 2 title
   ///
   /// In en, this message translates to:
-  /// **'Automatic warranty tracking'**
+  /// **'Track your warranties'**
   String get onboardingTitle2;
 
   /// Onboarding slide 2 description
   ///
   /// In en, this message translates to:
-  /// **'We detect purchase dates and calculate warranty end dates for you.'**
+  /// **'Warranties for High-Tech, appliances, tools, furniture detected and tracked automatically.'**
   String get onboardingDesc2;
 
   /// Onboarding slide 3 title
   ///
   /// In en, this message translates to:
-  /// **'Free limit: 3 tickets'**
+  /// **'Everything in one place'**
   String get onboardingTitle3;
 
   /// Onboarding slide 3 description
   ///
   /// In en, this message translates to:
-  /// **'The free version allows 3 tickets. Upgrade to Premium for unlimited access.'**
+  /// **'Tickets organized, accessible anytime, with warranty expiry reminders.'**
   String get onboardingDesc3;
+
+  /// Onboarding slide 4 title (freemium)
+  ///
+  /// In en, this message translates to:
+  /// **'Free up to 3 tickets, Premium to go further'**
+  String get onboardingTitle4;
+
+  /// Onboarding slide 4 description (freemium)
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoy the app free for 3 tickets. Upgrade to Premium for unlimited access.'**
+  String get onboardingDesc4;
 
   /// Onboarding skip button
   ///

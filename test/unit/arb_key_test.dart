@@ -33,21 +33,24 @@ void main() {
     expect(
       frKeys.length,
       equals(enKeys.length),
-      reason: 'French ARB (${frKeys.length}) and English ARB (${enKeys.length}) have different key counts',
+      reason:
+          'French ARB (${frKeys.length}) and English ARB (${enKeys.length}) have different key counts',
     );
 
     // French must have all English keys
     expect(
       frKeys.containsAll(enKeys),
       true,
-      reason: 'French ARB is missing some English keys: ${enKeys.difference(frKeys)}',
+      reason:
+          'French ARB is missing some English keys: ${enKeys.difference(frKeys)}',
     );
 
     // English must have all French keys
     expect(
       enKeys.containsAll(frKeys),
       true,
-      reason: 'English ARB is missing some French keys: ${frKeys.difference(enKeys)}',
+      reason:
+          'English ARB is missing some French keys: ${frKeys.difference(enKeys)}',
     );
   });
 }

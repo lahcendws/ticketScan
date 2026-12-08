@@ -8,7 +8,8 @@ class OnboardingService {
   static Future<void> init() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      onboardingComplete = prefs.getBool(AppConstants.prefOnboardingComplete) ?? false;
+      onboardingComplete =
+          prefs.getBool(AppConstants.prefOnboardingComplete) ?? false;
     } catch (e) {
       debugPrint('Erreur initialisation onboarding: $e');
       onboardingComplete = false;

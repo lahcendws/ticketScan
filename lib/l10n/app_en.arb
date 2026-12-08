@@ -796,29 +796,37 @@
   "@premiumDescription": {
     "description": "Premium description"
   },
-  "onboardingTitle1": "Scan your receipts",
+  "onboardingTitle1": "Scan your tickets",
   "@onboardingTitle1": {
     "description": "Onboarding slide 1 title"
   },
-  "onboardingDesc1": "Take a photo of your receipts to digitize them automatically.",
+  "onboardingDesc1": "Take a photo of a receipt, AI automatically extracts store, date, products and prices.",
   "@onboardingDesc1": {
     "description": "Onboarding slide 1 description"
   },
-  "onboardingTitle2": "Automatic warranty tracking",
+  "onboardingTitle2": "Track your warranties",
   "@onboardingTitle2": {
     "description": "Onboarding slide 2 title"
   },
-  "onboardingDesc2": "We detect purchase dates and calculate warranty end dates for you.",
+  "onboardingDesc2": "Warranties for High-Tech, appliances, tools, furniture detected and tracked automatically.",
   "@onboardingDesc2": {
     "description": "Onboarding slide 2 description"
   },
-  "onboardingTitle3": "Free limit: 3 tickets",
+  "onboardingTitle3": "Everything in one place",
   "@onboardingTitle3": {
     "description": "Onboarding slide 3 title"
   },
-  "onboardingDesc3": "The free version allows 3 tickets. Upgrade to Premium for unlimited access.",
+  "onboardingDesc3": "Tickets organized, accessible anytime, with warranty expiry reminders.",
   "@onboardingDesc3": {
     "description": "Onboarding slide 3 description"
+  },
+  "onboardingTitle4": "Free up to 3 tickets, Premium to go further",
+  "@onboardingTitle4": {
+    "description": "Onboarding slide 4 title (freemium)"
+  },
+  "onboardingDesc4": "Enjoy the app free for 3 tickets. Upgrade to Premium for unlimited access.",
+  "@onboardingDesc4": {
+    "description": "Onboarding slide 4 description (freemium)"
   },
   "onboardingSkip": "Skip",
   "@onboardingSkip": {

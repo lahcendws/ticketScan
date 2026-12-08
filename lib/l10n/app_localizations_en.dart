@@ -631,25 +631,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get premiumDescription => 'Access all features without limits.';
 
   @override
-  String get onboardingTitle1 => 'Scan your receipts';
+  String get onboardingTitle1 => 'Scan your tickets';
 
   @override
   String get onboardingDesc1 =>
-      'Take a photo of your receipts to digitize them automatically.';
+      'Take a photo of a receipt, AI automatically extracts store, date, products and prices.';
 
   @override
-  String get onboardingTitle2 => 'Automatic warranty tracking';
+  String get onboardingTitle2 => 'Track your warranties';
 
   @override
   String get onboardingDesc2 =>
-      'We detect purchase dates and calculate warranty end dates for you.';
+      'Warranties for High-Tech, appliances, tools, furniture detected and tracked automatically.';
 
   @override
-  String get onboardingTitle3 => 'Free limit: 3 tickets';
+  String get onboardingTitle3 => 'Everything in one place';
 
   @override
   String get onboardingDesc3 =>
-      'The free version allows 3 tickets. Upgrade to Premium for unlimited access.';
+      'Tickets organized, accessible anytime, with warranty expiry reminders.';
+
+  @override
+  String get onboardingTitle4 => 'Free up to 3 tickets, Premium to go further';
+
+  @override
+  String get onboardingDesc4 =>
+      'Enjoy the app free for 3 tickets. Upgrade to Premium for unlimited access.';
 
   @override
   String get onboardingSkip => 'Skip';

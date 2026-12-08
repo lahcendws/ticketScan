@@ -796,31 +796,39 @@
   "@premiumDescription": {
     "description": "Premium description"
   },
-  "onboardingTitle1": "Scannez vos tickets",
+  "onboardingTitle1": "Scanne tes tickets",
   "@onboardingTitle1": {
     "description": "Onboarding slide 1 title"
   },
-  "onboardingDesc1": "Prenez en photo vos tickets de caisse pour les numériser automatiquement.",
+  "onboardingDesc1": "Photographie un ticket, l'IA extrait automatiquement magasin, date, produits et prix.",
   "@onboardingDesc1": {
     "description": "Onboarding slide 1 description"
   },
-  "onboardingTitle2": "Suivi automatique des garanties",
+  "onboardingTitle2": "Suis tes garanties",
   "@onboardingTitle2": {
     "description": "Onboarding slide 2 title"
   },
-  "onboardingDesc2": "Nous détectons les dates d'achat et calculons la fin de garantie pour vous.",
+  "onboardingDesc2": "Les garanties des produits (High-Tech, électroménager, outillage, mobilier) sont détectées et suivies automatiquement.",
   "@onboardingDesc2": {
     "description": "Onboarding slide 2 description"
   },
-  "onboardingTitle3": "Limite gratuite : 3 tickets",
+  "onboardingTitle3": "Retrouve tout au même endroit",
   "@onboardingTitle3": {
     "description": "Onboarding slide 3 title"
   },
-  "onboardingDesc3": "La version gratuite permet 3 tickets. Passez au Premium pour un accès illimité.",
+  "onboardingDesc3": "Tickets rangés, consultables à tout moment, avec rappels avant expiration de garantie.",
   "@onboardingDesc3": {
     "description": "Onboarding slide 3 description"
   },
-  "onboardingSkip": "Ignorer",
+  "onboardingTitle4": "Gratuit jusqu'à 3 tickets, Premium pour aller plus loin",
+  "@onboardingTitle4": {
+    "description": "Onboarding slide 4 title (freemium)"
+  },
+  "onboardingDesc4": "Profite de l'app gratuite pour 3 tickets. Passe au Premium pour un accès illimité.",
+  "@onboardingDesc4": {
+    "description": "Onboarding slide 4 description (freemium)"
+  },
+  "onboardingSkip": "Passer",
   "@onboardingSkip": {
     "description": "Onboarding skip button"
   },
